@@ -7,6 +7,8 @@ region: Europe
 schengen: true
 purposes: [visit, study, work]
 summary_en: The German Embassy in Islamabad and the Consulate General in Karachi take visa applications directly, with online appointments; Germany has not outsourced visas to any agent.
+# Schengen insurance (EUR 30,000 cover) from Pakistani insurers: about PKR 3,500-5,500 for 15 days (hellosafe.com, adamjeeinsurance.com, Dec 2026). Estimate.
+insurance_per_day: { amount: 400, currency: PKR }
 official_links:
   - label_en: German missions in Pakistan, visa information
     url: https://pakistan.diplo.de/pk-en/service/05-VisaEinreise

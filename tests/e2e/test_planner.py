@@ -52,3 +52,13 @@ def test_client_rendered_lines_keep_layout(page, base):
     page.wait_for_selector('[data-line="visa"]')
     assert page.eval_on_selector('[data-line="visa"]', "e => getComputedStyle(e).display") == "grid"
     assert page.eval_on_selector('[data-line] .est', "e => getComputedStyle(e).borderStyle") == "dashed"
+
+
+def test_required_insurance_without_price_is_flagged(page, base):
+    page.goto(base + "/visa/uae/visit/")
+    assert "Required for this visa" in page.locator("#kharcha-planner").inner_text()
+
+
+def test_schengen_trip_includes_insurance(page, base):
+    page.goto(base + "/visa/germany/visit/")
+    assert "Travel insurance" in page.locator("#kharcha-planner").inner_text()

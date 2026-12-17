@@ -7,6 +7,8 @@ region: Europe
 schengen: true
 purposes: [visit, study, work]
 summary_en: Italian visas in Pakistan are submitted at the official Italy Visa Application Centres (Islamabad, Lahore, Karachi, Quetta), booked at theitalyvisa.com. Students first pre-enrol on Universitaly.
+# Schengen insurance (EUR 30,000 cover) from Pakistani insurers: about PKR 3,500-5,500 for 15 days (hellosafe.com, adamjeeinsurance.com, Dec 2026). Estimate.
+insurance_per_day: { amount: 400, currency: PKR }
 official_links:
   - label_en: Embassy of Italy Islamabad, how to book
     url: https://ambislamabad.esteri.it/en/?p=3594

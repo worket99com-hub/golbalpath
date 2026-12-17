@@ -90,3 +90,21 @@ describe('computeTripCost', () => {
     expect(computeTripCost(base, city, g, country, fx).fundsPKR).toBe(600000);
   });
 });
+
+describe('required insurance with no known price', () => {
+  test('is flagged missing instead of silently dropped', () => {
+    const r = computeTripCost(base, city, guide, { slug: 'testland' } as Country, fx);
+    const ins = r.lines.find((l) => l.key === 'insurance')!;
+    expect(ins.missing).toBe(true);
+    expect(ins.pkr).toBe(0);
+    expect(r.flightsMissing).toBe(false);
+  });
+
+  test('view tells the traveller it is required but not in the total', async () => {
+    const { lineViews } = await import('../../src/lib/planner-view');
+    const r = computeTripCost(base, city, guide, { slug: 'testland' } as Country, fx);
+    const v = lineViews(r, { estimateCity: true, estimateFee: false, originName: 'Lahore' }).find((l) => l.key === 'insurance')!;
+    expect(v.value).toBe('—');
+    expect(v.note).toBe('Required for this visa; buy from an approved insurer. Not included in the total');
+  });
+});

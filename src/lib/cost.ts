@@ -35,7 +35,11 @@ export function computeTripCost(input: TripInput, city: City, guide: Guide, coun
       }
     : { key: 'flights', pkr: 0, missing: true };
 
-  const insurance = guide.insurance_required && country.insurance_per_day ? pkr(country.insurance_per_day) * days * travellers : 0;
+  const insurance: CostLine = !guide.insurance_required
+    ? { key: 'insurance', pkr: 0 }
+    : country.insurance_per_day
+      ? { key: 'insurance', pkr: pkr(country.insurance_per_day) * days * travellers }
+      : { key: 'insurance', pkr: 0, missing: true };
 
   const lines: CostLine[] = [
     { key: 'visa', pkr: pkr(guide.fee.value) * travellers },
@@ -44,7 +48,7 @@ export function computeTripCost(input: TripInput, city: City, guide: Guide, coun
     { key: 'food', pkr: pkr(tier.food_day) * days * travellers },
     { key: 'transport', pkr: pkr(tier.transport_day) * days * travellers },
     { key: 'attractions', pkr: pkr(city.attractions_per_person) * travellers },
-    { key: 'insurance', pkr: insurance },
+    insurance,
   ];
   const subtotalPKR = lines.reduce((s, l) => s + l.pkr, 0);
   const buffer = Math.round(subtotalPKR * BUFFER_RATE);

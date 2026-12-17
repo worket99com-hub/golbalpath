@@ -7,6 +7,8 @@ region: Europe
 schengen: true
 purposes: [visit]
 summary_en: One Schengen visa covers 29 European countries for up to 90 days in any 180. Apply to the country where you will spend the most days; in 2025 nearly half of applications made in Pakistan were refused.
+# Schengen insurance (EUR 30,000 cover) from Pakistani insurers: about PKR 3,500-5,500 for 15 days (hellosafe.com, adamjeeinsurance.com, Dec 2026). Estimate.
+insurance_per_day: { amount: 400, currency: PKR }
 official_links:
   - label_en: Germany, Schengen visa fee (Federal Foreign Office)
     url: https://www.auswaertiges-amt.de/en/-/2658682

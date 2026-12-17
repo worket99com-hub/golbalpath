@@ -22,7 +22,12 @@ export function lineViews(cost: TripCost, opts: { estimateCity: boolean; estimat
   return cost.lines
     .filter((l) => l.pkr > 0 || l.missing)
     .map((l) => {
-      if (l.missing) return { key: l.key, label: LINE_LABEL[l.key], value: '—', note: `No fare data from ${opts.originName} yet; not included in the total`, estimate: false };
+      if (l.missing) {
+        const note = l.key === 'insurance'
+          ? 'Required for this visa; buy from an approved insurer. Not included in the total'
+          : `No fare data from ${opts.originName} yet; not included in the total`;
+        return { key: l.key, label: LINE_LABEL[l.key], value: '—', note, estimate: false };
+      }
       const note = l.range ? `${formatPKR(l.range[0])} to ${formatPKR(l.range[1])}` : undefined;
       const estimate = l.key === 'visa' ? opts.estimateFee : l.key !== 'buffer' && (l.key === 'flights' || opts.estimateCity);
       return { key: l.key, label: LINE_LABEL[l.key], value: formatPKR(l.pkr), note, estimate };
