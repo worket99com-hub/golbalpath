@@ -4,6 +4,8 @@ import { decodeState, encodeState } from '../../lib/urlstate';
 import { lineViews, ORIGIN_LABEL } from '../../lib/planner-view';
 import { formatPKR } from '../../lib/money';
 import type { PlannerData } from '../../lib/planner-data';
+import { downloadCard, shareText, type ShareCardData } from './sharecard';
+import { STYLE_LABEL } from '../../lib/planner-view';
 
 export type PlannerEvent = { state: TripInput; cost: TripCost; cityName: string; countryName: string };
 
@@ -67,6 +69,15 @@ function init(root: HTMLElement): void {
     funds.textContent = cost.fundsPKR === null ? '' : `Bank statement should show at least ${formatPKR(cost.fundsPKR)}.`;
     root.querySelector<HTMLAnchorElement>('[data-next-checklist]')!.href = `/tools/checklist/?g=${city.country}-visit`;
     root.querySelector<HTMLAnchorElement>('[data-next-guide]')!.href = `/visa/${city.country}/visit/`;
+    card = {
+      title: `${city.name_en}, ${country.name_en}`,
+      subtitle: `${s.days} days, ${s.travellers} ${s.travellers === 1 ? 'traveller' : 'travellers'}, ${STYLE_LABEL[s.style]}, from ${ORIGIN_LABEL[s.origin]}`,
+      lines: lines.filter((l) => l.value !== '—').map((l) => ({ label: l.label, value: l.value })),
+      total: formatPKR(cost.totalPKR),
+      perPerson: `${formatPKR(cost.perPersonPKR)} per person`,
+      url: `${location.origin}${location.pathname}?${encodeState(s)}`,
+    };
+    wa.href = `https://wa.me/?text=${encodeURIComponent(shareText(card))}`;
     const detail: PlannerEvent = { state: s, cost, cityName: city.name_en, countryName: country.name_en };
     root.dispatchEvent(new CustomEvent('planner:update', { detail }));
   };
@@ -76,6 +87,13 @@ function init(root: HTMLElement): void {
     render(state);
     history.replaceState(null, '', `${location.pathname}?${encodeState(state)}${location.hash}`);
   };
+
+  const share = root.querySelector<HTMLElement>('[data-share]')!;
+  const btn = el('button', { type: 'button', class: 'btn', 'data-share-card': '' }, 'Card download') as HTMLButtonElement;
+  const wa = el('a', { class: 'btn wa', 'data-share-wa': '', target: '_blank', rel: 'noopener' }, 'WhatsApp par bhejein') as HTMLAnchorElement;
+  share.replaceChildren(btn, wa);
+  let card: ShareCardData | undefined;
+  btn.addEventListener('click', () => { if (card) void downloadCard(card); });
 
   form.addEventListener('submit', (e) => e.preventDefault());
   form.addEventListener('input', onChange);
