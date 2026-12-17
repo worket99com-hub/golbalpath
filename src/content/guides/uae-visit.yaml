@@ -1,0 +1,61 @@
+country: uae
+purpose: visit
+visa_name: Tourist visa, single entry, 30 or 60 days
+summary_en: A UAE tourism company, airline or hotel applies for you. The government fee for 30 days is AED 200 plus 5% VAT; agents charge more for their service.
+fee:
+  value: { amount: 210, currency: AED }
+  source: https://gdrfad.gov.ae/en/node/13896
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 2, max: 2 }
+  source: https://gdrfad.gov.ae/en/node/13896
+  checked_on: "2026-12-18"
+apply_where:
+  value: Through an accredited UAE tourism establishment, such as an airline, hotel or licensed travel agent
+  source: https://gdrfad.gov.ae/en/node/13896
+  checked_on: "2026-12-18"
+apply_url: https://gdrfad.gov.ae/en/node/13896
+documents:
+  - id: passport
+    note_en: Valid for at least six months.
+  - id: photos
+    note_en: One personal photo.
+  - id: cnic
+    note_en: Pakistani nationals must provide their national identity card.
+  - id: flight-reservation
+    note_en: A ticket to leave the UAE or continue your journey.
+  - id: travel-insurance
+    note_en: Medical insurance valid in the UAE.
+  - id: hotel-booking
+  - id: bank-statement
+    note_en: Not on the government list, but agents and airlines often ask for one.
+  - id: sponsor-letter
+    when: { sponsor: true }
+  - id: relationship-proof
+    when: { sponsor: true }
+  - id: frc
+    when: { minor: true }
+steps_en:
+  - Choose an airline, hotel or licensed UAE travel agent to sponsor your tourist visa; only accredited tourism establishments can issue it.
+  - Send them your passport copy, photo, CNIC, return ticket and UAE-valid medical insurance.
+  - The sponsor pays the government fee (AED 200 for 30 days or AED 300 for 60 days, plus 5% VAT) and adds its own service charge.
+  - The visa is usually issued within 48 hours as an e-visa. Print it and carry it with your return ticket and hotel booking.
+refusal_tips_en:
+  - Use a well-known airline or licensed agent; get the total price in writing before you pay.
+  - Make sure your name matches your passport exactly.
+  - Carry your return ticket, hotel booking and enough money; immigration can refuse entry at the airport.
+warnings_en:
+  - You cannot work on a tourist visa. Working on a visit visa is an offence under Pakistani law and in the UAE.
+  - Agents' prices include their own service charge on top of the government fee shown here.
+insurance_required: true
+main_city: dubai
+faq:
+  - q_en: Can I apply for a UAE tourist visa myself?
+    a_en: The tourist visa must be issued through an accredited UAE tourism establishment, so most people use an airline, hotel or licensed travel agent.
+  - q_en: How long can I stay?
+    a_en: 30 or 60 days on a single-entry tourist visa, depending on the visa you buy.
+official_links:
+  - label_en: GDRFA Dubai, single-entry tourist visa
+    url: https://gdrfad.gov.ae/en/node/13896
+  - label_en: ICP smart services
+    url: https://icp.gov.ae/en/

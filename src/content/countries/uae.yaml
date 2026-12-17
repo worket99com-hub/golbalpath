@@ -6,7 +6,11 @@ currency: AED
 region: Gulf
 schengen: false
 purposes: [visit, work]
-summary_en: Placeholder until Task 14 researches official sources.
+summary_en: Pakistanis need a visa in advance. A UAE tourism company, airline or hotel applies for a 30- or 60-day tourist visa for you; for work, your employer applies.
 official_links:
-  - label_en: UAE government portal
-    url: https://u.ae/
+  - label_en: GDRFA Dubai, single-entry tourist visa
+    url: https://gdrfad.gov.ae/en/node/13896
+  - label_en: ICP (federal identity and residency authority)
+    url: https://icp.gov.ae/en/
+  - label_en: MOHRE (work permits)
+    url: https://www.mohre.gov.ae/en/home.aspx

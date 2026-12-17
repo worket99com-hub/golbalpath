@@ -1,0 +1,24 @@
+slug: dubai
+country: uae
+name_en: Dubai
+name_ur: دبئی
+# Comfort tier = BudgetYourTrip averages (Nov 2026: room USD 340, food 96, transport 13); budget and standard scaled down.
+tiers:
+  budget:   { hotel_night: { amount: 70, currency: USD }, food_day: { amount: 20, currency: USD }, transport_day: { amount: 8, currency: USD } }
+  standard: { hotel_night: { amount: 140, currency: USD }, food_day: { amount: 45, currency: USD }, transport_day: { amount: 15, currency: USD } }
+  comfort:  { hotel_night: { amount: 340, currency: USD }, food_day: { amount: 96, currency: USD }, transport_day: { amount: 40, currency: USD } }
+attractions_per_person: { amount: 500, currency: AED }
+itinerary_en:
+  - { day: 1, items: [Dubai Mall, Burj Khalifa, Dubai Fountain show] }
+  - { day: 2, items: [Al Fahidi historic district, abra across Dubai Creek, Gold and Spice Souks] }
+  - { day: 3, items: [Desert safari (afternoon and evening)] }
+  - { day: 4, items: [Dubai Marina, Palm Jumeirah, Jumeirah Beach] }
+  - { day: 5, items: [Dubai Frame, Global Village (Oct to Apr)] }
+flights:
+  LHE: { low: 91000, high: 161000 }
+  KHI: { low: 82700, high: 96600 }
+peak_months: [12, 1, 2, 3]
+peak_multiplier: 1.2
+source: https://www.budgetyourtrip.com/united-arab-emirates/dubai
+checked_on: "2026-12-18"
+estimate: true

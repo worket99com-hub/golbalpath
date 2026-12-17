@@ -16,7 +16,7 @@ def test_unoffered_purpose_is_disabled(page, base):
     assert page.locator('input[name="purpose"][value="work"]').is_disabled()
     page.select_option("#pick-country", "uae")
     assert page.locator('input[name="purpose"][value="work"]').is_enabled()
-    assert page.locator('input[name="purpose"][value="visit"]').is_disabled()
+    assert page.locator('input[name="purpose"][value="study"]').is_disabled()
 
 
 def test_urdu_home(page, base):

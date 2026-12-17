@@ -1,32 +1,58 @@
 country: uae
 purpose: work
-visa_name: Employment visa
-summary_en: Placeholder summary until Task 14 researches official sources.
+visa_name: Employment visa (work permit, entry permit, then residence visa)
+summary_en: Your UAE employer applies for a MOHRE work permit and entry permit. You complete a medical test and Emirates ID after arrival; the visa usually lasts 2 years.
 fee:
   value: { amount: 0, currency: AED }
-  source: https://u.ae/
+  source: https://www.gulftoday.ae/news/2025/09/02/uae-work-visa-explained-costs-validity-and-processing-time-you-need-to-know
   checked_on: "2026-12-18"
   estimate: true
 processing_days:
   value: { min: 5, max: 30 }
-  source: https://u.ae/
+  source: https://blog.wego.com/uae-work-visa/
   checked_on: "2026-12-18"
   estimate: true
 apply_where:
-  value: Employer applies
-  source: https://u.ae/
+  value: Your employer applies through MOHRE and ICP or GDRFA Dubai
+  source: https://www.dubai.ae/web/dubai.ae/employment-in-private-sector
   checked_on: "2026-12-18"
-  estimate: true
-apply_url: https://u.ae/
+apply_url: https://www.mohre.gov.ae/en/home.aspx
 documents:
   - id: passport
+    note_en: Valid for at least six months.
+  - id: photos
   - id: job-offer
+    note_en: Signed job offer; the employer files it with the work permit application.
+  - id: degree-attested
+    note_en: Some jobs need attested degrees or professional certificates.
+  - id: medical-exam
+    note_en: Medical fitness test at an approved centre after you arrive in the UAE.
+  - id: police-certificate
+    note_en: Asked for by some employers.
   - id: protector-stamp
-steps_en: [Placeholder step.]
-refusal_tips_en: [Placeholder tip.]
-warnings_en: []
+    note_en: Register with the Protector of Emigrants in Pakistan before you leave.
+steps_en:
+  - Get a written job offer from a UAE employer, directly or through a licensed Overseas Employment Promoter (check its licence first).
+  - The employer applies to MOHRE for your work permit, then for your entry permit.
+  - In Pakistan, register with the Protector of Emigrants (Bureau of Emigration) before departure.
+  - Enter the UAE on the entry permit, then complete the medical fitness test and Emirates ID biometrics.
+  - The employer completes your residence visa, Emirates ID and labour contract; mainland residence visas are usually valid for 2 years.
+refusal_tips_en:
+  - Make sure the job title and salary in your offer match the work permit the employer files.
+  - Keep copies of your offer, contract and all receipts.
+warnings_en:
+  - Visa and work permit costs in the UAE are paid by the employer. Do not pay anyone for a "free visa".
+  - Use only licensed Overseas Employment Promoters for recruitment from Pakistan.
 insurance_required: false
-faq: []
+faq:
+  - q_en: Can I go on a visit visa and look for a job?
+    a_en: Working on a visit visa is illegal. Pakistan's Bureau of Emigration warns that taking up work abroad on a visit or Umrah visa is a punishable offence.
+  - q_en: Who pays for the work visa?
+    a_en: In the UAE the employer pays for the work permit, entry permit and residence visa.
 official_links:
-  - label_en: UAE government portal
-    url: https://u.ae/
+  - label_en: MOHRE
+    url: https://www.mohre.gov.ae/en/home.aspx
+  - label_en: Dubai government, employment in the private sector
+    url: https://www.dubai.ae/web/dubai.ae/employment-in-private-sector
+  - label_en: Bureau of Emigration, licensed promoters
+    url: https://beoe.gov.pk/index.php/performance-of-oeps
