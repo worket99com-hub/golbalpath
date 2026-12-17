@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GuideHero from '../../components/GuideHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+export async function getStaticPaths() {
+  return (await getCollection('updates')).map((p) => ({ params: { slug: p.id }, props: { entry: p } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const path = `/updates/${entry.id}/`;
+---
+<Base title={entry.data.title_en} description={entry.data.summary_en} path={path}>
+  <GuideHero>
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Updates', path: '/updates/' }, { name: entry.data.title_en, path }]} />
+    <h1>{entry.data.title_en}</h1>
+    <p class="lead">{entry.data.summary_en}</p>
+    <p class="meta"><time datetime={entry.data.date}>{entry.data.date}</time> · Source: <a class="src" href={entry.data.source} rel="noopener" target="_blank">{entry.data.source_name}</a></p>
+  </GuideHero>
+  <div class="wrap read body"><Content /><AdSlot kind="in-article" /></div>
+</Base>
+<style>
+  .meta { color: #9CC3B7; font-size: var(--step--1); }
+  .meta a { color: #CFE7DF; }
+  .body { padding-top: 1.5rem; }
+</style>

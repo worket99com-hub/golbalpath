@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GuideHero from '../../components/GuideHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+const posts = (await getCollection('updates')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+<Base title="Visa updates for Pakistanis" description="Fee changes, new rules and official visa news that affect Pakistani passport holders, each with its source." path="/updates/">
+  <Fragment slot="head"><link rel="alternate" type="application/rss+xml" title="GlobalPath updates" href="/updates/rss.xml" /></Fragment>
+  <GuideHero>
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Updates', path: '/updates/' }]} />
+    <h1>Visa updates</h1>
+    <p class="lead">New fees, rule changes and official numbers that affect Pakistani applicants.</p>
+  </GuideHero>
+  <div class="wrap read posts">
+    {posts.map((p) => (
+      <article>
+        <time datetime={p.data.date}>{p.data.date}</time>
+        <h2><a href={`/updates/${p.id}/`}>{p.data.title_en}</a></h2>
+        <p>{p.data.summary_en}</p>
+      </article>
+    ))}
+  </div>
+</Base>
+<style>
+  .posts { padding-top: 1rem; }
+  article { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+  time { font-size: var(--step--1); color: var(--muted); }
+  h2 { font-size: var(--step-1); margin: .25rem 0; }
+  h2 a { color: var(--ink); }
+</style>

@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GuideHero from '../../components/GuideHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+const guides = (await getCollection('pakistan')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Paperwork in Pakistan before you travel" description="Step-by-step guides for the Pakistani side of going abroad: passport, police character certificate, Protector of Emigrants, HEC and MOFA attestation, polio certificate and checking an agent." path="/pakistan/">
+  <GuideHero>
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Pakistan guides', path: '/pakistan/' }]} />
+    <h1>Paperwork in Pakistan</h1>
+    <p class="lead">What to get done here before any embassy will look at your file, in the right order.</p>
+  </GuideHero>
+  <div class="wrap list">
+    {guides.map((g) => (
+      <a class="item" href={`/pakistan/${g.id}/`}><strong>{g.data.title_en}</strong><span>{g.data.summary_en}</span></a>
+    ))}
+  </div>
+</Base>
+<style>
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .item { display: grid; gap: .35rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; text-decoration: none; color: var(--text); }
+  .item strong { font-family: var(--font-display); color: var(--ink); }
+  .item span { color: var(--muted); font-size: var(--step--1); }
+</style>

@@ -111,3 +111,24 @@ export const documentSchema = z.object({
   how_en: z.string(),
 });
 export type DocumentInfo = z.infer<typeof documentSchema>;
+
+export const pakistanSchema = z.object({
+  title_en: z.string(),
+  summary_en: z.string().max(300),
+  order: z.number().int().default(100),
+  fee: fact(moneySchema).optional(),
+  time: fact(z.string()).optional(),
+  apply_url: z.url(),
+  steps_en: z.array(z.string()).min(1),
+  source: z.url(),
+  checked_on: isoDate,
+});
+
+export const updateSchema = z.object({
+  title_en: z.string(),
+  date: isoDate,
+  country: z.string().optional(),
+  summary_en: z.string().max(300),
+  source: z.url(),
+  source_name: z.string(),
+});

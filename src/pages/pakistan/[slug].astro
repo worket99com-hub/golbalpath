@@ -1,0 +1,46 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GuideHero from '../../components/GuideHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Fact from '../../components/Fact.astro';
+import LastVerified from '../../components/LastVerified.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import fx from '../../data/fx.json';
+import { toPKR, formatPKR } from '../../lib/money';
+
+export async function getStaticPaths() {
+  return (await getCollection('pakistan')).map((g) => ({ params: { slug: g.id }, props: { entry: g } }));
+}
+const { entry } = Astro.props;
+const g = entry.data;
+const { Content } = await render(entry);
+const path = `/pakistan/${entry.id}/`;
+const sourceFact = { value: g.title_en, source: g.source, checked_on: g.checked_on };
+---
+<Base title={`${g.title_en}: steps, fee and time`} description={g.summary_en} path={path}>
+  <GuideHero>
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Pakistan guides', path: '/pakistan/' }, { name: g.title_en, path }]} />
+    <h1>{g.title_en}</h1>
+    <p class="lead">{g.summary_en}</p>
+    <LastVerified date={g.checked_on} />
+  </GuideHero>
+  <div class="wrap read body">
+    <dl class="facts">
+      {g.fee && <Fact name="fee" label="Fee" fact={g.fee} display={formatPKR(toPKR(g.fee.value, fx))} />}
+      {g.time && <Fact name="time" label="Time" fact={g.time} display={g.time.value} />}
+      <Fact name="source" label="Official source" fact={sourceFact} display="Official page" />
+    </dl>
+    <h2>Steps</h2>
+    <ol class="steps">{g.steps_en.map((s) => <li>{s}</li>)}</ol>
+    <p><a class="apply" href={g.apply_url} rel="noopener" target="_blank">Open the official page</a></p>
+    <AdSlot kind="in-article" />
+    <Content />
+  </div>
+</Base>
+<style>
+  .body { padding-top: 1.5rem; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; margin: 0; }
+  .steps li { margin-bottom: .4rem; }
+  .apply { display: inline-block; background: var(--jade); color: var(--ink); font-weight: 600; text-decoration: none; padding: .7rem 1.2rem; border-radius: 999px; }
+</style>
