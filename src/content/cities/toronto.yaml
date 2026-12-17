@@ -1,0 +1,23 @@
+slug: toronto
+country: canada
+name_en: Toronto
+name_ur: ٹورنٹو
+# Comfort tier = BudgetYourTrip averages (Nov 2026: room USD 170, food 105, transport 31); budget and standard scaled down.
+tiers:
+  budget:   { hotel_night: { amount: 90, currency: USD }, food_day: { amount: 25, currency: USD }, transport_day: { amount: 9, currency: USD } }
+  standard: { hotel_night: { amount: 140, currency: USD }, food_day: { amount: 50, currency: USD }, transport_day: { amount: 15, currency: USD } }
+  comfort:  { hotel_night: { amount: 250, currency: USD }, food_day: { amount: 105, currency: USD }, transport_day: { amount: 31, currency: USD } }
+attractions_per_person: { amount: 200, currency: CAD }
+itinerary_en:
+  - { day: 1, items: [CN Tower, Harbourfront, Ripley's Aquarium] }
+  - { day: 2, items: [Niagara Falls day trip] }
+  - { day: 3, items: [Royal Ontario Museum, Kensington Market, Chinatown] }
+  - { day: 4, items: [Toronto Islands ferry, St. Lawrence Market] }
+flights:
+  LHE: { low: 290000, high: 360000 }
+  KHI: { low: 210000, high: 360000 }
+peak_months: [6, 7, 8, 12]
+peak_multiplier: 1.2
+source: https://www.budgetyourtrip.com/canada/toronto
+checked_on: "2026-12-18"
+estimate: true

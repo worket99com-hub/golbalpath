@@ -1,0 +1,16 @@
+slug: canada
+name_en: Canada
+name_ur: کینیڈا
+iso2: CA
+currency: CAD
+region: North America
+schengen: false
+purposes: [visit, study, work]
+summary_en: Pakistanis apply online to IRCC and give biometrics at a visa application centre. Processing from Pakistan is slow, so apply early, and use only authorised representatives if you pay anyone.
+official_links:
+  - label_en: IRCC fee list
+    url: https://ircc.canada.ca/english/information/fees/fees.asp
+  - label_en: IRCC processing times
+    url: https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html
+  - label_en: Who can represent you for a fee
+    url: https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/service-delivery/use-representatives/who-act.html

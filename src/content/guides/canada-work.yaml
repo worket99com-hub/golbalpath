@@ -1,0 +1,47 @@
+country: canada
+purpose: work
+visa_name: Employer-specific work permit, or permanent residence through Express Entry
+summary_en: Most routes need a genuine Canadian job offer, often with an LMIA. Work permit fee CAD 155 plus CAD 85 biometrics; Express Entry leads to residence.
+fee:
+  value: { amount: 240, currency: CAD }
+  source: https://ircc.canada.ca/english/information/fees/fees.asp
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 56, max: 98 }
+  source: https://propakistani.pk/2026/09/18/canada-updates-visa-processing-time-for-pakistan-and-other-countries/
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: Online with IRCC after your employer's job offer (and LMIA, if needed)
+  source: https://ircc.canada.ca/english/information/fees/fees.asp
+  checked_on: "2026-12-18"
+apply_url: https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html
+documents:
+  - id: passport
+  - id: job-offer
+    note_en: Offer from a Canadian employer, with the LMIA number or the employer's offer number if the job is LMIA-exempt.
+  - id: degree-attested
+  - id: english-test
+  - id: police-certificate
+  - id: medical-exam
+    note_en: If IRCC asks, from a panel physician.
+  - id: protector-stamp
+steps_en:
+  - Find a genuine job offer. Many offers need the employer to get a Labour Market Impact Assessment (LMIA) first.
+  - Apply online for the work permit and pay CAD 155 plus CAD 85 biometrics.
+  - For permanent residence, create an Express Entry profile; the principal applicant fee is CAD 1,590 including the right of permanent residence fee.
+  - Register with the Protector of Emigrants in Pakistan before departure.
+refusal_tips_en:
+  - Make sure your experience matches the job's duties and the occupation code on the offer.
+warnings_en:
+  - Paying for an LMIA or a job offer is a common scam. FIA has registered cases over fake Canada work visas.
+  - Only licensed lawyers and College of Immigration and Citizenship Consultants members may charge for advice.
+insurance_required: false
+faq:
+  - q_en: Can I find work after arriving on a visitor visa?
+    a_en: No. Working without a work permit is illegal in Canada, and Pakistan's Bureau of Emigration warns that working on a visit visa is an offence.
+official_links:
+  - label_en: Work in Canada
+    url: https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html
+  - label_en: IRCC fees
+    url: https://ircc.canada.ca/english/information/fees/fees.asp

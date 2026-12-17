@@ -1,0 +1,72 @@
+country: canada
+purpose: visit
+visa_name: Visitor visa (temporary resident visa)
+summary_en: Apply online to IRCC and give biometrics in Pakistan. Fees are CAD 100 plus CAD 85 biometrics; processing from Pakistan has recently run over 100 days.
+fee:
+  value: { amount: 185, currency: CAD }
+  source: https://ircc.canada.ca/english/information/fees/fees.asp
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 86, max: 107 }
+  source: https://www.cicnews.com/2026/11/ircc-updates-processing-timelines-for-temporary-residence-applications-1182659.html
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: Online with IRCC, then biometrics at a Canada visa application centre in Pakistan
+  source: https://ircc.canada.ca/english/information/fees/fees.asp
+  checked_on: "2026-12-18"
+apply_url: https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html
+documents:
+  - id: passport
+  - id: photos
+  - id: bank-statement
+    note_en: Shows you can pay for the trip; explain large recent deposits.
+  - id: noc-employer
+    when: { employment: [employed] }
+  - id: salary-slips
+    when: { employment: [employed] }
+  - id: ntn-certificate
+    when: { employment: [business] }
+  - id: business-registration
+    when: { employment: [business] }
+  - id: student-letter
+    when: { employment: [student] }
+  - id: retirement-proof
+    when: { employment: [retired] }
+  - id: old-passports
+    when: { travelled: [gcc_asia, schengen_uk_us] }
+  - id: hotel-booking
+    note_en: Or an invitation letter from your host in Canada with their status document.
+  - id: cover-letter
+  - id: sponsor-letter
+    when: { sponsor: true }
+  - id: sponsor-bank-statement
+    when: { sponsor: true }
+  - id: relationship-proof
+    when: { sponsor: true }
+  - id: frc
+    when: { minor: true }
+  - id: parents-consent
+    when: { minor: true }
+steps_en:
+  - Create an IRCC account and complete the visitor visa application online.
+  - Pay CAD 100 for the visa and CAD 85 for biometrics.
+  - Give fingerprints and a photo at a Canada visa application centre after you receive the biometrics letter.
+  - Wait for a decision; check the current processing time for Pakistan on IRCC's website before booking anything.
+  - If approved, send your passport for the visa to be placed in it.
+refusal_tips_en:
+  - Show strong ties to Pakistan, such as a job, business, family or property.
+  - Explain the purpose of your visit and your travel history clearly.
+  - Keep funds steady; sudden large deposits without explanation are a common refusal reason.
+warnings_en:
+  - In Canada only licensed lawyers and members of the College of Immigration and Citizenship Consultants may charge you for immigration advice. Fake "work visa" offers are common.
+insurance_required: false
+main_city: toronto
+faq:
+  - q_en: How long does it take from Pakistan?
+    a_en: IRCC's estimate changes weekly; in November 2026 it was 107 days for visitor visas applied for from Pakistan.
+official_links:
+  - label_en: Visit Canada
+    url: https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html
+  - label_en: Processing times
+    url: https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html

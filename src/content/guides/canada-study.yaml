@@ -1,0 +1,57 @@
+country: canada
+purpose: study
+visa_name: Study permit
+summary_en: Get admission from a designated school, show CAD 23,448 for first-year living costs plus tuition, and apply online. Fee CAD 150 plus CAD 85 biometrics.
+fee:
+  value: { amount: 235, currency: CAD }
+  source: https://ircc.canada.ca/english/information/fees/fees.asp
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 49, max: 105 }
+  source: https://propakistani.pk/2026/07/31/canada-increases-study-and-work-permit-wait-time-for-pakistanis/
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: Online with IRCC, then biometrics at a Canada visa application centre in Pakistan
+  source: https://ircc.canada.ca/english/information/fees/fees.asp
+  checked_on: "2026-12-18"
+apply_url: https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html
+funds_rule:
+  value: { kind: fixed, amount: { amount: 23448, currency: CAD } }
+  source: https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html
+  checked_on: "2026-12-18"
+documents:
+  - id: passport
+  - id: admission-letter
+    note_en: Letter of acceptance from a designated learning institution.
+  - id: proof-of-funds
+    note_en: CAD 23,448 for one person's first-year living costs outside Quebec (applications from 1 September 2026), plus tuition and travel.
+  - id: english-test
+  - id: degree-attested
+  - id: medical-exam
+    note_en: If IRCC asks, from a panel physician.
+  - id: sponsor-letter
+    when: { sponsor: true }
+  - id: sponsor-bank-statement
+    when: { sponsor: true }
+steps_en:
+  - Get a letter of acceptance from a designated learning institution.
+  - Arrange funds for tuition, CAD 23,448 for living costs (one person) and travel.
+  - Apply online for a study permit and pay CAD 150 plus CAD 85 biometrics.
+  - Give biometrics, and do a medical exam if asked.
+  - Check the current processing time for Pakistan and apply well before your intake.
+refusal_tips_en:
+  - Show where the money came from, not only the balance.
+  - Explain why this course fits your previous studies and career.
+warnings_en:
+  - Living-cost amounts do not include tuition and transport; you must show those too.
+  - Only licensed representatives may charge for Canadian immigration advice.
+insurance_required: false
+faq:
+  - q_en: How much money do I need?
+    a_en: CAD 23,448 for one person's first-year living costs outside Quebec, plus tuition and travel. Family members add more.
+official_links:
+  - label_en: Study permit
+    url: https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html
+  - label_en: Proof of financial support
+    url: https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html
