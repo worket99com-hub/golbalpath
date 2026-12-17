@@ -57,3 +57,9 @@ def test_blocked_storage_does_not_break(page, base):
 def test_checklist_embedded_in_guide(page, base):
     page.goto(base + "/visa/turkey/visit/")
     assert page.locator("#documents [data-checklist]").count() == 1
+
+
+def test_client_rendered_items_keep_layout(page, base):
+    page.goto(base + "/tools/checklist/?g=turkey-visit")
+    page.wait_for_selector("[data-item] label")
+    assert page.eval_on_selector("[data-item] label", "e => getComputedStyle(e).display") == "flex"

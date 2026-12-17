@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Picker from './Picker.astro';
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const guides = (await getCollection('guides')).map((g) => g.data);
+const countries = (await getCollection('countries'))
+  .map((c) => c.data)
+  .map((c) => ({ slug: c.slug, name: lang === 'ur' ? c.name_ur : c.name_en, offered: c.purposes.filter((p) => guides.some((g) => g.country === c.slug && g.purpose === p)) }))
+  .filter((c) => c.offered.length > 0)
+  .sort((a, b) => a.name.localeCompare(b.name, lang));
+const path = lang === 'ur' ? '/ur/' : '/';
+const altPath = lang === 'ur' ? '/' : '/ur/';
+---
+<Base title={t('meta.home.title', lang)} description={t('meta.home.description', lang)} path={path} altPath={altPath} lang={lang}>
+  <section class="hero">
+    <svg class="guilloche" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {Array.from({ length: 18 }, (_, i) => (
+        <path d={`M-20 ${20 + i * 16} C 140 ${-10 + i * 16}, 260 ${70 + i * 16}, 380 ${24 + i * 16} S 560 ${-6 + i * 16}, 640 ${34 + i * 16}`} fill="none" stroke="#3DDC97" stroke-opacity="0.1" />
+      ))}
+    </svg>
+    <div class="wrap hero-grid">
+      <div class="copy">
+        <h1>{t('home.title', lang)}</h1>
+        <p class="lead">{t('home.lead', lang)}</p>
+        <p class="trust">{t('home.trust', lang)}</p>
+        {lang === 'ur' && <p class="trust">{t('home.lang_note', lang)}</p>}
+      </div>
+      <Picker lang={lang} countries={countries} />
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>{t('home.tools', lang)}</h2>
+    <div class="tools">
+      <a class="tool" href="/tools/kharcha-planner/"><strong>{t('tool.planner.title', lang)}</strong><span>{t('tool.planner.text', lang)}</span></a>
+      <a class="tool" href="/tools/checklist/"><strong>{t('tool.checklist.title', lang)}</strong><span>{t('tool.checklist.text', lang)}</span></a>
+      <a class="tool" href="/pakistan/"><strong>{t('home.pakistan', lang)}</strong><span>{t('home.pakistan_text', lang)}</span></a>
+    </div>
+    <h2>{t('home.countries', lang)}</h2>
+    <ul class="countries">
+      {countries.map((c) => <li><a href={`/visa/${c.slug}/`}>{c.name}</a></li>)}
+    </ul>
+  </section>
+</Base>
+<style>
+  .hero { position: relative; background: var(--ink); color: #E8F5F0; overflow: hidden; padding: 2.5rem 0 3rem; }
+  .guilloche { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-grid { position: relative; display: grid; gap: 2rem; align-items: center; }
+  h1 { color: #fff; font-size: clamp(2.1rem, 7vw, 3.6rem); max-width: 14ch; margin-bottom: .4em; }
+  .lead { font-size: var(--step-1); line-height: 1.5; color: #CFE7DF; max-width: 36rem; }
+  .trust { color: #9CC3B7; font-size: var(--step--1); max-width: 34rem; border-left: 3px solid var(--saffron); padding-left: .75rem; }
+  :global([dir='rtl']) .trust { border-left: 0; border-right: 3px solid var(--saffron); padding-left: 0; padding-right: .75rem; }
+  .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+  .tool { display: grid; gap: .35rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem; text-decoration: none; color: var(--text); }
+  .tool strong { font-family: var(--font-display); color: var(--ink); font-size: var(--step-1); }
+  :global([lang='ur']) .tool strong { font-family: var(--font-urdu); }
+  .tool:hover { border-color: var(--jade-deep); }
+  .countries { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .countries a { display: inline-block; padding: .5rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.2fr 1fr; } }
+</style>

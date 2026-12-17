@@ -94,9 +94,9 @@ const countryName = (slug: string) => data.countries.find((c) => c.slug === slug
   .chip input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
   .chip input:focus-visible + span { outline: 3px solid var(--saffron); }
   .lines { list-style: none; padding: 0; margin: 0; display: grid; }
-  .lines li { display: grid; grid-template-columns: 1fr auto; gap: 0 .75rem; padding: .55rem 0; border-bottom: 1px dashed var(--line); }
-  .lines small { grid-column: 1 / -1; color: var(--muted); font-size: .8rem; }
-  .est { margin-left: .4rem; font-size: .7rem; border: 1px dashed var(--warn-line); border-radius: 999px; padding: 0 .45rem; color: #7A5300; font-weight: 500; }
+  .lines :global(li) { display: grid; grid-template-columns: 1fr auto; gap: 0 .75rem; padding: .55rem 0; border-bottom: 1px dashed var(--line); }
+  .lines :global(small) { grid-column: 1 / -1; color: var(--muted); font-size: .8rem; }
+  .lines :global(.est), .est { margin-left: .4rem; font-size: .7rem; border: 1px dashed var(--warn-line); border-radius: 999px; padding: 0 .45rem; color: #7A5300; font-weight: 500; }
   .total { display: grid; grid-template-columns: 1fr auto; align-items: baseline; background: var(--ink); color: #fff; border-radius: var(--radius-sm); padding: 1rem 1.1rem; margin-top: .75rem; }
   .total strong { font-family: var(--font-display); font-size: var(--step-2); color: var(--jade); }
   .total [data-per-person] { grid-column: 1 / -1; color: #BFD8D1; font-size: var(--step--1); }

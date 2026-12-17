@@ -45,3 +45,10 @@ def test_planner_bad_url_still_renders(page, base):
     assert page.input_value("#p-travellers") == "10"
     assert "NaN" not in page.locator("body").inner_text()
     assert page.errors == []
+
+
+def test_client_rendered_lines_keep_layout(page, base):
+    page.goto(base + "/tools/kharcha-planner/?d=6")
+    page.wait_for_selector('[data-line="visa"]')
+    assert page.eval_on_selector('[data-line="visa"]', "e => getComputedStyle(e).display") == "grid"
+    assert page.eval_on_selector('[data-line] .est', "e => getComputedStyle(e).borderStyle") == "dashed"

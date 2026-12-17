@@ -1,0 +1,23 @@
+{
+  "meta.home.title": "GlobalPath: visa guides and tools for Pakistanis",
+  "meta.home.description": "Choose a country and a purpose, and get the full route: documents, fees in rupees, total trip cost and a personal checklist, with every fact linked to its official source.",
+  "home.title": "Where do you want to go?",
+  "home.lead": "Pick a country and a purpose. Get the documents, fees in rupees, the full trip cost and a checklist made for a Pakistani passport.",
+  "picker.country": "Country",
+  "picker.choose": "Choose a country",
+  "picker.purpose": "Purpose",
+  "picker.go": "Show me the route",
+  "purpose.visit": "Visit",
+  "purpose.study": "Study",
+  "purpose.work": "Work",
+  "home.tools": "Tools",
+  "tool.planner.title": "Kharcha Planner",
+  "tool.planner.text": "Total trip cost in rupees for your city, days and travel style.",
+  "tool.checklist.title": "Document checklist",
+  "tool.checklist.text": "Four questions, and only the documents your case needs.",
+  "home.countries": "Countries",
+  "home.pakistan": "Paperwork in Pakistan",
+  "home.pakistan_text": "Passport, police certificate, Protector and attestation, step by step.",
+  "home.trust": "Every fee and rule links to the official page it came from, with the date we checked it.",
+  "home.lang_note": "Guides are in English for now. Urdu versions are on the way."
+}

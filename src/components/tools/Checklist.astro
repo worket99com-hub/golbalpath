@@ -57,12 +57,12 @@ const items = buildChecklist(profile, guide.documents, data.lib);
   .c-form .wide { grid-column: 1 / -1; }
   .c-form select { padding: .6rem .7rem; border: 1px solid var(--line); border-radius: var(--radius-sm); min-height: 44px; background: #fff; }
   .c-form .tick { display: flex; align-items: center; gap: .5rem; color: var(--text); font-weight: 500; }
-  .tick input, .items input { width: 1.2rem; height: 1.2rem; accent-color: var(--jade-deep); }
+  .tick input, .items :global(input) { width: 1.2rem; height: 1.2rem; accent-color: var(--jade-deep); }
   .progress { font-weight: 600; margin: 1rem 0 .25rem; }
   .items { padding-left: 1.25rem; display: grid; gap: .4rem; }
-  .items label { display: flex; gap: .55rem; align-items: center; font-weight: 600; }
-  .items p { margin: .1rem 0 0 1.75rem; color: var(--muted); font-size: var(--step--1); }
-  .items li:has(input:checked) .title { text-decoration: line-through; color: var(--muted); }
+  .items :global(label) { display: flex; gap: .55rem; align-items: center; font-weight: 600; }
+  .items :global(p) { margin: .1rem 0 0 1.75rem; color: var(--muted); font-size: var(--step--1); }
+  .items :global(li:has(input:checked) .title) { text-decoration: line-through; color: var(--muted); }
   .c-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
   .btn { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border-radius: 999px; border: 0; background: var(--jade); color: var(--ink); font-weight: 600; text-decoration: none; cursor: pointer; }
   .wa { background: #1FAF5A; color: #fff; }

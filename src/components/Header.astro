@@ -15,8 +15,8 @@ const switchHref = altPath ?? (lang === 'en' ? '/ur/' : '/');
       <a href="/tools/checklist/">{lang === 'ur' ? 'چیک لسٹ' : 'Checklist'}</a>
       <a href="/pakistan/">{lang === 'ur' ? 'پاکستان گائیڈز' : 'Pakistan guides'}</a>
       <a href="/updates/">{lang === 'ur' ? 'اپڈیٹس' : 'Updates'}</a>
-      <a class="lang" href={switchHref} hreflang={lang === 'en' ? 'ur' : 'en'} lang={lang === 'en' ? 'ur' : 'en'}>{lang === 'en' ? 'اردو' : 'English'}</a>
     </nav>
+    <a class="lang" href={switchHref} hreflang={lang === 'en' ? 'ur' : 'en'} lang={lang === 'en' ? 'ur' : 'en'}>{lang === 'en' ? 'اردو' : 'English'}</a>
   </div>
 </header>
 <style>
@@ -26,9 +26,10 @@ const switchHref = altPath ?? (lang === 'en' ? '/ur/' : '/');
   nav { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; }
   nav a { color: #CFE7DF; text-decoration: none; padding: .45rem .7rem; border-radius: 999px; white-space: nowrap; font-size: var(--step--1); }
   nav a:hover { background: rgba(61,220,151,.14); color: #fff; }
-  nav a.lang { border: 1px solid rgba(244,183,64,.6); color: var(--saffron); }
+  .lang { color: var(--saffron); text-decoration: none; padding: .35rem .8rem; border: 1px solid rgba(244,183,64,.6); border-radius: 999px; white-space: nowrap; font-size: var(--step--1); }
+  nav { flex: 1; justify-content: flex-end; }
   @media (max-width: 760px) {
     .bar { flex-wrap: wrap; padding-block: .5rem; }
-    nav { width: 100%; }
+    nav { order: 3; width: 100%; flex-basis: 100%; justify-content: flex-start; }
   }
 </style>
