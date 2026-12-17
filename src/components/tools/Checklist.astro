@@ -1,0 +1,70 @@
+---
+import { buildChecklist, type Profile } from '../../lib/checklist';
+import type { ChecklistData } from '../../lib/checklist-data';
+interface Props { data: ChecklistData; fixedGuide?: string }
+const { data, fixedGuide } = Astro.props;
+const guideId = fixedGuide ?? data.guides[0].id;
+const guide = data.guides.find((g) => g.id === guideId)!;
+const profile: Profile = { employment: 'employed', sponsor: false, minor: false, travelled: 'none' };
+const items = buildChecklist(profile, guide.documents, data.lib);
+---
+<div class="checklist" data-checklist data-fixed-guide={fixedGuide}>
+  <form class="c-form" data-checklist-form>
+    {!fixedGuide && (
+      <label class="wide">Visa
+        <select id="c-guide" name="guide">{data.guides.map((g) => <option value={g.id} selected={g.id === guideId}>{g.label}</option>)}</select>
+      </label>
+    )}
+    <label>Your work
+      <select id="c-employment" name="employment">
+        <option value="employed">Job (salaried)</option>
+        <option value="business">Own business</option>
+        <option value="student">Student</option>
+        <option value="unemployed">Not working</option>
+        <option value="retired">Retired</option>
+      </select>
+    </label>
+    <label>Travelled abroad before?
+      <select id="c-travelled" name="travelled">
+        <option value="none">Never</option>
+        <option value="gcc_asia">Gulf or Asia</option>
+        <option value="schengen_uk_us">Europe, UK or USA</option>
+      </select>
+    </label>
+    <label class="tick"><input type="checkbox" id="c-sponsor" name="sponsor" /> Someone else is paying</label>
+    <label class="tick"><input type="checkbox" id="c-minor" name="minor" /> Traveller is under 18</label>
+  </form>
+  <p class="progress" data-progress>0 / {items.length} ready</p>
+  <ol class="items" data-items>
+    {items.map((i) => (
+      <li data-item={i.id}><label><input type="checkbox" /><span class="title">{i.title_en}</span></label><p>{i.note_en}</p></li>
+    ))}
+  </ol>
+  <div class="c-actions">
+    <button type="button" class="btn" data-print>PDF save</button>
+    <a class="btn wa" data-check-wa target="_blank" rel="noopener" href="https://wa.me/">WhatsApp par bhejein</a>
+  </div>
+  <script type="application/json" data-checklist-json set:html={JSON.stringify(data)} />
+</div>
+<script>
+  import { initChecklists } from './checklist.client';
+  initChecklists();
+</script>
+<style>
+  .checklist { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+  .c-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1rem; }
+  .c-form label { display: grid; gap: .3rem; font-size: var(--step--1); font-weight: 600; color: var(--muted); }
+  .c-form .wide { grid-column: 1 / -1; }
+  .c-form select { padding: .6rem .7rem; border: 1px solid var(--line); border-radius: var(--radius-sm); min-height: 44px; background: #fff; }
+  .c-form .tick { display: flex; align-items: center; gap: .5rem; color: var(--text); font-weight: 500; }
+  .tick input, .items input { width: 1.2rem; height: 1.2rem; accent-color: var(--jade-deep); }
+  .progress { font-weight: 600; margin: 1rem 0 .25rem; }
+  .items { padding-left: 1.25rem; display: grid; gap: .4rem; }
+  .items label { display: flex; gap: .55rem; align-items: center; font-weight: 600; }
+  .items p { margin: .1rem 0 0 1.75rem; color: var(--muted); font-size: var(--step--1); }
+  .items li:has(input:checked) .title { text-decoration: line-through; color: var(--muted); }
+  .c-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border-radius: 999px; border: 0; background: var(--jade); color: var(--ink); font-weight: 600; text-decoration: none; cursor: pointer; }
+  .wa { background: #1FAF5A; color: #fff; }
+  @media (max-width: 600px) { .c-form { grid-template-columns: 1fr; } }
+</style>

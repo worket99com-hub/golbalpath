@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import GuideHero from '../../components/GuideHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Checklist from '../../components/tools/Checklist.astro';
+import { loadChecklistData } from '../../lib/checklist-data';
+const data = await loadChecklistData();
+---
+<Base title="Personal visa document checklist" description="Answer four questions and get the exact documents your visa needs as a Pakistani applicant, tick them off as you collect them, then save as PDF or send on WhatsApp." path="/tools/checklist/">
+  <GuideHero>
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Checklist', path: '/tools/checklist/' }]} />
+    <h1>Your document checklist</h1>
+    <p class="lead">Answer four questions. The list changes to match your case, and your ticks stay saved on this phone.</p>
+  </GuideHero>
+  <div class="wrap read" style="margin-top:1.5rem"><Checklist data={data} /></div>
+</Base>
