@@ -1,0 +1,54 @@
+country: italy
+purpose: study
+visa_name: National study visa (type D, university enrolment)
+summary_en: Pre-enrol on Universitaly and wait for your university to validate it; then show at least EUR 10,179.85 a year. The visa centre contacts you for an appointment.
+fee:
+  value: { amount: 50, currency: EUR }
+  source: https://ambislamabad.esteri.it/wp-content/uploads/2026/06/ME10_Study-visa-D.pdf
+  checked_on: "2026-12-18"
+  estimate: true
+processing_days:
+  value: { min: 30, max: 90 }
+  source: https://ambislamabad.esteri.it/wp-content/uploads/2026/06/ME10_Study-visa-D.pdf
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: Italy Visa Application Centre, after your Universitaly pre-enrolment is validated
+  source: https://ambislamabad.esteri.it/en/?p=3594
+  checked_on: "2026-12-18"
+apply_url: https://www.universitaly.it/
+funds_rule:
+  value: { kind: fixed, amount: { amount: 10179.85, currency: EUR } }
+  source: https://ambislamabad.esteri.it/wp-content/uploads/2026/06/ME10_Study-visa-D.pdf
+  checked_on: "2026-12-18"
+documents:
+  - id: passport
+  - id: admission-letter
+    note_en: Universitaly pre-enrolment summary validated by the university and signed by you.
+  - id: proof-of-funds
+    note_en: At least EUR 10,179.85 a year in an account in your name, from lawful and traceable sources; cash is not accepted.
+  - id: bank-statement
+    note_en: 6 months, stamped and signed by the bank.
+  - id: degree-attested
+  - id: travel-insurance
+  - id: flight-reservation
+  - id: cnic
+steps_en:
+  - Pre-enrol on the Universitaly portal and wait until your university validates it.
+  - The visa centre contacts validated students with an appointment; do not book a study visa through the normal Schengen route.
+  - Arrange funds of at least EUR 10,179.85 a year in your own account.
+  - Submit your documents before the academic-year deadline (for 2026/27 intakes, many Italian missions set 30 November 2026).
+refusal_tips_en:
+  - Keep the money in your own name and show where it came from.
+warnings_en:
+  - The study visa fee shown is an estimate; confirm the amount with the visa centre.
+  - Only students with validated Universitaly pre-enrolment can apply.
+insurance_required: true
+faq:
+  - q_en: How much money does Italy require for a student visa?
+    a_en: At least EUR 10,179.85 a year for the 2026/27 and 2027/28 academic years.
+official_links:
+  - label_en: Embassy of Italy Islamabad, study visa checklist (PDF)
+    url: https://ambislamabad.esteri.it/wp-content/uploads/2026/06/ME10_Study-visa-D.pdf
+  - label_en: Universitaly
+    url: https://www.universitaly.it/

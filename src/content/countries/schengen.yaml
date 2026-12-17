@@ -1,0 +1,14 @@
+slug: schengen
+name_en: Schengen area (Europe)
+name_ur: شینگن (یورپ)
+iso2: EU
+currency: EUR
+region: Europe
+schengen: true
+purposes: [visit]
+summary_en: One Schengen visa covers 29 European countries for up to 90 days in any 180. Apply to the country where you will spend the most days; in 2025 nearly half of applications made in Pakistan were refused.
+official_links:
+  - label_en: Germany, Schengen visa fee (Federal Foreign Office)
+    url: https://www.auswaertiges-amt.de/en/-/2658682
+  - label_en: EU regulation setting the EUR 90 fee
+    url: https://eur-lex.europa.eu/eli/reg_del/2024/1415/oj/eng

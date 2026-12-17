@@ -1,0 +1,64 @@
+country: germany
+purpose: visit
+visa_name: Schengen visa (type C)
+summary_en: Book an online appointment at the German Embassy Islamabad or Consulate Karachi. Fee EUR 90; Germany refused 24.2% of applications made in Pakistan in 2025.
+fee:
+  value: { amount: 90, currency: EUR }
+  source: https://www.auswaertiges-amt.de/en/-/2658682
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 15, max: 45 }
+  source: https://www.auswaertiges-amt.de/en/-/2658682
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: German Embassy Islamabad, or Consulate General Karachi for Sindh and Balochistan (online appointments only)
+  source: https://pakistan.diplo.de/pk-en/service/05-VisaEinreise
+  checked_on: "2026-12-18"
+apply_url: https://pakistan.diplo.de/pk-en/service/05-VisaEinreise
+refusal_rate:
+  value: { year: 2025, rate: 0.242 }
+  source: https://minutemirror.com.pk/pakistanis-paid-rs7-4bn-for-schengen-visas-they-never-got-674112/
+  checked_on: "2026-12-18"
+documents:
+  - id: passport
+  - id: photos
+  - id: travel-insurance
+    note_en: At least EUR 30,000 medical cover, valid in all Schengen countries.
+  - id: bank-statement
+  - id: noc-employer
+    when: { employment: [employed] }
+  - id: salary-slips
+    when: { employment: [employed] }
+  - id: ntn-certificate
+    when: { employment: [business] }
+  - id: student-letter
+    when: { employment: [student] }
+  - id: flight-reservation
+  - id: hotel-booking
+    note_en: Or an invitation from your host in Germany.
+  - id: cover-letter
+  - id: old-passports
+    when: { travelled: [gcc_asia, schengen_uk_us] }
+  - id: sponsor-letter
+    when: { sponsor: true }
+  - id: frc
+    when: { minor: true }
+steps_en:
+  - Book the right visa category on the German missions' online appointment system; wrongly booked appointments are not honoured.
+  - Applicants from Sindh and Balochistan apply at the Consulate General in Karachi; everyone else at the Embassy in Islamabad.
+  - In Islamabad pay the fee in rupees at the designated bank (the bank adds its own charge); in Karachi pay in cash at submission.
+  - Submit your documents and fingerprints in person.
+refusal_tips_en:
+  - Germany has no outsourced visa centre in Pakistan; ignore anyone selling "embassy appointments".
+  - Match your itinerary, bookings and leave dates exactly.
+warnings_en:
+  - The German missions say they have not outsourced visa services to any private provider or travel agent.
+insurance_required: true
+main_city: berlin
+faq:
+  - q_en: Is there a VFS centre for Germany in Pakistan?
+    a_en: No. The German missions in Pakistan receive visa applications themselves, by online appointment.
+official_links:
+  - label_en: German missions in Pakistan, visas
+    url: https://pakistan.diplo.de/pk-en/service/05-VisaEinreise

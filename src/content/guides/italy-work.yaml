@@ -1,0 +1,45 @@
+country: italy
+purpose: work
+visa_name: National work visa (type D, with nulla osta)
+summary_en: Your Italian employer must first get a work permit (nulla osta) under the Decreto Flussi quota; then you apply for a EUR 116 work visa at the Italy visa centre.
+fee:
+  value: { amount: 116, currency: EUR }
+  source: https://visa.vfsglobal.com/one-pager/italy/pakistan/islamabad/english/work.html
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 30, max: 90 }
+  source: https://ambislamabad.esteri.it/wp-content/uploads/2026/06/MI06_VISTO-PER-LAVORO-SUBORDINATO_ITA_Islamabad.rev_.pdf
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: Italy Visa Application Centre (Islamabad, Lahore, Karachi or Quetta), after the employer's nulla osta is issued
+  source: https://ambislamabad.esteri.it/en/?p=3594
+  checked_on: "2026-12-18"
+apply_url: https://ambislamabad.esteri.it/en/?p=3594
+documents:
+  - id: passport
+  - id: job-offer
+    note_en: The nulla osta issued by the immigration desk (SUI) in Italy and the employment contract document it issues.
+  - id: degree-attested
+  - id: police-certificate
+  - id: protector-stamp
+  - id: photos
+steps_en:
+  - An Italian employer offers you a job and applies in Italy for your nulla osta (work authorisation) during the Decreto Flussi quota windows.
+  - Once the nulla osta is issued (valid six months), book a work visa appointment at the Italy visa centre and pay EUR 116 plus the centre's service fee.
+  - Register with the Protector of Emigrants in Pakistan before you travel.
+  - After arrival, sign the residence contract and apply for your permit in Italy.
+refusal_tips_en:
+  - Check that names and passport numbers on the nulla osta match your passport exactly.
+warnings_en:
+  - The nulla osta is checked in Italy; the embassy asks applicants not to email it to verify one.
+  - Never pay anyone in Pakistan for a "job plus visa" package; only your employer can apply for the nulla osta, in Italy.
+insurance_required: false
+faq:
+  - q_en: Can I apply for an Italian work visa without an employer?
+    a_en: No. An Italian employer must obtain your nulla osta first; you apply for the visa only after it is issued.
+official_links:
+  - label_en: Embassy of Italy Islamabad, work visa checklist (PDF, Italian)
+    url: https://ambislamabad.esteri.it/wp-content/uploads/2026/06/MI06_VISTO-PER-LAVORO-SUBORDINATO_ITA_Islamabad.rev_.pdf
+  - label_en: Italy visa centre, work visa fee
+    url: https://visa.vfsglobal.com/one-pager/italy/pakistan/islamabad/english/work.html

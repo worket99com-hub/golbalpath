@@ -1,0 +1,16 @@
+slug: germany
+name_en: Germany
+name_ur: جرمنی
+iso2: DE
+currency: EUR
+region: Europe
+schengen: true
+purposes: [visit, study, work]
+summary_en: The German Embassy in Islamabad and the Consulate General in Karachi take visa applications directly, with online appointments; Germany has not outsourced visas to any agent.
+official_links:
+  - label_en: German missions in Pakistan, visa information
+    url: https://pakistan.diplo.de/pk-en/service/05-VisaEinreise
+  - label_en: Make it in Germany (work)
+    url: https://www.make-it-in-germany.com/en/
+  - label_en: Blocked account for students (Federal Foreign Office)
+    url: https://www.auswaertiges-amt.de/en/sperrkonto/388600

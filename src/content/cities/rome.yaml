@@ -1,0 +1,25 @@
+slug: rome
+country: italy
+name_en: Rome
+name_ur: روم
+# Comfort tier near BudgetYourTrip averages (2024: room EUR 177, food 83, transport 21); budget and standard scaled down.
+tiers:
+  budget:   { hotel_night: { amount: 75, currency: EUR }, food_day: { amount: 30, currency: EUR }, transport_day: { amount: 8, currency: EUR } }
+  standard: { hotel_night: { amount: 130, currency: EUR }, food_day: { amount: 50, currency: EUR }, transport_day: { amount: 12, currency: EUR } }
+  comfort:  { hotel_night: { amount: 177, currency: EUR }, food_day: { amount: 83, currency: EUR }, transport_day: { amount: 21, currency: EUR } }
+attractions_per_person: { amount: 90, currency: EUR }
+itinerary_en:
+  - { day: 1, items: [Colosseum, Roman Forum, Palatine Hill] }
+  - { day: 2, items: [Vatican Museums, St Peter's Basilica] }
+  - { day: 3, items: [Trevi Fountain, Pantheon, Piazza Navona, Spanish Steps] }
+  - { day: 4, items: [Trastevere, Villa Borghese] }
+flights:
+  LHE: { low: 235000, high: 280000 }
+  ISB: { low: 228000, high: 280000 }
+  KHI: { low: 160000, high: 270000 }
+  SKT: { low: 235000, high: 285000 }
+peak_months: [4, 5, 6, 7, 8, 9]
+peak_multiplier: 1.2
+source: https://www.budgetyourtrip.com/italy/rome
+checked_on: "2026-12-18"
+estimate: true

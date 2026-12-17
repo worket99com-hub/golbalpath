@@ -1,0 +1,51 @@
+country: germany
+purpose: study
+visa_name: National student visa (type D)
+summary_en: Get admission, open a blocked account with EUR 11,904 (EUR 992 a month), and apply at the German Embassy or Consulate in Pakistan. National visa fee EUR 75.
+fee:
+  value: { amount: 75, currency: EUR }
+  source: https://pakistan.diplo.de/pk-en/service/05-VisaEinreise
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 30, max: 90 }
+  source: https://pakistan.diplo.de/pk-en/service/05-VisaEinreise
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: German Embassy Islamabad, or Consulate General Karachi for Sindh and Balochistan
+  source: https://pakistan.diplo.de/pk-en/service/05-VisaEinreise
+  checked_on: "2026-12-18"
+apply_url: https://pakistan.diplo.de/pk-en/service/05-VisaEinreise
+funds_rule:
+  value: { kind: fixed, amount: { amount: 11904, currency: EUR } }
+  source: https://www.auswaertiges-amt.de/en/sperrkonto/388600
+  checked_on: "2026-12-18"
+documents:
+  - id: passport
+  - id: admission-letter
+  - id: proof-of-funds
+    note_en: Blocked account (Sperrkonto) allowing withdrawals of EUR 992 a month, or a recognised scholarship.
+  - id: degree-attested
+  - id: english-test
+    note_en: Or a German-language certificate, depending on the course.
+  - id: travel-insurance
+    note_en: Health insurance until you enrol in German health insurance.
+steps_en:
+  - Get admission (or conditional admission) from a German university.
+  - Open a blocked account with EUR 11,904 for one year, released at EUR 992 a month.
+  - Book a national visa appointment at the German mission for your province and pay EUR 75.
+  - Submit your file and attend the interview if invited.
+refusal_tips_en:
+  - Show how the course fits your earlier studies and career plan.
+  - Use only recognised blocked account providers.
+warnings_en:
+  - Students on a scholarship from a recognised body may not need a blocked account; check your letter.
+insurance_required: true
+faq:
+  - q_en: How much money do I need?
+    a_en: EUR 11,904 for the first year in a blocked account, which releases EUR 992 a month.
+official_links:
+  - label_en: Blocked account (Federal Foreign Office)
+    url: https://www.auswaertiges-amt.de/en/sperrkonto/388600
+  - label_en: German missions in Pakistan
+    url: https://pakistan.diplo.de/pk-en/service/05-VisaEinreise

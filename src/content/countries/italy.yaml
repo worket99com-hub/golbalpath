@@ -1,0 +1,16 @@
+slug: italy
+name_en: Italy
+name_ur: اٹلی
+iso2: IT
+currency: EUR
+region: Europe
+schengen: true
+purposes: [visit, study, work]
+summary_en: Italian visas in Pakistan are submitted at the official Italy Visa Application Centres (Islamabad, Lahore, Karachi, Quetta), booked at theitalyvisa.com. Students first pre-enrol on Universitaly.
+official_links:
+  - label_en: Embassy of Italy Islamabad, how to book
+    url: https://ambislamabad.esteri.it/en/?p=3594
+  - label_en: Consulate General of Italy Karachi
+    url: https://conskarachi.esteri.it/en/news/
+  - label_en: Universitaly (student pre-enrolment)
+    url: https://www.universitaly.it/

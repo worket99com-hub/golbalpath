@@ -1,0 +1,77 @@
+country: schengen
+purpose: visit
+visa_name: Schengen short-stay visa (type C)
+summary_en: Apply to the embassy or visa centre of your main destination. Fee EUR 90; you need travel insurance and a strong file, as refusals for Pakistanis are high.
+fee:
+  value: { amount: 90, currency: EUR }
+  source: https://www.auswaertiges-amt.de/en/-/2658682
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 15, max: 45 }
+  source: https://www.auswaertiges-amt.de/en/-/2658682
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: The embassy, consulate or official visa centre of the country where you will stay longest
+  source: https://ambislamabad.esteri.it/en/?p=2974
+  checked_on: "2026-12-18"
+apply_url: https://www.auswaertiges-amt.de/en/-/2658682
+refusal_rate:
+  value: { year: 2025, rate: 0.459 }
+  source: https://minutemirror.com.pk/pakistanis-paid-rs7-4bn-for-schengen-visas-they-never-got-674112/
+  checked_on: "2026-12-18"
+documents:
+  - id: passport
+    note_en: Issued within the last 10 years and valid at least 3 months after you leave the Schengen area, with two blank pages.
+  - id: photos
+  - id: travel-insurance
+    note_en: Medical cover of at least EUR 30,000 for the whole stay, valid in all Schengen countries.
+  - id: bank-statement
+    note_en: Usually 6 months, stamped and signed by the bank.
+  - id: noc-employer
+    when: { employment: [employed] }
+  - id: salary-slips
+    when: { employment: [employed] }
+  - id: ntn-certificate
+    when: { employment: [business] }
+  - id: business-registration
+    when: { employment: [business] }
+  - id: student-letter
+    when: { employment: [student] }
+  - id: retirement-proof
+    when: { employment: [retired] }
+  - id: flight-reservation
+  - id: hotel-booking
+  - id: itinerary
+  - id: cover-letter
+  - id: old-passports
+    when: { travelled: [gcc_asia, schengen_uk_us] }
+  - id: sponsor-letter
+    when: { sponsor: true }
+  - id: sponsor-bank-statement
+    when: { sponsor: true }
+  - id: frc
+    when: { minor: true }
+  - id: parents-consent
+    when: { minor: true }
+steps_en:
+  - Decide your main destination (the country of your longest stay, or of first entry if stays are equal).
+  - Book an appointment through that country's official channel only. Germany receives applications directly at its missions; Italy uses its official visa centres.
+  - Prepare travel insurance of at least EUR 30,000 and a day-by-day itinerary that matches your bookings.
+  - Submit documents and fingerprints, and pay EUR 90 (EUR 45 for children aged 6 to 11).
+refusal_tips_en:
+  - "Refusal rates differ widely by country: in 2025 Germany refused 24.2% of applications made in Pakistan, Italy 39.2%, and Denmark 78.7%."
+  - Apply to the country where you will really spend most nights; applying to an easier country and travelling elsewhere can lead to future refusals.
+  - Make income, savings, leave letter and trip cost add up.
+warnings_en:
+  - Never buy an appointment. The Italian Embassy says paid appointment offers are fraud.
+  - Visa fees are not refunded if the application is refused.
+insurance_required: true
+faq:
+  - q_en: Which Schengen country refuses Pakistanis least?
+    a_en: Among large consulates in 2025, Germany refused 24.2% and France 37.2% of applications made in Pakistan; Denmark refused 78.7% and Austria 73.3%. Always apply to your real main destination.
+  - q_en: How long can I stay?
+    a_en: Up to 90 days in any 180-day period across the Schengen area.
+official_links:
+  - label_en: Schengen visa fee change (Federal Foreign Office)
+    url: https://www.auswaertiges-amt.de/en/-/2658682

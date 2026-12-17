@@ -1,0 +1,47 @@
+country: germany
+purpose: work
+visa_name: EU Blue Card or skilled-worker visa (or Opportunity Card to job-search)
+summary_en: An EU Blue Card needs a job paying at least EUR 50,700 a year in 2026, or EUR 45,934.20 in shortage jobs. National visa fee EUR 75.
+fee:
+  value: { amount: 75, currency: EUR }
+  source: https://pakistan.diplo.de/pk-en/service/05-VisaEinreise
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 30, max: 90 }
+  source: https://pakistan.diplo.de/pk-en/service/05-VisaEinreise
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: German Embassy Islamabad, or Consulate General Karachi for Sindh and Balochistan
+  source: https://pakistan.diplo.de/pk-en/service/05-VisaEinreise
+  checked_on: "2026-12-18"
+apply_url: https://www.make-it-in-germany.com/en/visa-residence/skilled-immigration-act
+documents:
+  - id: passport
+  - id: job-offer
+    note_en: Employment contract or binding offer stating salary and duties.
+  - id: degree-attested
+    note_en: Your degree must be recognised or comparable in Germany (check anabin or get a statement of comparability).
+  - id: english-test
+    note_en: German skills may be needed depending on the job.
+  - id: police-certificate
+  - id: protector-stamp
+steps_en:
+  - Get a job offer that meets the salary threshold (EUR 50,700 in 2026, or EUR 45,934.20 for shortage occupations, recent graduates and IT specialists).
+  - Check that your degree is recognised or comparable in Germany.
+  - Book a national visa appointment and pay EUR 75.
+  - Register with the Protector of Emigrants in Pakistan before you travel.
+  - Without a job offer, the Opportunity Card lets qualified people look for work; you must show own funds of about EUR 1,091 a month (2026).
+refusal_tips_en:
+  - Make sure the salary in your contract meets the threshold for your category.
+warnings_en:
+  - Nobody can sell you a German work visa or Opportunity Card approval. Apply only through the German missions.
+insurance_required: false
+faq:
+  - q_en: What salary do I need for an EU Blue Card in 2026?
+    a_en: EUR 50,700 gross a year in general, or EUR 45,934.20 for shortage occupations, recent graduates and IT specialists.
+official_links:
+  - label_en: Make it in Germany, Skilled Immigration Act
+    url: https://www.make-it-in-germany.com/en/visa-residence/skilled-immigration-act
+  - label_en: Federal Employment Agency, EU Blue Card
+    url: https://www.arbeitsagentur.de/vor-ort/zav/working-and-living-in-germany/iss-en/issue-03-2026/blue-card

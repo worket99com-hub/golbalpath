@@ -1,0 +1,22 @@
+slug: berlin
+country: germany
+name_en: Berlin
+name_ur: برلن
+# BudgetYourTrip averages are from 2020 (room EUR 92, food 41, transport 13); tiers raised for inflation. All estimates.
+tiers:
+  budget:   { hotel_night: { amount: 70, currency: EUR }, food_day: { amount: 25, currency: EUR }, transport_day: { amount: 10, currency: EUR } }
+  standard: { hotel_night: { amount: 120, currency: EUR }, food_day: { amount: 45, currency: EUR }, transport_day: { amount: 13, currency: EUR } }
+  comfort:  { hotel_night: { amount: 220, currency: EUR }, food_day: { amount: 80, currency: EUR }, transport_day: { amount: 30, currency: EUR } }
+attractions_per_person: { amount: 80, currency: EUR }
+itinerary_en:
+  - { day: 1, items: [Brandenburg Gate, Reichstag dome, Holocaust Memorial] }
+  - { day: 2, items: [Museum Island, Berlin Cathedral, Alexanderplatz] }
+  - { day: 3, items: [East Side Gallery, Checkpoint Charlie, Kreuzberg] }
+  - { day: 4, items: [Potsdam and Sanssouci Palace day trip] }
+flights:
+  LHE: { low: 250000, high: 352000 }
+peak_months: [6, 7, 8, 12]
+peak_multiplier: 1.2
+source: https://www.budgetyourtrip.com/germany/berlin
+checked_on: "2026-12-18"
+estimate: true
