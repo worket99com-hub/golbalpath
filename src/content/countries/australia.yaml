@@ -1,0 +1,16 @@
+slug: australia
+name_en: Australia
+name_ur: آسٹریلیا
+iso2: AU
+currency: AUD
+region: Oceania
+schengen: false
+purposes: [visit, study, work]
+summary_en: Australian visas are applied for online through ImmiAccount. Fees rose on 1 July 2026; you may be asked to give biometrics at an Australian visa centre in Pakistan.
+official_links:
+  - label_en: Department of Home Affairs, visa list
+    url: https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing
+  - label_en: ImmiAccount
+    url: https://online.immi.gov.au/lusc/login
+  - label_en: Study Australia, visa charge increase
+    url: https://www.studyaustralia.gov.au/en/Agent-Hub/agent-news-index/student-visa-application-charge-increase

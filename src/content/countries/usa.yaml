@@ -1,0 +1,16 @@
+slug: usa
+name_en: United States
+name_ur: امریکہ
+iso2: US
+currency: USD
+region: North America
+schengen: false
+purposes: [visit, study]
+summary_en: Every US visa needs an in-person interview at the US Embassy Islamabad or Consulate General Karachi. Visitor interview waits run many months; student visas get priority.
+official_links:
+  - label_en: US Embassy and Consulates in Pakistan, visas
+    url: https://pk.usembassy.gov/visas/
+  - label_en: US visa appointment service, Pakistan
+    url: https://www.ustraveldocs.com/pk/
+  - label_en: Visa appointment wait times (State Department)
+    url: https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html

@@ -1,0 +1,51 @@
+country: usa
+purpose: study
+visa_name: F-1 student visa
+summary_en: Get an I-20 from a US university, pay the USD 350 SEVIS fee and USD 185 visa fee, then interview in Islamabad or Karachi. Student slots come sooner.
+fee:
+  value: { amount: 185, currency: USD }
+  source: https://abroadmate.me/guides/us-f1-student-visa-pakistan-2027
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 60, max: 150 }
+  source: https://abroadmate.me/guides/us-f1-student-visa-pakistan-2027
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: Interview at the US Embassy Islamabad or US Consulate General Karachi
+  source: https://abroadmate.me/guides/us-f1-student-visa-pakistan-2027
+  checked_on: "2026-12-18"
+apply_url: https://www.ustraveldocs.com/pk/
+documents:
+  - id: passport
+  - id: photos
+  - id: admission-letter
+    note_en: Form I-20 from a SEVP-certified school, signed by you.
+  - id: proof-of-funds
+    note_en: Enough to cover the first year's cost shown on your I-20 (tuition plus living costs).
+  - id: bank-statement
+  - id: degree-attested
+  - id: english-test
+  - id: sponsor-letter
+    when: { sponsor: true }
+  - id: sponsor-bank-statement
+    when: { sponsor: true }
+steps_en:
+  - Get admission and your Form I-20 from a SEVP-certified US school.
+  - Pay the SEVIS I-901 fee of USD 350 online and keep the receipt.
+  - Fill the DS-160, pay the USD 185 visa fee and book your interview.
+  - "At the interview, explain your study plan, who pays, and why you will return to Pakistan."
+refusal_tips_en:
+  - Know your course, university and career plan well; vague answers lead to 214(b) refusals.
+  - Show funds that match the I-20 amount and explain where they came from.
+warnings_en:
+  - In November 2026 student interviews were about 3 months away in Islamabad and 4 months in Karachi; apply early.
+insurance_required: false
+faq:
+  - q_en: What is the total visa cost for a US student?
+    a_en: USD 350 SEVIS fee plus USD 185 visa fee, so USD 535, before travel and tuition.
+official_links:
+  - label_en: SEVIS I-901 fee payment
+    url: https://www.fmjfee.com/
+  - label_en: US Embassy in Pakistan, student visas
+    url: https://pk.usembassy.gov/visas/

@@ -1,0 +1,55 @@
+country: australia
+purpose: visit
+visa_name: Visitor visa (subclass 600), tourist stream
+summary_en: Apply online on ImmiAccount and pay AUD 250 (from 1 July 2026). Show savings, ties to Pakistan and a clear plan; the visa can allow stays of up to 12 months.
+fee:
+  value: { amount: 250, currency: AUD }
+  source: https://www.idp.com/australia/study-to-migrate/australian-visa-fee-increases/
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 15, max: 45 }
+  source: https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: Online on ImmiAccount; biometrics at an Australian visa centre if asked
+  source: https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas
+  checked_on: "2026-12-18"
+apply_url: https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas
+documents:
+  - id: passport
+  - id: photos
+  - id: bank-statement
+  - id: noc-employer
+    when: { employment: [employed] }
+  - id: salary-slips
+    when: { employment: [employed] }
+  - id: ntn-certificate
+    when: { employment: [business] }
+  - id: student-letter
+    when: { employment: [student] }
+  - id: itinerary
+  - id: cover-letter
+  - id: old-passports
+    when: { travelled: [gcc_asia, schengen_uk_us] }
+  - id: sponsor-letter
+    when: { sponsor: true }
+  - id: frc
+    when: { minor: true }
+steps_en:
+  - Create an ImmiAccount and fill the subclass 600 tourist-stream application.
+  - Upload scans of your documents and pay AUD 250 online.
+  - Give biometrics at the Australian visa centre if you receive a request.
+  - Wait for the grant letter by email; the visa is linked to your passport electronically.
+refusal_tips_en:
+  - Explain who pays for the trip and show steady income, not a single large deposit.
+warnings_en:
+  - Since July 2025 visitor visa holders cannot switch to a student visa inside Australia; apply for study from Pakistan.
+insurance_required: false
+main_city: sydney
+faq:
+  - q_en: Do I need to visit an office for an Australian visit visa?
+    a_en: No interview is usual. You apply online and may be asked to give fingerprints and a photo at a visa centre.
+official_links:
+  - label_en: Home Affairs, Visitor visa (600) tourist stream
+    url: https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas

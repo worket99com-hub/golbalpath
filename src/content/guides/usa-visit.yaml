@@ -1,0 +1,65 @@
+country: usa
+purpose: visit
+visa_name: B1/B2 visitor visa
+summary_en: Fill the DS-160, pay USD 185 and book an interview in Islamabad or Karachi. In November 2026 the next visitor interview was about 5.5 to 12.5 months away.
+fee:
+  value: { amount: 185, currency: USD }
+  source: https://abroadmate.me/guides/us-b1-b2-visit-visa-pakistan-2026
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 165, max: 380 }
+  source: https://abroadmate.me/guides/us-b1-b2-visit-visa-pakistan-2026
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: Interview at the US Embassy Islamabad or US Consulate General Karachi (Lahore does not interview visitors)
+  source: https://abroadmate.me/guides/us-b1-b2-visit-visa-pakistan-2026
+  checked_on: "2026-12-18"
+apply_url: https://www.ustraveldocs.com/pk/
+documents:
+  - id: passport
+  - id: photos
+    note_en: One 5 x 5 cm photo on a white background, uploaded with the DS-160.
+  - id: bank-statement
+  - id: noc-employer
+    when: { employment: [employed] }
+  - id: salary-slips
+    when: { employment: [employed] }
+  - id: ntn-certificate
+    when: { employment: [business] }
+  - id: business-registration
+    when: { employment: [business] }
+  - id: student-letter
+    when: { employment: [student] }
+  - id: retirement-proof
+    when: { employment: [retired] }
+  - id: property-documents
+  - id: old-passports
+    when: { travelled: [gcc_asia, schengen_uk_us] }
+  - id: sponsor-letter
+    when: { sponsor: true }
+  - id: frc
+    when: { minor: true }
+steps_en:
+  - Fill the DS-160 form online and save the confirmation page.
+  - Pay the USD 185 application fee and book your interview on the official US visa appointment service.
+  - Go to the interview with your passport, DS-160 confirmation and proof of ties to Pakistan (job, business, family, property).
+  - If approved, your passport is returned with the visa; a B1/B2 visa can last up to five years with multiple entries.
+refusal_tips_en:
+  - Most refusals are under section 214(b), meaning the officer was not convinced you will return. Strong ties to Pakistan matter most.
+  - Answer briefly and truthfully; your answers must match your DS-160.
+warnings_en:
+  - A USD 250 Visa Integrity Fee is in US law but, as of late 2026, guides report it is not yet being collected in Pakistan. Check the official site before paying anything extra.
+  - Nobody can buy you an earlier interview date. Use only the official appointment service.
+insurance_required: false
+main_city: new-york
+faq:
+  - q_en: Is there an interview for a US visit visa?
+    a_en: Yes. Almost every applicant interviews in person at the US Embassy Islamabad or the Consulate General in Karachi.
+  - q_en: How long is the wait?
+    a_en: In November 2026 the next visitor interview was about 12.5 months away in Islamabad and about 5.5 months in Karachi. Check the live wait times before you plan.
+official_links:
+  - label_en: US Embassy in Pakistan, visitor visas
+    url: https://pk.usembassy.gov/visas/
+  - label_en: Live visa wait times
+    url: https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html

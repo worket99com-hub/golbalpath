@@ -1,0 +1,51 @@
+country: australia
+purpose: study
+visa_name: Student visa (subclass 500)
+summary_en: Get a CoE from an Australian institution, show AUD 29,710 a year for living costs plus tuition and travel, and pay the AUD 2,500 fee online.
+fee:
+  value: { amount: 2500, currency: AUD }
+  source: https://www.studyaustralia.gov.au/en/Agent-Hub/agent-news-index/student-visa-application-charge-increase
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 30, max: 90 }
+  source: https://www.studyaustralia.gov.au/en/Agent-Hub/agent-news-index/student-visa-application-charge-increase
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: Online on ImmiAccount, with biometrics at an Australian visa centre if asked
+  source: https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500
+  checked_on: "2026-12-18"
+apply_url: https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500
+funds_rule:
+  value: { kind: fixed, amount: { amount: 29710, currency: AUD } }
+  source: https://www.visaverge.com/f1visa/australias-aud2500-student-visa-subclass-500-and-your-pre-departure-bill/
+  checked_on: "2026-12-18"
+documents:
+  - id: passport
+  - id: admission-letter
+    note_en: Confirmation of Enrolment (CoE) from your Australian institution.
+  - id: proof-of-funds
+    note_en: AUD 29,710 for 12 months of living costs, plus first-year tuition and about AUD 2,000 travel.
+  - id: english-test
+  - id: degree-attested
+  - id: travel-insurance
+    note_en: Overseas Student Health Cover (OSHC) for the whole stay.
+  - id: cover-letter
+    note_en: Your Genuine Student answers explaining your course choice and plans.
+steps_en:
+  - Get an offer, accept it, pay the deposit and receive your CoE.
+  - Buy OSHC health cover and gather funds evidence.
+  - Apply on ImmiAccount and pay AUD 2,500.
+  - Give biometrics and do a medical check if asked.
+refusal_tips_en:
+  - The Genuine Student test asks why this course, this institution and Australia. Answer with your own story.
+  - Funds must be genuinely available to you; explain the source of large amounts.
+warnings_en:
+  - Fees rose from AUD 2,000 to AUD 2,500 on 1 July 2026; older guides show the lower fee.
+insurance_required: true
+faq:
+  - q_en: How much money do I need to show for Australia?
+    a_en: AUD 29,710 for a year of living costs, plus your first year of tuition and travel costs.
+official_links:
+  - label_en: Home Affairs, Student visa (500)
+    url: https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500

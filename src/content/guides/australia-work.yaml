@@ -1,0 +1,44 @@
+country: australia
+purpose: work
+visa_name: Skills in Demand visa (subclass 482)
+summary_en: An Australian employer must sponsor you. In the Core Skills stream the salary must be at least AUD 79,423 (from 1 July 2026); the visa fee is AUD 4,015.
+fee:
+  value: { amount: 4015, currency: AUD }
+  source: https://www.hannantew.com.au/immigration/increased-visa-application-charges-from-1-july-2026/
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 30, max: 210 }
+  source: https://assets.kpmg.com/content/dam/kpmgsites/xx/pdf/2026/03/fa26-069.pdf.coredownload.pdf
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: Online on ImmiAccount after your employer's nomination is lodged
+  source: https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482
+  checked_on: "2026-12-18"
+apply_url: https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482
+documents:
+  - id: passport
+  - id: job-offer
+    note_en: Employment contract from an approved Australian sponsor, at or above the income threshold.
+  - id: degree-attested
+    note_en: Some occupations need a skills assessment.
+  - id: english-test
+  - id: police-certificate
+  - id: medical-exam
+  - id: protector-stamp
+steps_en:
+  - Find an employer willing to sponsor you; they apply to be a sponsor and nominate your job.
+  - Check the salary meets the Core Skills threshold (AUD 79,423 from 1 July 2026) or the Specialist threshold (AUD 146,576).
+  - Apply for the 482 visa on ImmiAccount and pay AUD 4,015.
+  - Register with the Protector of Emigrants in Pakistan before you travel.
+refusal_tips_en:
+  - Your work experience must match the nominated occupation.
+warnings_en:
+  - Nobody can sell you Australian sponsorship. Be careful of anyone asking for money for a "482 job".
+insurance_required: false
+faq:
+  - q_en: What salary do I need for an Australian work visa?
+    a_en: In the Core Skills stream, at least AUD 79,423 a year for nominations lodged from 1 July 2026.
+official_links:
+  - label_en: Home Affairs, Skills in Demand visa (482)
+    url: https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482

@@ -1,0 +1,27 @@
+slug: doha
+country: qatar
+name_en: Doha
+name_ur: دوحہ
+# Comfort tier = BudgetYourTrip averages (Nov 2026: room QAR 869, food 387, transport 84); budget and standard scaled down. Hotels must be Discover Qatar listed for visa on arrival.
+tiers:
+  budget:   { hotel_night: { amount: 300, currency: QAR }, food_day: { amount: 100, currency: QAR }, transport_day: { amount: 30, currency: QAR } }
+  standard: { hotel_night: { amount: 550, currency: QAR }, food_day: { amount: 200, currency: QAR }, transport_day: { amount: 50, currency: QAR } }
+  comfort:  { hotel_night: { amount: 869, currency: QAR }, food_day: { amount: 387, currency: QAR }, transport_day: { amount: 84, currency: QAR } }
+attractions_per_person: { amount: 250, currency: QAR }
+itinerary_en:
+  - { day: 1, items: [Museum of Islamic Art, Corniche walk, Souq Waqif] }
+  - { day: 2, items: [National Museum of Qatar, Msheireb Downtown] }
+  - { day: 3, items: [Katara Cultural Village, The Pearl] }
+  - { day: 4, items: [Desert safari to Sealine and the Inland Sea] }
+flights:
+  LHE: { low: 122000, high: 160000 }
+  KHI: { low: 87000, high: 112000 }
+  ISB: { low: 124000, high: 160000 }
+  MUX: { low: 135000, high: 160000 }
+  SKT: { low: 136000, high: 160000 }
+  PEW: { low: 150000, high: 175000 }
+peak_months: [11, 12, 1, 2, 3]
+peak_multiplier: 1.2
+source: https://www.budgetyourtrip.com/qatar/doha
+checked_on: "2026-12-18"
+estimate: true

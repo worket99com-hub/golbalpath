@@ -1,0 +1,47 @@
+country: qatar
+purpose: work
+visa_name: Work residence visa through the Qatar Visa Centre
+summary_en: Your Qatari employer gets the visa; you then give biometrics, take the medical and sign the contract at the Qatar Visa Centre in Islamabad or Karachi.
+fee:
+  value: { amount: 0, currency: QAR }
+  source: https://abroadmate.me/guides/qatar-work-visa-pakistan-2026
+  checked_on: "2026-12-18"
+  estimate: true
+processing_days:
+  value: { min: 14, max: 45 }
+  source: https://abroadmate.me/guides/qatar-work-visa-pakistan-2026
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: Qatar Visa Centre (QVC) in Islamabad or Karachi, after your employer issues the visa
+  source: https://blog.wego.com/qatar-visa-center/
+  checked_on: "2026-12-18"
+apply_url: https://www.qatarvisacenter.com/
+documents:
+  - id: passport
+  - id: job-offer
+    note_en: Visa number issued to your employer by Qatar's Ministry of Interior.
+  - id: photos
+  - id: medical-exam
+    note_en: Done at the Qatar Visa Centre itself.
+  - id: degree-attested
+    note_en: Needed for skilled and professional jobs.
+  - id: police-certificate
+  - id: protector-stamp
+steps_en:
+  - Your Qatari employer applies for your work visa and sends you the visa number.
+  - Book an appointment on the Qatar Visa Centre website.
+  - At the centre, give biometrics, take the medical test and sign your employment contract (you can read it in Urdu).
+  - Register with the Protector of Emigrants in Pakistan, then travel.
+refusal_tips_en:
+  - Check that your job title and salary in the QVC contract match what you were promised.
+warnings_en:
+  - Qatar's minimum basic wage is QAR 1,000 a month; read the contract salary before signing.
+  - By Qatari law the employer pays visa and recruitment costs. Do not pay an agent for the visa itself.
+insurance_required: false
+faq:
+  - q_en: Where do I do the medical for a Qatar work visa?
+    a_en: At the Qatar Visa Centre in Islamabad or Karachi, along with biometrics and contract signing.
+official_links:
+  - label_en: Qatar Visa Center
+    url: https://www.qatarvisacenter.com/

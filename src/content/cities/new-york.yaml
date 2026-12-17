@@ -1,0 +1,22 @@
+slug: new-york
+country: usa
+name_en: New York
+name_ur: نیو یارک
+# Comfort tier near BudgetYourTrip averages (Nov 2026: room USD 350, food 87, transport 49); budget and standard scaled down.
+tiers:
+  budget:   { hotel_night: { amount: 160, currency: USD }, food_day: { amount: 35, currency: USD }, transport_day: { amount: 12, currency: USD } }
+  standard: { hotel_night: { amount: 250, currency: USD }, food_day: { amount: 60, currency: USD }, transport_day: { amount: 20, currency: USD } }
+  comfort:  { hotel_night: { amount: 350, currency: USD }, food_day: { amount: 87, currency: USD }, transport_day: { amount: 49, currency: USD } }
+attractions_per_person: { amount: 250, currency: USD }
+itinerary_en:
+  - { day: 1, items: [Times Square, Central Park, Fifth Avenue] }
+  - { day: 2, items: [Statue of Liberty (or the free Staten Island Ferry), Wall Street, 9/11 Memorial] }
+  - { day: 3, items: [Metropolitan Museum of Art, Empire State Building] }
+  - { day: 4, items: [Brooklyn Bridge walk, DUMBO, Coney Island Avenue for desi food] }
+flights:
+  LHE: { low: 240000, high: 330000 }
+peak_months: [6, 7, 8, 12]
+peak_multiplier: 1.2
+source: https://www.budgetyourtrip.com/united-states-of-america/new-york-city
+checked_on: "2026-12-18"
+estimate: true

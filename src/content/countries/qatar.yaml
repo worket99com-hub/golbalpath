@@ -1,0 +1,17 @@
+slug: qatar
+name_en: Qatar
+name_ur: قطر
+iso2: QA
+currency: QAR
+region: Middle East
+schengen: false
+purposes: [visit, work]
+summary_en: Qatar restored a free 30-day visa on arrival for Pakistanis in late 2026, with conditions including a Discover Qatar hotel booking. Work visas go through the Qatar Visa Centre.
+insurance_per_day: { amount: 1.67, currency: QAR }
+official_links:
+  - label_en: Hayya (Qatar visa portal)
+    url: https://www.hayya.qa/
+  - label_en: Discover Qatar, visa-on-arrival hotels
+    url: https://www.discoverqatar.qa/
+  - label_en: Qatar Visa Center
+    url: https://www.qatarvisacenter.com/

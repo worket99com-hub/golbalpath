@@ -1,0 +1,50 @@
+country: qatar
+purpose: visit
+visa_name: Visa on arrival (tourist, up to 30 days) or Hayya tourist e-visa
+summary_en: The 30-day visa on arrival is free if you have a return ticket, a hotel booked through Discover Qatar, approved health insurance, funds and a polio certificate.
+fee:
+  value: { amount: 0, currency: QAR }
+  source: https://propakistani.pk/2026/11/03/how-to-get-qatar-free-30-day-tourist-visa-as-a-pakistani/
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 0, max: 3 }
+  source: https://propakistani.pk/2026/11/03/how-to-get-qatar-free-30-day-tourist-visa-as-a-pakistani/
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: On arrival at Hamad International Airport, or online on Hayya before travel
+  source: https://propakistani.pk/2026/11/03/how-to-get-qatar-free-30-day-tourist-visa-as-a-pakistani/
+  checked_on: "2026-12-18"
+apply_url: https://www.discoverqatar.qa/
+documents:
+  - id: passport
+    note_en: Official sources give 3 or 6 months' validity; carry a passport valid for at least 6 months.
+  - id: flight-reservation
+    note_en: A confirmed return ticket, not just a reservation.
+  - id: hotel-booking
+    note_en: Must be booked through Discover Qatar for the whole stay; other bookings are not accepted.
+  - id: travel-insurance
+    note_en: From an insurer accredited in Qatar (about QAR 50 for a month).
+  - id: bank-statement
+    note_en: Proof of funds, such as a bank statement or credit card.
+  - id: polio-certificate
+    note_en: Needed when flying directly from Pakistan.
+steps_en:
+  - Book your hotel for every night through Discover Qatar.
+  - Buy health insurance from an accredited Qatari insurer and confirm a return ticket.
+  - Get your polio certificate in Pakistan before you fly.
+  - At Hamad airport, show your documents at the Discover Qatar desk, then at immigration.
+refusal_tips_en:
+  - Booking a hotel does not guarantee entry; immigration makes the final decision.
+warnings_en:
+  - Qatar suspended visa on arrival for Pakistanis from 31 March 2026 and restored it in late 2026. Rules change quickly; check before you fly.
+insurance_required: true
+main_city: doha
+faq:
+  - q_en: Is the Qatar visa free for Pakistanis?
+    a_en: Qatar's Ministry of Interior describes the 30-day visa on arrival as free. You still pay for the hotel, insurance and flights.
+official_links:
+  - label_en: Discover Qatar
+    url: https://www.discoverqatar.qa/
+  - label_en: Hayya portal
+    url: https://www.hayya.qa/
