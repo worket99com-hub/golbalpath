@@ -1,0 +1,25 @@
+{
+  "name": "globalpath",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "e2e": "npm run build && pytest tests/e2e -q"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource/instrument-sans": "5.3.1",
+    "@fontsource/noto-nastaliq-urdu": "5.3.1",
+    "@fontsource/unbounded": "5.3.1",
+    "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}

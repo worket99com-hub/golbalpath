@@ -1,0 +1,29 @@
+:root {
+  --ink: #05161A;
+  --ink-2: #0C2B31;
+  --jade: #3DDC97;
+  --jade-deep: #0E7A52;
+  --saffron: #F4B740;
+  --paper: #F3F7F6;
+  --card: #FFFFFF;
+  --line: #D5E2DF;
+  --text: #0B2328;
+  --muted: #4E6A70;
+  --warn-bg: #FFF4DC;
+  --warn-line: #E0A72B;
+  --danger: #B3261E;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --font-display: 'Unbounded', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.563rem;
+  --step-3: 1.953rem;
+  --step-4: 2.441rem;
+  --space: 1rem;
+  --maxw: 72rem;
+  --readw: 44rem;
+}

@@ -1,0 +1,60 @@
+---
+import '@fontsource/unbounded/500.css';
+import '@fontsource/unbounded/600.css';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/noto-nastaliq-urdu/400.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: 'en' | 'ur';
+  path: string;
+  altPath?: string;
+  noindex?: boolean;
+  ogImage?: string;
+}
+const { title, description, lang = 'en', path, altPath, noindex = false, ogImage } = Astro.props;
+const site = Astro.site!;
+const canonical = new URL(path, site).toString();
+const fullTitle = title.includes('GlobalPath') ? title : `${title} | GlobalPath`;
+const alternates = altPath
+  ? [
+      { lang, href: canonical },
+      { lang: lang === 'en' ? 'ur' : 'en', href: new URL(altPath, site).toString() },
+    ]
+  : [];
+const og = ogImage ? new URL(ogImage, site).toString() : undefined;
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ur' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {og && <meta property="og:image" content={og} />}
+    <meta name="theme-color" content="#05161A" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{lang === 'ur' ? 'مواد پر جائیں' : 'Skip to content'}</a>
+    <Header lang={lang} altPath={altPath} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

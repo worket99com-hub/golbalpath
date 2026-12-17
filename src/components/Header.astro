@@ -1,0 +1,34 @@
+---
+interface Props { lang?: 'en' | 'ur'; altPath?: string }
+const { lang = 'en', altPath } = Astro.props;
+const switchHref = altPath ?? (lang === 'en' ? '/ur/' : '/');
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={lang === 'ur' ? '/ur/' : '/'} aria-label="GlobalPath home">
+      <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><circle cx="32" cy="32" r="18" fill="none" stroke="#3DDC97" stroke-width="4"/><path d="M14 32h36M32 14c-7 6-7 30 0 36M32 14c7 6 7 30 0 36" fill="none" stroke="#3DDC97" stroke-width="3"/><circle cx="46" cy="18" r="5" fill="#F4B740"/></svg>
+      <span>GlobalPath</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/visa/">{lang === 'ur' ? 'ممالک' : 'Countries'}</a>
+      <a href="/tools/kharcha-planner/">{lang === 'ur' ? 'خرچہ پلانر' : 'Kharcha Planner'}</a>
+      <a href="/tools/checklist/">{lang === 'ur' ? 'چیک لسٹ' : 'Checklist'}</a>
+      <a href="/pakistan/">{lang === 'ur' ? 'پاکستان گائیڈز' : 'Pakistan guides'}</a>
+      <a href="/updates/">{lang === 'ur' ? 'اپڈیٹس' : 'Updates'}</a>
+      <a class="lang" href={switchHref} hreflang={lang === 'en' ? 'ur' : 'en'} lang={lang === 'en' ? 'ur' : 'en'}>{lang === 'en' ? 'اردو' : 'English'}</a>
+    </nav>
+  </div>
+</header>
+<style>
+  .site-header { background: var(--ink); color: #E8F5F0; position: sticky; top: 0; z-index: 5; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; }
+  .brand { display: inline-flex; align-items: center; gap: .55rem; color: #fff; text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
+  nav { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; }
+  nav a { color: #CFE7DF; text-decoration: none; padding: .45rem .7rem; border-radius: 999px; white-space: nowrap; font-size: var(--step--1); }
+  nav a:hover { background: rgba(61,220,151,.14); color: #fff; }
+  nav a.lang { border: 1px solid rgba(244,183,64,.6); color: var(--saffron); }
+  @media (max-width: 760px) {
+    .bar { flex-wrap: wrap; padding-block: .5rem; }
+    nav { width: 100%; }
+  }
+</style>
