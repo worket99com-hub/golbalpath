@@ -1,0 +1,107 @@
+---
+import AdSlot from '../AdSlot.astro';
+import fx from '../../data/fx.json';
+import { computeTripCost } from '../../lib/cost';
+import { formatPKR } from '../../lib/money';
+import { ORIGINS, STYLES } from '../../lib/schemas';
+import { lineViews, ORIGIN_LABEL, STYLE_LABEL, MONTHS } from '../../lib/planner-view';
+import type { PlannerData } from '../../lib/planner-data';
+
+interface Props { data: PlannerData; initialCity?: string }
+const { data, initialCity } = Astro.props;
+const month = new Date().getMonth() + 1;
+const state = { origin: 'LHE' as const, city: initialCity ?? data.cities[0].slug, days: 5, travellers: 1, style: 'standard' as const, month };
+const city = data.cities.find((c) => c.slug === state.city)!;
+const guide = data.guides.find((g) => g.country === city.country)!;
+const country = data.countries.find((c) => c.slug === city.country)!;
+const cost = computeTripCost(state, city, guide, country, fx);
+const lines = lineViews(cost, { estimateCity: !!city.estimate, estimateFee: !!guide.fee.estimate, originName: ORIGIN_LABEL[state.origin] });
+const countryName = (slug: string) => data.countries.find((c) => c.slug === slug)?.name_en ?? slug;
+---
+<div class="planner" data-planner data-initial-city={initialCity}>
+  <form class="p-form" data-planner-form>
+    <label>From
+      <select id="p-origin" name="origin">
+        {ORIGINS.map((o) => <option value={o} selected={o === state.origin}>{ORIGIN_LABEL[o]}</option>)}
+      </select>
+    </label>
+    <label>City
+      <select id="p-city" name="city">
+        {data.cities.map((c) => <option value={c.slug} selected={c.slug === state.city}>{c.name_en}, {countryName(c.country)}</option>)}
+      </select>
+    </label>
+    <label>Days
+      <input id="p-days" name="days" type="number" inputmode="numeric" min="1" max="60" value={state.days} />
+    </label>
+    <label>Travellers
+      <input id="p-travellers" name="travellers" type="number" inputmode="numeric" min="1" max="10" value={state.travellers} />
+    </label>
+    <fieldset class="styles">
+      <legend>Travel style</legend>
+      {STYLES.map((s) => (
+        <label class="chip"><input type="radio" name="style" value={s} checked={s === state.style} /><span>{STYLE_LABEL[s]}</span></label>
+      ))}
+    </fieldset>
+    <label>Month
+      <select id="p-month" name="month">
+        {MONTHS.map((m, i) => <option value={i + 1} selected={i + 1 === state.month}>{m}</option>)}
+      </select>
+    </label>
+  </form>
+
+  <section class="p-result" data-result aria-live="polite">
+    <ul class="lines" data-lines>
+      {lines.map((l) => (
+        <li data-line={l.key}>
+          <span class="label">{l.label}{l.estimate && <span class="est">estimate</span>}</span>
+          <strong>{l.value}</strong>
+          {l.note && <small>{l.note}</small>}
+        </li>
+      ))}
+    </ul>
+    <div class="total">
+      <span>Total</span>
+      <strong data-total>{formatPKR(cost.totalPKR)}</strong>
+      <span data-per-person>{formatPKR(cost.perPersonPKR)} per person</span>
+    </div>
+    <p class="funds" data-funds hidden={cost.fundsPKR === null}>{cost.fundsPKR !== null && `Bank statement should show at least ${formatPKR(cost.fundsPKR)}.`}</p>
+    <div class="share" data-share></div>
+    <nav class="next" aria-label="Next steps" data-next>
+      <a data-next-checklist href={`/tools/checklist/?g=${city.country}-visit`}>Make your document checklist</a>
+      <a data-next-guide href={`/visa/${city.country}/visit/`}>Read the visa guide</a>
+      <a href="/pakistan/">Pakistan paperwork guides</a>
+    </nav>
+  </section>
+  <AdSlot kind="result" />
+  <script type="application/json" data-planner-json set:html={JSON.stringify(data)} />
+</div>
+
+<script>
+  import { initPlanners } from './cost-planner.client';
+  initPlanners();
+</script>
+
+<style>
+  .planner { display: grid; gap: 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
+  .p-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; }
+  .p-form label { display: grid; gap: .3rem; font-size: var(--step--1); font-weight: 600; color: var(--muted); }
+  .p-form select, .p-form input[type='number'] { padding: .6rem .7rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; color: var(--text); min-height: 44px; }
+  .styles { grid-column: 1 / -1; border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .styles legend { font-size: var(--step--1); font-weight: 600; color: var(--muted); margin-bottom: .3rem; }
+  .chip { display: inline-flex !important; }
+  .chip input { position: absolute; opacity: 0; }
+  .chip span { padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; color: var(--text); font-weight: 500; }
+  .chip input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip input:focus-visible + span { outline: 3px solid var(--saffron); }
+  .lines { list-style: none; padding: 0; margin: 0; display: grid; }
+  .lines li { display: grid; grid-template-columns: 1fr auto; gap: 0 .75rem; padding: .55rem 0; border-bottom: 1px dashed var(--line); }
+  .lines small { grid-column: 1 / -1; color: var(--muted); font-size: .8rem; }
+  .est { margin-left: .4rem; font-size: .7rem; border: 1px dashed var(--warn-line); border-radius: 999px; padding: 0 .45rem; color: #7A5300; font-weight: 500; }
+  .total { display: grid; grid-template-columns: 1fr auto; align-items: baseline; background: var(--ink); color: #fff; border-radius: var(--radius-sm); padding: 1rem 1.1rem; margin-top: .75rem; }
+  .total strong { font-family: var(--font-display); font-size: var(--step-2); color: var(--jade); }
+  .total [data-per-person] { grid-column: 1 / -1; color: #BFD8D1; font-size: var(--step--1); }
+  .funds { background: var(--warn-bg); border-radius: var(--radius-sm); padding: .6rem .8rem; }
+  .next { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+  .next a { padding: .45rem .9rem; border: 1px solid var(--jade-deep); border-radius: 999px; text-decoration: none; font-size: var(--step--1); }
+  @media (min-width: 900px) { .planner { grid-template-columns: 1fr 1fr; align-items: start; } .planner > :global(.ad-slot) { grid-column: 1 / -1; } }
+</style>

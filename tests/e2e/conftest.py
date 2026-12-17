@@ -49,6 +49,7 @@ def browser():
 def page(browser, server):
     ctx = browser.new_context(viewport={"width": 390, "height": 844})
     pg = ctx.new_page()
+    pg.set_default_timeout(5000)
     errors = []
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.errors = errors

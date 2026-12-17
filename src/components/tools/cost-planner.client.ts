@@ -1,0 +1,85 @@
+import fx from '../../data/fx.json';
+import { computeTripCost, type TripInput, type TripCost } from '../../lib/cost';
+import { decodeState, encodeState } from '../../lib/urlstate';
+import { lineViews, ORIGIN_LABEL } from '../../lib/planner-view';
+import { formatPKR } from '../../lib/money';
+import type { PlannerData } from '../../lib/planner-data';
+
+export type PlannerEvent = { state: TripInput; cost: TripCost; cityName: string; countryName: string };
+
+function el(tag: string, attrs: Record<string, string> = {}, text?: string): HTMLElement {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+export function initPlanners(): void {
+  document.querySelectorAll<HTMLElement>('[data-planner]').forEach(init);
+}
+
+function init(root: HTMLElement): void {
+  const data = JSON.parse(root.querySelector('[data-planner-json]')!.textContent!) as PlannerData;
+  const form = root.querySelector<HTMLFormElement>('[data-planner-form]')!;
+  const cityIds = data.cities.map((c) => c.slug);
+  const month = new Date().getMonth() + 1;
+  let state = decodeState(location.search, cityIds, month, root.dataset.initialCity);
+
+  const writeForm = (s: TripInput) => {
+    (form.elements.namedItem('origin') as HTMLSelectElement).value = s.origin;
+    (form.elements.namedItem('city') as HTMLSelectElement).value = s.city;
+    (form.elements.namedItem('days') as HTMLInputElement).value = String(s.days);
+    (form.elements.namedItem('travellers') as HTMLInputElement).value = String(s.travellers);
+    (form.elements.namedItem('month') as HTMLSelectElement).value = String(s.month);
+    form.querySelectorAll<HTMLInputElement>('input[name="style"]').forEach((r) => (r.checked = r.value === s.style));
+  };
+
+  const readForm = (): TripInput => {
+    const fd = new FormData(form);
+    const q = new URLSearchParams({
+      o: String(fd.get('origin') ?? ''), c: String(fd.get('city') ?? ''), d: String(fd.get('days') ?? ''),
+      t: String(fd.get('travellers') ?? ''), s: String(fd.get('style') ?? ''), m: String(fd.get('month') ?? ''),
+    });
+    return decodeState('?' + q.toString(), cityIds, month, root.dataset.initialCity);
+  };
+
+  const render = (s: TripInput) => {
+    const city = data.cities.find((c) => c.slug === s.city)!;
+    const guide = data.guides.find((g) => g.country === city.country)!;
+    const country = data.countries.find((c) => c.slug === city.country)!;
+    const cost = computeTripCost(s, city, guide, country, fx);
+    const lines = lineViews(cost, { estimateCity: !!city.estimate, estimateFee: !!guide.fee.estimate, originName: ORIGIN_LABEL[s.origin] });
+    const list = root.querySelector('[data-lines]')!;
+    list.replaceChildren(
+      ...lines.map((l) => {
+        const li = el('li', { 'data-line': l.key });
+        const label = el('span', { class: 'label' }, l.label);
+        if (l.estimate) label.append(el('span', { class: 'est' }, 'estimate'));
+        li.append(label, el('strong', {}, l.value));
+        if (l.note) li.append(el('small', {}, l.note));
+        return li;
+      }),
+    );
+    root.querySelector('[data-total]')!.textContent = formatPKR(cost.totalPKR);
+    root.querySelector('[data-per-person]')!.textContent = `${formatPKR(cost.perPersonPKR)} per person`;
+    const funds = root.querySelector<HTMLElement>('[data-funds]')!;
+    funds.hidden = cost.fundsPKR === null;
+    funds.textContent = cost.fundsPKR === null ? '' : `Bank statement should show at least ${formatPKR(cost.fundsPKR)}.`;
+    root.querySelector<HTMLAnchorElement>('[data-next-checklist]')!.href = `/tools/checklist/?g=${city.country}-visit`;
+    root.querySelector<HTMLAnchorElement>('[data-next-guide]')!.href = `/visa/${city.country}/visit/`;
+    const detail: PlannerEvent = { state: s, cost, cityName: city.name_en, countryName: country.name_en };
+    root.dispatchEvent(new CustomEvent('planner:update', { detail }));
+  };
+
+  const onChange = () => {
+    state = readForm();
+    render(state);
+    history.replaceState(null, '', `${location.pathname}?${encodeState(state)}${location.hash}`);
+  };
+
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('input', onChange);
+  form.addEventListener('change', onChange);
+  writeForm(state);
+  render(state);
+}

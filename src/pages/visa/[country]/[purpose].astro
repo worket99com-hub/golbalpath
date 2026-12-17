@@ -7,6 +7,8 @@ import Fact from '../../../components/Fact.astro';
 import LastVerified from '../../../components/LastVerified.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import Warning from '../../../components/Warning.astro';
+import CostPlanner from '../../../components/tools/CostPlanner.astro';
+import { loadPlannerData } from '../../../lib/planner-data';
 import fx from '../../../data/fx.json';
 import { toPKR, formatPKR } from '../../../lib/money';
 import { PURPOSE_LABEL, whenText, oldestDate } from '../../../lib/labels';
@@ -38,6 +40,7 @@ const pd = guide.processing_days.value;
 const processingDisplay = pd.min === pd.max ? `${pd.max} days` : `${pd.min}–${pd.max} days`;
 const verified = oldestDate([guide.fee.checked_on, guide.processing_days.checked_on, guide.apply_where.checked_on]);
 const docInfo = (id: string) => docs.find((d) => d.id === id)!;
+const plannerData = city ? await loadPlannerData() : undefined;
 ---
 <Base title={`${country.name_en} ${purpose.toLowerCase()} from Pakistan: documents, fee and cost`} description={guide.summary_en} path={path}>
   <GuideHero>
@@ -80,7 +83,7 @@ const docInfo = (id: string) => docs.find((d) => d.id === id)!;
       <section id="kharcha">
         <h2>Cost in rupees</h2>
         {city
-          ? <div id="kharcha-planner" data-city={city.slug}><p>Total trip cost for {city.name_en} appears here.</p></div>
+          ? <div id="kharcha-planner" data-city={city.slug}><CostPlanner data={plannerData!} initialCity={city.slug} /></div>
           : <p>The visa fee is {feeDisplay}. Other costs depend on your course or job offer.</p>}
       </section>
 
