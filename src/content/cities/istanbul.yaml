@@ -2,18 +2,23 @@ slug: istanbul
 country: turkey
 name_en: Istanbul
 name_ur: استنبول
+# Standard tier from BudgetYourTrip averages (double room USD 107, food USD 35); budget and comfort scaled from it.
 tiers:
-  budget:   { hotel_night: { amount: 35, currency: EUR }, food_day: { amount: 15, currency: EUR }, transport_day: { amount: 4, currency: EUR } }
-  standard: { hotel_night: { amount: 70, currency: EUR }, food_day: { amount: 30, currency: EUR }, transport_day: { amount: 8, currency: EUR } }
-  comfort:  { hotel_night: { amount: 150, currency: EUR }, food_day: { amount: 60, currency: EUR }, transport_day: { amount: 20, currency: EUR } }
-attractions_per_person: { amount: 60, currency: EUR }
+  budget:   { hotel_night: { amount: 50, currency: USD }, food_day: { amount: 18, currency: USD }, transport_day: { amount: 8, currency: USD } }
+  standard: { hotel_night: { amount: 107, currency: USD }, food_day: { amount: 35, currency: USD }, transport_day: { amount: 20, currency: USD } }
+  comfort:  { hotel_night: { amount: 220, currency: USD }, food_day: { amount: 70, currency: USD }, transport_day: { amount: 50, currency: USD } }
+attractions_per_person: { amount: 120, currency: USD }
 itinerary_en:
-  - { day: 1, items: [Placeholder] }
+  - { day: 1, items: [Hagia Sophia, Blue Mosque, Basilica Cistern, Sultanahmet Square] }
+  - { day: 2, items: [Topkapı Palace, Grand Bazaar, Spice Bazaar, Eminönü waterfront] }
+  - { day: 3, items: [Bosphorus ferry, Galata Tower, Istiklal Avenue, Taksim] }
+  - { day: 4, items: [Princes' Islands day trip] }
+  - { day: 5, items: [Dolmabahçe Palace, Ortaköy, Bebek] }
 flights:
-  LHE: { low: 150000, high: 220000 }
-  KHI: { low: 140000, high: 210000 }
-  ISB: { low: 145000, high: 215000 }
-peak_months: [6, 7, 8, 12]
-source: https://www.evisa.gov.tr/
+  LHE: { low: 178000, high: 220000 }
+  KHI: { low: 157000, high: 210000 }
+peak_months: [4, 5, 6, 7, 8, 9, 12]
+peak_multiplier: 1.2
+source: https://www.budgetyourtrip.com/turkey/istanbul
 checked_on: "2026-12-18"
 estimate: true

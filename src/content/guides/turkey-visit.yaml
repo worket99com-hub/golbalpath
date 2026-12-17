@@ -1,47 +1,91 @@
 country: turkey
 purpose: visit
-visa_name: Tourist visa
-summary_en: Placeholder summary until Task 13 researches official sources.
+visa_name: Sticker visit visa (or a one-month e-Visa for holders of a US, UK, Ireland or Schengen visa)
+summary_en: Apply at an Anatolia centre in Pakistan with 6 months of bank statements. Holders of a valid US, UK, Ireland or Schengen visa can get an e-Visa online.
 fee:
-  value: { amount: 60, currency: USD }
-  source: https://www.evisa.gov.tr/
+  value: { amount: 52200, currency: PKR }
+  source: https://visarun.ai/blog/turkey-visa-for-pakistanis-2026
   checked_on: "2026-12-18"
   estimate: true
 processing_days:
-  value: { min: 1, max: 15 }
-  source: https://www.evisa.gov.tr/
+  value: { min: 15, max: 30 }
+  source: https://visarun.ai/blog/turkey-visa-for-pakistanis-2026
   checked_on: "2026-12-18"
   estimate: true
 apply_where:
-  value: Online or visa centre
-  source: https://www.evisa.gov.tr/
+  value: Anatolia Travel Services in Islamabad, Lahore, Karachi, Peshawar, Sialkot, Gujranwala, Faisalabad or Hyderabad
+  source: https://www.anatoliatravelservices.com/
   checked_on: "2026-12-18"
-  estimate: true
-apply_url: https://www.evisa.gov.tr/
+apply_url: https://www.anatoliatravelservices.com/
 documents:
   - id: passport
+    note_en: Valid for at least 6 months, with two empty pages.
   - id: photos
-  - id: bank-statement
+    note_en: Biometric photo, white background, 50 mm x 60 mm.
+  - id: cover-letter
+    note_en: Purpose of the trip, your occupation, who pays and who travels with you.
   - id: noc-employer
     when: { employment: [employed] }
+    note_en: Employment letter with designation, joining date, signature and contact details.
   - id: salary-slips
     when: { employment: [employed] }
+    note_en: Last 3 months, stamped and signed.
   - id: ntn-certificate
     when: { employment: [business] }
+    note_en: NTN or FBR registration.
+  - id: business-registration
+    when: { employment: [business] }
+  - id: student-letter
+    when: { employment: [student] }
+  - id: retirement-proof
+    when: { employment: [retired] }
+  - id: bank-statement
+    note_en: Last 6 months, or savings certificates, stamped and signed by the bank.
+  - id: bank-certificate
+    note_en: Account maintenance certificate.
+  - id: flight-reservation
+  - id: hotel-booking
+  - id: frc
+    note_en: FRC or marriage registration certificate (MRC).
+  - id: old-passports
+    when: { travelled: [gcc_asia, schengen_uk_us] }
+    note_en: Previous passports with visas and entry-exit stamps from the last 5 years.
   - id: sponsor-letter
     when: { sponsor: true }
-  - id: frc
+    note_en: Sponsor's affidavit on stamp paper with proof of income.
+  - id: sponsor-bank-statement
+    when: { sponsor: true }
+  - id: parents-consent
     when: { minor: true }
+    note_en: Needed when a child travels without a parent.
 steps_en:
-  - Placeholder step.
+  - "Check the e-Visa route first: if you hold a valid US, UK, Ireland or Schengen visa or residence permit, apply online at evisa.gov.tr for a one-month, single-entry e-Visa (tourism or business only)."
+  - Otherwise collect the documents on the consulate's tourist checklist.
+  - Submit in person at an Anatolia Travel Services office. Your travel date should be 15 to 90 days after you apply.
+  - Pay the visa and service fees in cash in rupees and keep the computer-generated receipt. The centre issues the mandatory travel insurance policy by SMS.
+  - Wait for the decision, which the Turkish Embassy or Consulate makes, and collect your passport from the centre.
 refusal_tips_en:
-  - Placeholder tip.
-warnings_en: []
+  - Use bank statements that are stamped, signed and recent, with salary or business income visible.
+  - Make the cover letter, bookings and leave dates match each other.
+  - Include old passports with Gulf, Schengen, UK or US visas if you have them; travel history helps.
+  - Never submit fake bookings or documents; a refusal for false documents affects future applications.
+warnings_en:
+  - Pay nothing beyond the computer-generated receipt at an authorised Anatolia office. Applications at other places are not accepted.
+  - Fees are not refunded if the visa is refused.
+  - A Gulf residence permit does not qualify you for the e-Visa.
 insurance_required: true
 main_city: istanbul
 faq:
-  - q_en: Placeholder question?
-    a_en: Placeholder answer.
+  - q_en: Can Pakistanis get a Türkiye e-Visa?
+    a_en: Only if you hold a valid visa or residence permit from the USA, UK, Ireland or a Schengen country. It allows one entry and a stay of up to one month, for tourism or business.
+  - q_en: Can I work or study on a visit visa?
+    a_en: No. The consulate says work and study need a visa from a Turkish mission for that purpose.
+  - q_en: Where do I apply in Pakistan?
+    a_en: Only at Anatolia Travel Services offices in Islamabad, Lahore, Karachi, Peshawar, Sialkot, Gujranwala, Faisalabad and Hyderabad.
 official_links:
+  - label_en: Consulate checklist (tourist and other visas)
+    url: https://karachi-cg.mfa.gov.tr/Mission/ShowInfoNote/415169
+  - label_en: Anatolia fee structure
+    url: https://www.anatoliatravelservices.com/en/turkiye-visa-fee-structure.html
   - label_en: e-Visa portal
-    url: https://www.evisa.gov.tr/
+    url: https://www.evisa.gov.tr/en/

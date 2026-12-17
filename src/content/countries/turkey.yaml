@@ -1,12 +1,18 @@
 slug: turkey
-name_en: Turkey
+name_en: Turkey (Türkiye)
 name_ur: ترکی
 iso2: TR
 currency: TRY
 region: Europe and Asia
 schengen: false
 purposes: [visit, study]
-summary_en: Placeholder until Task 13 researches official sources.
+summary_en: Pakistanis need a visa for Türkiye. Most apply at Anatolia Travel Services centres in eight Pakistani cities; a valid US, UK, Ireland or Schengen visa or residence permit allows a one-month e-Visa instead.
 official_links:
-  - label_en: Republic of Türkiye Ministry of Foreign Affairs
-    url: https://www.mfa.gov.tr/
+  - label_en: Turkish Consulate General Karachi, visa regime for Pakistanis
+    url: https://karachi-cg.mfa.gov.tr/Mission/ShowInfoNote/390232
+  - label_en: Turkish Consulate General Karachi, visa checklists
+    url: https://karachi-cg.mfa.gov.tr/Mission/ShowInfoNote/415169
+  - label_en: Anatolia Travel Services (official visa centres)
+    url: https://www.anatoliatravelservices.com/
+  - label_en: Türkiye e-Visa portal
+    url: https://www.evisa.gov.tr/en/
