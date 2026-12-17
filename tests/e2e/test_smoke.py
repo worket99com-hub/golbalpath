@@ -11,3 +11,13 @@ def test_home_renders(page, base):
     assert footer.locator('a[href="/disclaimer/"]').count() == 1
     assert footer.locator('a[href^="mailto:worket99.com@gmail.com"]').count() >= 1
     assert page.errors == []
+
+
+import pytest
+
+
+@pytest.mark.parametrize("path", ["/", "/ur/", "/visa/uk/visit/", "/tools/kharcha-planner/", "/tools/checklist/", "/pakistan/protector/"])
+def test_no_horizontal_overflow_on_mobile(page, base, path):
+    page.goto(base + path)
+    widths = page.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
+    assert widths[0] <= widths[1], f"{path} scrolls sideways: {widths}"

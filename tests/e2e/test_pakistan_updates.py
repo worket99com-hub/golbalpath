@@ -32,3 +32,11 @@ def test_rss_is_valid(base):
     root = ET.fromstring(body)
     assert root.tag == "rss"
     assert len(root.findall("./channel/item")) >= 1
+
+
+def test_guide_tables_are_styled(page, base):
+    page.goto(base + "/pakistan/protector/")
+    th = page.locator("main table th").first
+    assert th.evaluate("e => getComputedStyle(e).textAlign") in ("start", "left")
+    td = page.locator("main table td").first
+    assert td.evaluate("e => getComputedStyle(e).borderBottomStyle") == "solid"
