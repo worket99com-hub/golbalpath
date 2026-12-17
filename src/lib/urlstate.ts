@@ -1,4 +1,4 @@
-import { ORIGINS, STYLES } from './schemas';
+import { ORIGINS, STYLES } from './constants';
 import type { Origin, Style, TripInput } from './cost';
 
 const DEFAULTS = { origin: 'LHE' as Origin, days: 5, travellers: 1, style: 'standard' as Style };

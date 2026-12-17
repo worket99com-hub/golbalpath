@@ -1,5 +1,5 @@
 import type { DocRule, DocumentInfo } from './schemas';
-import { EMPLOYMENT, TRAVELLED } from './schemas';
+import { EMPLOYMENT, TRAVELLED } from './constants';
 
 export type Profile = {
   employment: (typeof EMPLOYMENT)[number];

@@ -1,0 +1,143 @@
+# Sveltia CMS (Decap-compatible). Owner edits facts here; every save is a Git commit and Cloudflare rebuilds the site.
+backend:
+  name: github
+  repo: OWNER/globalpath   # replace OWNER with the GitHub username (see docs/owner-setup.md)
+  branch: main
+media_folder: public/images
+public_folder: /images
+
+_fact_source: &source { label: Official source (link), name: source, widget: string, pattern: ['^https://', 'Must start with https://'] }
+_fact_checked: &checked { label: Checked on, name: checked_on, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+_fact_estimate: &estimate { label: This is our estimate (not official), name: estimate, widget: boolean, required: false }
+_money: &money
+  - { label: Amount, name: amount, widget: number, value_type: float, min: 0 }
+  - { label: Currency (3 letters), name: currency, widget: string, pattern: ['^[A-Z]{3}$', 'Like USD, EUR, AED'] }
+
+collections:
+  - name: guides
+    label: Visa guides
+    folder: src/content/guides
+    extension: yaml
+    format: yaml
+    create: true
+    slug: '{{country}}-{{purpose}}'
+    summary: '{{country}} {{purpose}}'
+    fields:
+      - { label: Country slug, name: country, widget: string }
+      - { label: Purpose, name: purpose, widget: select, options: [visit, study, work] }
+      - { label: Visa name, name: visa_name, widget: string }
+      - { label: Summary (50-160 characters), name: summary_en, widget: text }
+      - label: Visa fee
+        name: fee
+        widget: object
+        fields: [{ label: Fee, name: value, widget: object, fields: *money }, *source, *checked, *estimate]
+      - label: Processing days
+        name: processing_days
+        widget: object
+        fields: [{ label: Days, name: value, widget: object, fields: [{ label: Min, name: min, widget: number }, { label: Max, name: max, widget: number }] }, *source, *checked, *estimate]
+      - label: Where to apply
+        name: apply_where
+        widget: object
+        fields: [{ label: Where, name: value, widget: string }, *source, *checked, *estimate]
+      - { label: Official application link, name: apply_url, widget: string }
+      - label: Documents
+        name: documents
+        widget: list
+        fields:
+          - { label: Document id, name: id, widget: string }
+          - { label: Note for this visa, name: note_en, widget: text, required: false }
+      - { label: Steps, name: steps_en, widget: list, field: { label: Step, name: step, widget: string } }
+      - { label: Refusal tips, name: refusal_tips_en, widget: list, field: { label: Tip, name: tip, widget: string } }
+      - { label: Warnings, name: warnings_en, widget: list, field: { label: Warning, name: warning, widget: string } }
+      - { label: Travel insurance required, name: insurance_required, widget: boolean }
+      - { label: Main city slug (visit guides), name: main_city, widget: string, required: false }
+      - { label: Questions, name: faq, widget: list, fields: [{ label: Question, name: q_en, widget: string }, { label: Answer, name: a_en, widget: text }] }
+      - { label: Official links, name: official_links, widget: list, fields: [{ label: Label, name: label_en, widget: string }, { label: Link, name: url, widget: string }] }
+
+  - name: countries
+    label: Countries
+    folder: src/content/countries
+    extension: yaml
+    format: yaml
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: Slug, name: slug, widget: string }
+      - { label: Name (English), name: name_en, widget: string }
+      - { label: Name (Urdu), name: name_ur, widget: string }
+      - { label: ISO code, name: iso2, widget: string }
+      - { label: Currency, name: currency, widget: string }
+      - { label: Region, name: region, widget: string }
+      - { label: Schengen member, name: schengen, widget: boolean }
+      - { label: Purposes, name: purposes, widget: select, multiple: true, options: [visit, study, work] }
+      - { label: Summary, name: summary_en, widget: text }
+      - { label: Official links, name: official_links, widget: list, fields: [{ label: Label, name: label_en, widget: string }, { label: Link, name: url, widget: string }] }
+
+  - name: cities
+    label: City costs
+    folder: src/content/cities
+    extension: yaml
+    format: yaml
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: Slug, name: slug, widget: string }
+      - { label: Country slug, name: country, widget: string }
+      - { label: Name (English), name: name_en, widget: string }
+      - { label: Name (Urdu), name: name_ur, widget: string }
+      - label: Costs by travel style
+        name: tiers
+        widget: object
+        fields:
+          - { label: Budget, name: budget, widget: object, fields: [{ label: Hotel per night, name: hotel_night, widget: object, fields: *money }, { label: Food per day, name: food_day, widget: object, fields: *money }, { label: Transport per day, name: transport_day, widget: object, fields: *money }] }
+          - { label: Standard, name: standard, widget: object, fields: [{ label: Hotel per night, name: hotel_night, widget: object, fields: *money }, { label: Food per day, name: food_day, widget: object, fields: *money }, { label: Transport per day, name: transport_day, widget: object, fields: *money }] }
+          - { label: Comfort, name: comfort, widget: object, fields: [{ label: Hotel per night, name: hotel_night, widget: object, fields: *money }, { label: Food per day, name: food_day, widget: object, fields: *money }, { label: Transport per day, name: transport_day, widget: object, fields: *money }] }
+      - { label: Sightseeing tickets per person, name: attractions_per_person, widget: object, fields: *money }
+      - { label: Peak months (1-12), name: peak_months, widget: list, field: { label: Month, name: m, widget: number } }
+      - *source
+      - *checked
+      - *estimate
+
+  - name: pakistan
+    label: Pakistan guides
+    folder: src/content/pakistan
+    extension: md
+    format: frontmatter
+    create: true
+    fields:
+      - { label: Title, name: title_en, widget: string }
+      - { label: Summary (50-160 characters), name: summary_en, widget: text }
+      - { label: Order, name: order, widget: number }
+      - { label: Official page, name: apply_url, widget: string }
+      - { label: Steps, name: steps_en, widget: list, field: { label: Step, name: step, widget: string } }
+      - *source
+      - *checked
+      - { label: Body, name: body, widget: markdown }
+
+  - name: updates
+    label: Updates
+    folder: src/content/updates
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{year}}-{{month}}-{{slug}}'
+    fields:
+      - { label: Title, name: title_en, widget: string }
+      - { label: Date, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+      - { label: Summary (50-160 characters), name: summary_en, widget: text }
+      - { label: Source link, name: source, widget: string }
+      - { label: Source name, name: source_name, widget: string }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: settings
+    label: Exchange rates
+    files:
+      - label: PKR exchange rates
+        name: fx
+        file: src/data/fx.json
+        format: json
+        fields:
+          - *checked
+          - *source
+          - *estimate
+          - { label: Rupees per 1 unit, name: pkr_per, widget: keyvalue }

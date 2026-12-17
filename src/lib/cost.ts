@@ -1,5 +1,5 @@
 import type { City, Country, Guide } from './schemas';
-import { ORIGINS, STYLES } from './schemas';
+import { ORIGINS, STYLES } from './constants';
 import { toPKR, type FX } from './money';
 
 export type Origin = (typeof ORIGINS)[number];

@@ -6,11 +6,8 @@ export const isoDate = z.preprocess(
   z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'expected YYYY-MM-DD'),
 );
 
-export const PURPOSES = ['visit', 'study', 'work'] as const;
-export const ORIGINS = ['LHE', 'KHI', 'ISB', 'PEW', 'MUX', 'SKT'] as const;
-export const STYLES = ['budget', 'standard', 'comfort'] as const;
-export const EMPLOYMENT = ['employed', 'business', 'student', 'unemployed', 'retired'] as const;
-export const TRAVELLED = ['none', 'gcc_asia', 'schengen_uk_us'] as const;
+import { PURPOSES, ORIGINS, STYLES, EMPLOYMENT, TRAVELLED } from './constants';
+export { PURPOSES, ORIGINS, STYLES, EMPLOYMENT, TRAVELLED };
 
 export const moneySchema = z.object({
   amount: z.number().nonnegative(),

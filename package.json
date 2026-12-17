@@ -8,7 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "vitest run",
-    "e2e": "npm run build && pytest tests/e2e -q"
+    "e2e": "npm run build && pytest tests/e2e -q",
+    "check:stale": "node scripts/check-stale.mjs",
+    "check:budget": "node scripts/js-budget.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
