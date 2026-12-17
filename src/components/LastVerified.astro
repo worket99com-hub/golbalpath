@@ -1,0 +1,11 @@
+---
+interface Props { date: string; lang?: 'en' | 'ur' }
+const { date, lang = 'en' } = Astro.props;
+const [y, m, d] = date.split('-').map(Number);
+const pretty = new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<p class="verified"><span>{lang === 'ur' ? 'آخری تصدیق:' : 'Last verified:'}</span> <time datetime={date}>{pretty}</time></p>
+<style>
+  .verified { font-size: var(--step--1); color: var(--muted); margin: .25rem 0; }
+  .verified span { font-weight: 600; }
+</style>

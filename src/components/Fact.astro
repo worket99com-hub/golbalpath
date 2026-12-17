@@ -1,0 +1,28 @@
+---
+import { isStale } from '../lib/freshness';
+import type { Fact } from '../lib/schemas';
+
+interface Props { label: string; fact: Fact<unknown>; display: string; lang?: 'en' | 'ur' }
+const { label, fact, display, lang = 'en' } = Astro.props;
+const stale = isStale(fact.checked_on, new Date());
+let host = '';
+try { host = new URL(fact.source).hostname.replace(/^www\./, ''); } catch { host = 'source'; }
+---
+<div class="fact" data-stale={stale ? 'true' : undefined}>
+  <dt>{label}</dt>
+  <dd>
+    <span class="value">{display}</span>
+    {fact.estimate && <span class="est">{lang === 'ur' ? 'اندازہ' : 'estimate'}</span>}
+    <a class="src" href={fact.source} rel="nofollow noopener" target="_blank">{host}</a>
+    {stale && <span class="stale" role="note">{lang === 'ur' ? 'یہ معلومات ۹۰ دن سے پرانی ہے، سرکاری صفحہ دیکھیں' : 'Checked more than 90 days ago; confirm on the official page'}</span>}
+  </dd>
+</div>
+<style>
+  .fact { display: grid; gap: .15rem; padding: .85rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+  dt { font-size: var(--step--1); color: var(--muted); font-weight: 600; }
+  dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; }
+  .value { font-size: var(--step-1); font-weight: 600; color: var(--ink); }
+  .est { font-size: .75rem; border: 1px dashed var(--warn-line); border-radius: 999px; padding: 0 .5rem; color: #7A5300; }
+  .src { font-size: .8rem; color: var(--muted); }
+  .stale { flex-basis: 100%; font-size: .8rem; color: #7A5300; background: var(--warn-bg); border-left: 3px solid var(--warn-line); padding: .25rem .5rem; }
+</style>

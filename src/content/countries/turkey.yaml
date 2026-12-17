@@ -1,0 +1,12 @@
+slug: turkey
+name_en: Turkey
+name_ur: ترکی
+iso2: TR
+currency: TRY
+region: Europe and Asia
+schengen: false
+purposes: [visit, study]
+summary_en: Placeholder until Task 13 researches official sources.
+official_links:
+  - label_en: Republic of Türkiye Ministry of Foreign Affairs
+    url: https://www.mfa.gov.tr/

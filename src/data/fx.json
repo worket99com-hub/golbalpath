@@ -1,0 +1,16 @@
+{
+  "checked_on": "2026-12-15",
+  "source": "https://www.sbp.org.pk/ecodata/rates/m2m/M2M-Current.asp",
+  "estimate": true,
+  "pkr_per": {
+    "USD": 276.8,
+    "EUR": 299.35,
+    "GBP": 358.15,
+    "AED": 75.97,
+    "SAR": 74.37,
+    "QAR": 75.9,
+    "CAD": 192.3,
+    "AUD": 180.2,
+    "TRY": 5.73
+  }
+}

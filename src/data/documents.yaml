@@ -1,0 +1,133 @@
+# Document library. Guides reference these ids; notes specific to a country live in the guide.
+- id: passport
+  title_en: Valid passport
+  title_ur: کارآمد پاسپورٹ
+  how_en: Original passport, usually valid for at least 6 months beyond your return date, with blank pages. Get it from the Directorate General of Immigration & Passports.
+- id: old-passports
+  title_en: Old passports
+  title_ur: پرانے پاسپورٹ
+  how_en: Earlier passports that show previous visas and travel.
+- id: photos
+  title_en: Passport-size photos
+  title_ur: پاسپورٹ سائز تصاویر
+  how_en: Recent photos on a white background in the size the embassy or portal asks for.
+- id: cnic
+  title_en: CNIC copy
+  title_ur: شناختی کارڈ کی کاپی
+  how_en: Copy of your computerised national identity card, front and back.
+- id: frc
+  title_en: Family Registration Certificate (FRC)
+  title_ur: فیملی رجسٹریشن سرٹیفکیٹ
+  how_en: NADRA family registration certificate, needed when children or family members travel.
+- id: parents-consent
+  title_en: Parents' consent letter
+  title_ur: والدین کا اجازت نامہ
+  how_en: Signed consent from both parents for a child under 18, with copies of their CNICs.
+- id: bank-statement
+  title_en: Personal bank statement
+  title_ur: ذاتی بینک اسٹیٹمنٹ
+  how_en: Stamped statement from your bank, usually for the last 6 months, showing regular income and enough balance for the trip.
+- id: bank-certificate
+  title_en: Bank maintenance certificate
+  title_ur: بینک مینٹیننس سرٹیفکیٹ
+  how_en: Letter from your bank confirming the account and current balance.
+- id: noc-employer
+  title_en: Employer's NOC and leave letter
+  title_ur: ادارے کا این او سی اور چھٹی کا خط
+  how_en: Letter on company letterhead with your job title, salary, approved leave dates and that you will return to work.
+- id: salary-slips
+  title_en: Salary slips
+  title_ur: تنخواہ کی سلپس
+  how_en: Your last 3 to 6 salary slips, matching salary credits in the bank statement.
+- id: ntn-certificate
+  title_en: NTN certificate and tax returns
+  title_ur: این ٹی این سرٹیفکیٹ اور ٹیکس ریٹرنز
+  how_en: FBR active taxpayer proof and recent income tax returns.
+- id: business-registration
+  title_en: Business registration documents
+  title_ur: کاروبار کی رجسٹریشن کے کاغذات
+  how_en: Chamber of commerce membership, SECP or partnership deed, and business bank statement.
+- id: student-letter
+  title_en: Letter from your school or university
+  title_ur: تعلیمی ادارے کا خط
+  how_en: Confirms you are enrolled and allowed leave for the travel dates.
+- id: retirement-proof
+  title_en: Pension or retirement proof
+  title_ur: پنشن یا ریٹائرمنٹ کا ثبوت
+  how_en: Pension book or retirement letter, and bank statement showing pension credits.
+- id: sponsor-letter
+  title_en: Sponsor's letter
+  title_ur: اسپانسر کا خط
+  how_en: Signed letter from the person paying for the trip, stating the relationship, dates and that they will cover costs.
+- id: sponsor-bank-statement
+  title_en: Sponsor's bank statement and ID
+  title_ur: اسپانسر کی بینک اسٹیٹمنٹ اور شناخت
+  how_en: The sponsor's bank statement and a copy of their CNIC or passport and residence status.
+- id: relationship-proof
+  title_en: Proof of relationship
+  title_ur: رشتے کا ثبوت
+  how_en: FRC, marriage certificate or birth certificate linking you to the sponsor or host.
+- id: marriage-certificate
+  title_en: Marriage certificate (Nikah nama)
+  title_ur: نکاح نامہ
+  how_en: NADRA-computerised marriage certificate when travelling with a spouse.
+- id: flight-reservation
+  title_en: Return flight reservation
+  title_ur: واپسی کی فلائٹ ریزرویشن
+  how_en: A reservation, not a paid ticket, unless the embassy asks for one.
+- id: hotel-booking
+  title_en: Hotel booking or host invitation
+  title_ur: ہوٹل بکنگ یا دعوت نامہ
+  how_en: Refundable booking for every night, or an invitation from your host with their address.
+- id: itinerary
+  title_en: Day-by-day travel plan
+  title_ur: سفر کا روزانہ پلان
+  how_en: Short plan of cities and dates that matches your bookings.
+- id: travel-insurance
+  title_en: Travel medical insurance
+  title_ur: ٹریول میڈیکل انشورنس
+  how_en: Covers the whole stay with the minimum cover the destination requires.
+- id: cover-letter
+  title_en: Cover letter
+  title_ur: کور لیٹر
+  how_en: One page explaining who you are, why you travel, who pays and why you will return.
+- id: property-documents
+  title_en: Property documents
+  title_ur: جائیداد کے کاغذات
+  how_en: Ownership papers that show ties to Pakistan.
+- id: admission-letter
+  title_en: University admission letter
+  title_ur: یونیورسٹی کا داخلہ خط
+  how_en: Unconditional offer or the document the country requires, such as a CAS, CoE, I-20 or acceptance letter.
+- id: degree-attested
+  title_en: Attested degrees and transcripts
+  title_ur: تصدیق شدہ ڈگریاں اور ٹرانسکرپٹس
+  how_en: Degrees attested by HEC (or IBCC for school certificates) and MOFA where required.
+- id: english-test
+  title_en: English test result
+  title_ur: انگریزی ٹیسٹ کا نتیجہ
+  how_en: IELTS, PTE, TOEFL or another test accepted for your visa and course.
+- id: proof-of-funds
+  title_en: Proof of funds for study
+  title_ur: تعلیم کے لیے رقم کا ثبوت
+  how_en: Funds for tuition and living costs held for the period the country requires.
+- id: job-offer
+  title_en: Job offer or employment contract
+  title_ur: نوکری کی پیشکش یا معاہدہ
+  how_en: Signed offer from the employer, plus any sponsorship or work permit reference the country issues.
+- id: police-certificate
+  title_en: Police character certificate
+  title_ur: پولیس کریکٹر سرٹیفکیٹ
+  how_en: From the police of your province or Islamabad; some countries need it attested.
+- id: medical-exam
+  title_en: Medical examination
+  title_ur: میڈیکل معائنہ
+  how_en: From a clinic approved by the destination country.
+- id: polio-certificate
+  title_en: Polio vaccination certificate
+  title_ur: پولیو ویکسینیشن سرٹیفکیٹ
+  how_en: Certificate from an approved vaccination centre, needed for travel from Pakistan to many countries.
+- id: protector-stamp
+  title_en: Protector of Emigrants registration
+  title_ur: پروٹیکٹر آف امیگرنٹس
+  how_en: Registration with the Bureau of Emigration before you leave for work abroad.
