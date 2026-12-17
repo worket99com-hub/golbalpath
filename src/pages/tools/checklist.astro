@@ -6,7 +6,7 @@ import Checklist from '../../components/tools/Checklist.astro';
 import { loadChecklistData } from '../../lib/checklist-data';
 const data = await loadChecklistData();
 ---
-<Base title="Personal visa document checklist" description="Answer four questions and get the exact documents your visa needs as a Pakistani applicant, tick them off as you collect them, then save as PDF or send on WhatsApp." path="/tools/checklist/">
+<Base title="Personal visa document checklist" description="Answer four questions to get the documents your visa needs as a Pakistani applicant. Tick them off, save as PDF or send on WhatsApp." path="/tools/checklist/">
   <GuideHero>
     <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Checklist', path: '/tools/checklist/' }]} />
     <h1>Your document checklist</h1>

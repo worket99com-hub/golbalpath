@@ -1,0 +1,16 @@
+---
+import Base from './Base.astro';
+import GuideHero from '../components/GuideHero.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+interface Props { title: string; description: string; path: string; lead?: string }
+const { title, description, path, lead } = Astro.props;
+---
+<Base title={title} description={description} path={path}>
+  <GuideHero>
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: title, path }]} />
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+  </GuideHero>
+  <div class="wrap read prose"><slot /></div>
+</Base>
+<style>.prose { padding-top: 1.5rem; } .prose :global(h2) { font-size: var(--step-1); }</style>

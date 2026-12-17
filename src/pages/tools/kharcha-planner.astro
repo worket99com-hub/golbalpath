@@ -6,7 +6,7 @@ import CostPlanner from '../../components/tools/CostPlanner.astro';
 import { loadPlannerData } from '../../lib/planner-data';
 const data = await loadPlannerData();
 ---
-<Base title="Kharcha Planner: total trip cost in rupees" description="Work out the full cost of a trip abroad from Pakistan in rupees: visa fee, return flights, hotel, food, local transport, tickets and insurance, for your city, days and travel style." path="/tools/kharcha-planner/">
+<Base title="Kharcha Planner: total trip cost in rupees" description="Total cost of a trip abroad from Pakistan in rupees: visa fee, flights, hotel, food, transport, tickets and insurance for your days and style." path="/tools/kharcha-planner/">
   <GuideHero>
     <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Kharcha Planner', path: '/tools/kharcha-planner/' }]} />
     <h1>How much will the trip cost?</h1>

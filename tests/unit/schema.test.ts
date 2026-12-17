@@ -7,7 +7,7 @@ export const validGuide = {
   country: 'turkey',
   purpose: 'visit',
   visa_name: 'Tourist e-Visa',
-  summary_en: 'Short summary.',
+  summary_en: 'A summary long enough to serve as a meta description for search.',
   fee: fact({ amount: 60, currency: 'USD' }),
   processing_days: fact({ min: 1, max: 3 }),
   apply_where: fact('Online'),
@@ -36,6 +36,10 @@ describe('schemas', () => {
     const bad = structuredClone(validGuide) as any;
     delete bad.processing_days.checked_on;
     expect(guideSchema.safeParse(bad).success).toBe(false);
+  });
+  test('summaries must fit a meta description (50-160 chars)', () => {
+    expect(guideSchema.safeParse({ ...validGuide, summary_en: 'x'.repeat(161) }).success).toBe(false);
+    expect(guideSchema.safeParse({ ...validGuide, summary_en: 'too short' }).success).toBe(false);
   });
   test('currency must be three upper-case letters', () => {
     expect(moneySchema.safeParse({ amount: 1, currency: 'eur' }).success).toBe(false);

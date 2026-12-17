@@ -1,6 +1,6 @@
 ---
 title_en: Check a recruitment agent before you pay
-summary_en: Only licensed Overseas Employment Promoters may recruit Pakistanis for jobs abroad. Check the licence on the Bureau of Emigration's list and its news page before you hand over any money or your passport.
+summary_en: Only licensed Overseas Employment Promoters may recruit for jobs abroad. Check the licence on the Bureau of Emigration's list before you pay anything.
 order: 1
 apply_url: https://beoe.gov.pk/index.php/performance-of-oeps
 steps_en:

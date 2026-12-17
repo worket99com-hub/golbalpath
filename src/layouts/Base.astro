@@ -9,6 +9,7 @@ import '../styles/base.css';
 import '../styles/print.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { buildMeta, ogPathFor, thirdPartyScripts } from '../lib/seo';
 
 interface Props {
   title: string;
@@ -21,15 +22,12 @@ interface Props {
 }
 const { title, description, lang = 'en', path, altPath, noindex = false, ogImage } = Astro.props;
 const site = Astro.site!;
-const canonical = new URL(path, site).toString();
-const fullTitle = title.includes('GlobalPath') ? title : `${title} | GlobalPath`;
-const alternates = altPath
-  ? [
-      { lang, href: canonical },
-      { lang: lang === 'en' ? 'ur' : 'en', href: new URL(altPath, site).toString() },
-    ]
-  : [];
-const og = ogImage ? new URL(ogImage, site).toString() : undefined;
+const meta = buildMeta({ title, description, path, lang, altPath }, site);
+const fullTitle = meta.title;
+const canonical = meta.canonical;
+const alternates = meta.alternates;
+const og = new URL(ogImage ?? ogPathFor(path), site).toString();
+const scripts = thirdPartyScripts(import.meta.env);
 ---
 <!doctype html>
 <html lang={lang} dir={lang === 'ur' ? 'rtl' : 'ltr'}>
@@ -45,10 +43,23 @@ const og = ogImage ? new URL(ogImage, site).toString() : undefined;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {og && <meta property="og:image" content={og} />}
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#05161A" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <slot name="head" />
+    {scripts.map((sc) =>
+      sc.kind === 'ga4' ? (
+        <>
+          <script is:inline async src={sc.src}></script>
+          <script is:inline define:vars={{ id: sc.id }}>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', id);</script>
+        </>
+      ) : sc.kind === 'adsense' ? (
+        <script is:inline async src={sc.src} crossorigin="anonymous"></script>
+      ) : (
+        <script is:inline defer src={sc.src} data-cf-beacon={JSON.stringify({ token: sc.id })}></script>
+      )
+    )}
   </head>
   <body>
     <a class="skip" href="#main">{lang === 'ur' ? 'مواد پر جائیں' : 'Skip to content'}</a>

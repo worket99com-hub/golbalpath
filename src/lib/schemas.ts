@@ -58,7 +58,7 @@ export const guideSchema = z.object({
   country: z.string(),
   purpose: z.enum(PURPOSES),
   visa_name: z.string(),
-  summary_en: z.string().max(300),
+  summary_en: z.string().min(50).max(160),
   fee: fact(moneySchema),
   processing_days: fact(z.object({ min: z.number().nonnegative(), max: z.number().nonnegative() })),
   apply_where: fact(z.string()),
@@ -114,7 +114,7 @@ export type DocumentInfo = z.infer<typeof documentSchema>;
 
 export const pakistanSchema = z.object({
   title_en: z.string(),
-  summary_en: z.string().max(300),
+  summary_en: z.string().min(50).max(160),
   order: z.number().int().default(100),
   fee: fact(moneySchema).optional(),
   time: fact(z.string()).optional(),
@@ -128,7 +128,7 @@ export const updateSchema = z.object({
   title_en: z.string(),
   date: isoDate,
   country: z.string().optional(),
-  summary_en: z.string().max(300),
+  summary_en: z.string().min(50).max(160),
   source: z.url(),
   source_name: z.string(),
 });

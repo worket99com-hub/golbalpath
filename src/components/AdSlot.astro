@@ -1,10 +1,19 @@
 ---
 interface Props { kind: 'result' | 'in-article'; minHeight?: number }
 const { kind, minHeight = kind === 'result' ? 280 : 250 } = Astro.props;
-const client = import.meta.env.PUBLIC_ADSENSE_CLIENT as string | undefined;
+const env = import.meta.env;
+const client = /^ca-pub-\d{1,20}$/.test(env.PUBLIC_ADSENSE_CLIENT ?? '') ? env.PUBLIC_ADSENSE_CLIENT : undefined;
+const slotId = kind === 'result' ? env.PUBLIC_ADSENSE_SLOT_RESULT : env.PUBLIC_ADSENSE_SLOT_INARTICLE;
+const slot = /^\d{4,20}$/.test(slotId ?? '') ? slotId : undefined;
+const on = !!(client && slot);
 ---
-<aside class="ad-slot" data-ad-slot={kind} hidden={!client} style={client ? `min-height:${minHeight}px` : undefined} aria-label="Advertisement">
-  {client && <ins class="adsbygoogle" style="display:block" data-ad-client={client} data-ad-format="auto" data-full-width-responsive="true"></ins>}
+<aside class="ad-slot" data-ad-slot={kind} hidden={!on} style={on ? `min-height:${minHeight}px` : undefined} aria-label="Advertisement">
+  {on && (
+    <>
+      <ins class="adsbygoogle" style="display:block" data-ad-client={client} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </>
+  )}
 </aside>
 <style>
   .ad-slot { margin: 2rem 0; display: block; }
