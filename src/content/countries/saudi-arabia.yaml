@@ -1,0 +1,16 @@
+slug: saudi-arabia
+name_en: Saudi Arabia
+name_ur: سعودی عرب
+iso2: SA
+currency: SAR
+region: Gulf
+schengen: false
+purposes: [visit, work]
+summary_en: Pakistanis visit Saudi Arabia on a tourist package visa, an eVisa (if they hold a used US, UK or Schengen visa), a family visit visa or an Umrah visa. Work visas are issued by the Saudi employer.
+official_links:
+  - label_en: Saudi unified visa platform
+    url: https://ksavisa.sa/
+  - label_en: Visit Saudi eVisa
+    url: https://visa.visitsaudi.com/
+  - label_en: NAVTTC Takamol skill verification
+    url: https://navttc.gov.pk/

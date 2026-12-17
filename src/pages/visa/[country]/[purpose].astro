@@ -97,7 +97,7 @@ const checklistData = await loadChecklistData();
         <h2>Cost in rupees</h2>
         {city
           ? <div id="kharcha-planner" data-city={city.slug}><CostPlanner data={plannerData!} initialCity={city.slug} /></div>
-          : <p>The visa fee is {feeDisplay}. Other costs depend on your course or job offer.</p>}
+          : <p>The visa fee is {feeDisplay}. {guide.purpose === 'visit' ? 'A trip cost estimate for this country is coming soon.' : 'Other costs depend on your course or job offer.'}</p>}
       </section>
 
       <section id="timeline">

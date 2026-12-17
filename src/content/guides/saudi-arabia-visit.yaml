@@ -1,0 +1,60 @@
+country: saudi-arabia
+purpose: visit
+visa_name: Tourist visa through a travel package, or eVisa for holders of a used US, UK or Schengen visa
+summary_en: Since July 2026 Pakistanis can get a tourist e-visa by buying a package from a registered agent. Holders of a used US, UK or Schengen visa apply online.
+fee:
+  value: { amount: 402.21, currency: SAR }
+  source: https://propakistani.pk/2026/07/13/all-you-need-to-know-about-saudi-arabias-new-package-visa-for-pakistanis/amp/
+  checked_on: "2026-12-18"
+  estimate: true
+processing_days:
+  value: { min: 2, max: 5 }
+  source: https://propakistani.pk/2026/07/13/all-you-need-to-know-about-saudi-arabias-new-package-visa-for-pakistanis/amp/
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: A registered travel agent (package visa), or visa.visitsaudi.com if you hold a used US, UK or Schengen visa
+  source: https://propakistani.pk/2026/07/13/all-you-need-to-know-about-saudi-arabias-new-package-visa-for-pakistanis/amp/
+  checked_on: "2026-12-18"
+apply_url: https://ksavisa.sa/
+documents:
+  - id: passport
+    note_en: Valid for at least 6 months.
+  - id: photos
+  - id: flight-reservation
+    note_en: Flights are part of the package and must be booked through the agent.
+  - id: hotel-booking
+    note_en: The package requires a Ministry-approved hotel of four stars or above.
+  - id: travel-insurance
+    note_en: Health insurance is included with the visa fee.
+  - id: old-passports
+    when: { travelled: [schengen_uk_us] }
+    note_en: For the eVisa route, the US, UK or Schengen visa must have been used at least once.
+  - id: sponsor-letter
+    when: { sponsor: true }
+  - id: relationship-proof
+    when: { sponsor: true }
+  - id: frc
+    when: { minor: true }
+steps_en:
+  - "Choose your route: package visa through a registered travel agent, eVisa (if you hold a used US, UK or Schengen visa), or a family visit visa if a relative in Saudi Arabia invites you."
+  - "For the package visa, buy a package that includes flights, a four-star or better hotel and insurance. The minimum is SAR 4,000 per adult for the first two days, plus SAR 1,000 for each extra day."
+  - Complete and pay for the booking at least 48 hours before departure.
+  - The e-tourist visa is issued with the package. You can perform Umrah on a tourist visa, but not Hajj.
+refusal_tips_en:
+  - Book only through travel agents registered for the package scheme, and get a receipt for the full package.
+  - Make sure the names on the passport, tickets and hotel booking match.
+warnings_en:
+  - "The package visa has a minimum spend: SAR 4,000 per adult for two days plus SAR 1,000 per extra day."
+  - You cannot work on a tourist or Umrah visa.
+insurance_required: true
+faq:
+  - q_en: Can I perform Umrah on a tourist visa?
+    a_en: Yes, the tourist visa covers Umrah, but not Hajj.
+  - q_en: Who can use the Saudi eVisa?
+    a_en: Pakistanis who hold a valid US, UK or Schengen visa that has been used at least once, among other groups.
+official_links:
+  - label_en: Saudi unified visa platform
+    url: https://ksavisa.sa/
+  - label_en: Visit Saudi eVisa
+    url: https://visa.visitsaudi.com/

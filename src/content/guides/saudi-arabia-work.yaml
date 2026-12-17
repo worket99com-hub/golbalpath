@@ -1,0 +1,53 @@
+country: saudi-arabia
+purpose: work
+visa_name: Employment visa issued by the Saudi employer (Qiwa or Musaned)
+summary_en: Your Saudi employer issues the work visa. You pass a Wafid medical, a Takamol skill test if your trade needs it, Tasheer biometrics and Protector.
+fee:
+  value: { amount: 0, currency: SAR }
+  source: https://saudilifeguide.com/saudi-work-visa-from-pakistan/
+  checked_on: "2026-12-18"
+  estimate: true
+processing_days:
+  value: { min: 28, max: 56 }
+  source: https://wheretoemigrate.io/lanes/pakistan-to-saudi-arabia-work-visa-2026
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: Employer issues the visa on Qiwa (companies) or Musaned (household jobs); you give biometrics at a Tasheer centre
+  source: https://saudilifeguide.com/saudi-work-visa-from-pakistan/
+  checked_on: "2026-12-18"
+  estimate: true
+apply_url: https://ksavisa.sa/
+documents:
+  - id: passport
+  - id: photos
+  - id: job-offer
+    note_en: Signed contract; the visa must be issued by the employer, never bought.
+  - id: medical-exam
+    note_en: Wafid (GAMCA) medical, booked on wafid.com; booking about USD 10 plus the clinic's fee.
+  - id: police-certificate
+  - id: degree-attested
+  - id: protector-stamp
+steps_en:
+  - Get a written job offer from a Saudi employer, directly or through a licensed Overseas Employment Promoter.
+  - The employer issues your work visa on Qiwa, or on Musaned for household jobs.
+  - Book and pass the Wafid medical.
+  - If your trade is on Takamol's list, pass the skill verification test through NAVTTC (about USD 85).
+  - Give fingerprints at a Tasheer visa centre, then register with the Protector of Emigrants before you fly.
+refusal_tips_en:
+  - Check that the visa profession matches the job you were offered and your skill test.
+  - Keep your Wafid medical report valid until the visa is stamped.
+warnings_en:
+  - Visas are issued by employers. Anyone selling a "free visa" or a "Saudi visa" for cash is breaking the law.
+  - Take a written receipt for every payment and pay only official fees.
+insurance_required: false
+faq:
+  - q_en: Is the Takamol test required for everyone?
+    a_en: No. NAVTTC says it is mandatory only for occupations that Takamol has notified.
+official_links:
+  - label_en: Saudi unified visa platform
+    url: https://ksavisa.sa/
+  - label_en: Bureau of Emigration, licensed promoters
+    url: https://beoe.gov.pk/index.php/performance-of-oeps
+  - label_en: Wafid medical booking
+    url: https://wafid.com/
