@@ -1,0 +1,24 @@
+slug: london
+country: uk
+name_en: London
+name_ur: لندن
+# Comfort tier = BudgetYourTrip averages (Nov 2026: room £250, food £59, transport £26); budget and standard scaled down.
+tiers:
+  budget:   { hotel_night: { amount: 90, currency: GBP }, food_day: { amount: 20, currency: GBP }, transport_day: { amount: 9, currency: GBP } }
+  standard: { hotel_night: { amount: 150, currency: GBP }, food_day: { amount: 35, currency: GBP }, transport_day: { amount: 14, currency: GBP } }
+  comfort:  { hotel_night: { amount: 250, currency: GBP }, food_day: { amount: 59, currency: GBP }, transport_day: { amount: 26, currency: GBP } }
+attractions_per_person: { amount: 100, currency: GBP }
+itinerary_en:
+  - { day: 1, items: [Westminster, Big Ben, London Eye, South Bank walk] }
+  - { day: 2, items: [British Museum (free), Covent Garden, Trafalgar Square] }
+  - { day: 3, items: [Tower of London, Tower Bridge, Borough Market] }
+  - { day: 4, items: [Hyde Park, Natural History Museum (free), Harrods] }
+  - { day: 5, items: [East London Mosque, Brick Lane, Shoreditch] }
+flights:
+  LHE: { low: 178000, high: 250000 }
+  KHI: { low: 196000, high: 260000 }
+peak_months: [6, 7, 8, 12]
+peak_multiplier: 1.2
+source: https://www.budgetyourtrip.com/united-kingdom/london
+checked_on: "2026-12-18"
+estimate: true

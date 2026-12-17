@@ -1,0 +1,59 @@
+country: uk
+purpose: study
+visa_name: Student visa
+summary_en: Needs a CAS from a licensed university and living-cost funds held for 28 days. Fee £558 plus a £776 yearly health surcharge; apply up to 6 months early.
+fee:
+  value: { amount: 558, currency: GBP }
+  source: https://www.gov.uk/student-visa
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 21, max: 21 }
+  source: https://www.gov.uk/student-visa
+  checked_on: "2026-12-18"
+apply_where:
+  value: Online on GOV.UK, then biometrics at a UK visa application centre in Pakistan
+  source: https://www.gov.uk/student-visa
+  checked_on: "2026-12-18"
+apply_url: https://www.gov.uk/student-visa
+funds_rule:
+  value: { kind: fixed, amount: { amount: 10827, currency: GBP } }
+  source: https://www.gov.uk/student-visa/money
+  checked_on: "2026-12-18"
+documents:
+  - id: passport
+  - id: admission-letter
+    note_en: Confirmation of Acceptance for Studies (CAS) reference from your licensed university.
+  - id: proof-of-funds
+    note_en: Living costs of £1,203 a month outside London or £1,570 in London, for up to 9 months, plus unpaid first-year fees, held for 28 days in a row ending within 31 days of applying.
+  - id: english-test
+  - id: degree-attested
+  - id: tb-test
+    note_en: From a Home Office-approved clinic in Pakistan.
+  - id: sponsor-letter
+    when: { sponsor: true }
+    note_en: If parents' funds are used, a letter of consent and proof of relationship.
+  - id: relationship-proof
+    when: { sponsor: true }
+steps_en:
+  - Get an unconditional offer and a CAS from a university licensed as a student sponsor.
+  - Take a TB test at a Home Office-approved clinic in Pakistan.
+  - Keep the required money in the account for 28 days in a row.
+  - Apply online no earlier than 6 months before your course starts; pay £558 and the £776 yearly health surcharge.
+  - Give biometrics at a visa application centre; a decision usually takes 3 weeks.
+refusal_tips_en:
+  - Make sure the 28-day funds period ends within 31 days of your application date.
+  - Use the exact CAS details in your form.
+  - Be ready to explain your course choice and plans in a credibility interview.
+warnings_en:
+  - "Money to show is the outside-London figure for 9 months (£1,203 x 9); London courses need £1,570 a month, plus any unpaid tuition."
+insurance_required: false
+faq:
+  - q_en: How much money do I need?
+    a_en: £1,203 a month outside London or £1,570 a month in London, for up to 9 months, plus unpaid first-year course fees, held for at least 28 days.
+official_links:
+  - label_en: Student visa
+    url: https://www.gov.uk/student-visa
+  - label_en: Student visa money rules
+    url: https://www.gov.uk/student-visa/money
+  - label_en: Immigration health surcharge
+    url: https://www.gov.uk/healthcare-immigration-application/how-much-pay

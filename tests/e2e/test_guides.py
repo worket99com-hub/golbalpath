@@ -54,3 +54,11 @@ def test_ad_slots_are_hidden_without_publisher(page, base):
     assert slots.count() >= 2
     for i in range(slots.count()):
         assert slots.nth(i).is_hidden()
+
+
+def test_refusal_rate_and_funds_facts_render(page, base):
+    page.goto(base + "/visa/uk/visit/")
+    assert "44%" in page.locator('[data-fact="refusal"]').inner_text()
+    page.goto(base + "/visa/uk/study/")
+    funds = page.locator('[data-fact="funds"]').inner_text()
+    assert "Rs " in funds

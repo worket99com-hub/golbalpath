@@ -1,0 +1,55 @@
+country: uk
+purpose: work
+visa_name: Skilled Worker visa
+summary_en: You need a sponsored job from a Home Office-approved employer, usually paying at least £41,700. Fee £819 for up to 3 years plus a £1,035 yearly surcharge.
+fee:
+  value: { amount: 819, currency: GBP }
+  source: https://www.gov.uk/skilled-worker-visa/how-much-it-costs
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 21, max: 21 }
+  source: https://www.gov.uk/skilled-worker-visa
+  checked_on: "2026-12-18"
+apply_where:
+  value: Online on GOV.UK after your employer assigns a certificate of sponsorship
+  source: https://www.gov.uk/skilled-worker-visa
+  checked_on: "2026-12-18"
+apply_url: https://www.gov.uk/skilled-worker-visa
+funds_rule:
+  value: { kind: fixed, amount: { amount: 1270, currency: GBP } }
+  source: https://www.gov.uk/skilled-worker-visa/how-much-it-costs
+  checked_on: "2026-12-18"
+documents:
+  - id: passport
+  - id: job-offer
+    note_en: Certificate of sponsorship reference number from a Home Office-approved employer, job title, occupation code and salary.
+  - id: english-test
+  - id: tb-test
+  - id: proof-of-funds
+    note_en: At least £1,270 held for 28 days, unless your employer certifies your maintenance.
+  - id: police-certificate
+    note_en: Needed for jobs in health, education and social care.
+  - id: degree-attested
+  - id: protector-stamp
+steps_en:
+  - Find a job with a Home Office-approved sponsor that pays at least £41,700 a year or the going rate for the job, whichever is higher.
+  - Your employer assigns you a certificate of sponsorship.
+  - Take a TB test at an approved clinic and an English test if needed.
+  - Apply online, pay £819 (up to 3 years) or £1,618 (over 3 years) and the £1,035 yearly health surcharge.
+  - Register with the Protector of Emigrants in Pakistan before you leave.
+refusal_tips_en:
+  - Check that your salary meets both the general threshold and the going rate for your occupation code.
+  - Make sure the job matches your qualifications and experience.
+warnings_en:
+  - A certificate of sponsorship cannot legally be bought. Anyone selling one is running a scam.
+insurance_required: false
+faq:
+  - q_en: Can I be paid less than £41,700?
+    a_en: In some cases outside health and education the minimum can be £33,400 a year under the rules for being paid less, but the going rate for the job must still be met.
+official_links:
+  - label_en: Skilled Worker visa
+    url: https://www.gov.uk/skilled-worker-visa
+  - label_en: Salary rules
+    url: https://www.gov.uk/skilled-worker-visa/your-job
+  - label_en: Costs
+    url: https://www.gov.uk/skilled-worker-visa/how-much-it-costs

@@ -1,0 +1,18 @@
+slug: uk
+name_en: United Kingdom
+name_ur: برطانیہ
+iso2: GB
+currency: GBP
+region: Europe
+schengen: false
+purposes: [visit, study, work]
+summary_en: Pakistanis need a visa for every UK route. You apply online on GOV.UK, give fingerprints and a photo at a visa application centre in Pakistan, and receive an eVisa.
+official_links:
+  - label_en: GOV.UK Standard Visitor visa
+    url: https://www.gov.uk/standard-visitor
+  - label_en: GOV.UK Student visa
+    url: https://www.gov.uk/student-visa
+  - label_en: GOV.UK Skilled Worker visa
+    url: https://www.gov.uk/skilled-worker-visa
+  - label_en: Approved TB test clinics in Pakistan
+    url: https://www.gov.uk/government/publications/tuberculosis-test-for-a-uk-visa-clinics-in-pakistan

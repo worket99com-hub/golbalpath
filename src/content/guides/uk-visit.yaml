@@ -1,0 +1,80 @@
+country: uk
+purpose: visit
+visa_name: Standard Visitor visa
+summary_en: Apply online on GOV.UK up to 3 months before you travel, then give biometrics at a visa centre. The 6-month visa costs £135; decisions usually take 3 weeks.
+fee:
+  value: { amount: 135, currency: GBP }
+  source: https://www.gov.uk/standard-visitor/apply-standard-visitor-visa
+  checked_on: "2026-12-18"
+processing_days:
+  value: { min: 21, max: 21 }
+  source: https://www.gov.uk/standard-visitor/apply-standard-visitor-visa
+  checked_on: "2026-12-18"
+apply_where:
+  value: Online on GOV.UK, then biometrics at a UK visa application centre in Pakistan
+  source: https://www.gov.uk/standard-visitor/apply-standard-visitor-visa
+  checked_on: "2026-12-18"
+apply_url: https://www.gov.uk/standard-visitor/apply-standard-visitor-visa
+refusal_rate:
+  value: { year: 2025, rate: 0.44 }
+  source: https://propakistani.pk/2026/07/12/pakistanis-paid-rs-4-5-billion-only-to-face-one-of-the-highest-uk-and-schengen-visa-rejections/
+  checked_on: "2026-12-18"
+documents:
+  - id: passport
+    note_en: Valid for your whole stay.
+  - id: old-passports
+    when: { travelled: [gcc_asia, schengen_uk_us] }
+  - id: bank-statement
+    note_en: Usually 6 months, showing regular income; explain any large recent deposits.
+  - id: noc-employer
+    when: { employment: [employed] }
+  - id: salary-slips
+    when: { employment: [employed] }
+  - id: ntn-certificate
+    when: { employment: [business] }
+  - id: business-registration
+    when: { employment: [business] }
+  - id: student-letter
+    when: { employment: [student] }
+  - id: retirement-proof
+    when: { employment: [retired] }
+  - id: property-documents
+  - id: cover-letter
+    note_en: Purpose, dates, estimated trip cost, who pays and why you will return.
+  - id: hotel-booking
+    note_en: Or an invitation letter from your UK host with their address and status.
+  - id: sponsor-letter
+    when: { sponsor: true }
+  - id: sponsor-bank-statement
+    when: { sponsor: true }
+  - id: relationship-proof
+    when: { sponsor: true }
+  - id: frc
+    when: { minor: true }
+  - id: parents-consent
+    when: { minor: true }
+steps_en:
+  - Apply online on GOV.UK no earlier than 3 months before you travel and pay the £135 fee.
+  - Book an appointment at a UK visa application centre (Islamabad, Karachi, Lahore or Mirpur) to give your fingerprints and photo.
+  - Upload or submit your documents. Documents not in English need certified translations.
+  - You keep your passport after biometrics; a decision usually comes within 3 weeks.
+  - If approved, your visa is an eVisa linked to your passport.
+refusal_tips_en:
+  - Show steady income in your bank statement that matches your salary slips or business records; unexplained deposits are a common refusal reason.
+  - Give a realistic trip cost and show you can pay it without hardship.
+  - "Show your ties to Pakistan: job, business, family, property, studies."
+  - Answer every question truthfully; a refusal for deception can lead to a 10-year ban.
+warnings_en:
+  - The visa fee is not refunded if your application is refused.
+insurance_required: false
+main_city: london
+faq:
+  - q_en: How early can I apply?
+    a_en: No earlier than 3 months before your travel date.
+  - q_en: Do I get a visa sticker?
+    a_en: Pakistani visitors now receive an eVisa and keep their passport after the biometrics appointment.
+official_links:
+  - label_en: Apply for a Standard Visitor visa
+    url: https://www.gov.uk/standard-visitor/apply-standard-visitor-visa
+  - label_en: eVisas for Pakistani visitors
+    url: https://www.gov.uk/government/news/pakistani-visitors-to-the-uk-can-now-use-evisas

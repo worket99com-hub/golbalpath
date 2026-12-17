@@ -40,6 +40,10 @@ const feePKR = toPKR(guide.fee.value, fx);
 const feeDisplay = guide.fee.value.amount === 0 ? 'No visa fee' : `${formatPKR(feePKR)} (${guide.fee.value.currency} ${guide.fee.value.amount})`;
 const pd = guide.processing_days.value;
 const processingDisplay = pd.min === pd.max ? `${pd.max} days` : `${pd.min}–${pd.max} days`;
+const funds = guide.funds_rule;
+const fundsDisplay = funds ? `${formatPKR(toPKR(funds.value.amount, fx))} (${funds.value.amount.currency} ${funds.value.amount.amount.toLocaleString('en-GB')}${funds.value.kind === 'per_day' ? ' per day' : ''})` : '';
+const refusal = guide.refusal_rate;
+const refusalDisplay = refusal ? `${Math.round(refusal.value.rate * 100)}% refused in ${refusal.value.year}` : '';
 const verified = oldestDate([guide.fee.checked_on, guide.processing_days.checked_on, guide.apply_where.checked_on]);
 const docInfo = (id: string) => docs.find((d) => d.id === id)!;
 const plannerData = city ? await loadPlannerData() : undefined;
@@ -59,6 +63,8 @@ const checklistData = await loadChecklistData();
         <Fact name="fee" label="Visa fee" fact={guide.fee} display={feeDisplay} />
         <Fact name="processing" label="Processing time" fact={guide.processing_days} display={processingDisplay} />
         <Fact name="apply" label="Where to apply" fact={guide.apply_where} display={guide.apply_where.value} />
+        {funds && <Fact name="funds" label="Money to show" fact={funds} display={fundsDisplay} />}
+        {refusal && <Fact name="refusal" label="Pakistani applicants refused" fact={refusal} display={refusalDisplay} />}
       </dl>
       <p><a class="apply" data-apply href={guide.apply_url} rel="noopener" target="_blank">Open the official application page</a></p>
 
