@@ -34,11 +34,14 @@ documents:
     when: { minor: true }
 steps_en:
   - Placeholder step.
-refusal_tips_en: []
+refusal_tips_en:
+  - Placeholder tip.
 warnings_en: []
 insurance_required: true
 main_city: istanbul
-faq: []
+faq:
+  - q_en: Placeholder question?
+    a_en: Placeholder answer.
 official_links:
   - label_en: e-Visa portal
     url: https://www.evisa.gov.tr/

@@ -103,3 +103,11 @@ export type Guide = z.infer<typeof guideSchema>;
 export type City = z.infer<typeof citySchema>;
 export type DocRule = z.infer<typeof docRuleSchema>;
 export type Fact<T> = { value: T; source: string; checked_on: string; estimate?: boolean };
+
+export const documentSchema = z.object({
+  id: z.string(),
+  title_en: z.string(),
+  title_ur: z.string(),
+  how_en: z.string(),
+});
+export type DocumentInfo = z.infer<typeof documentSchema>;

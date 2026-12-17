@@ -1,0 +1,128 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import GuideHero from '../../../components/GuideHero.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Fact from '../../../components/Fact.astro';
+import LastVerified from '../../../components/LastVerified.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import Warning from '../../../components/Warning.astro';
+import fx from '../../../data/fx.json';
+import { toPKR, formatPKR } from '../../../lib/money';
+import { PURPOSE_LABEL, whenText, oldestDate } from '../../../lib/labels';
+
+export async function getStaticPaths() {
+  const countries = (await getCollection('countries')).map((c) => c.data);
+  const cities = (await getCollection('cities')).map((c) => c.data);
+  const docs = (await getCollection('documents')).map((d) => d.data);
+  const guides = (await getCollection('guides')).map((g) => g.data);
+  return guides
+    .filter((g) => countries.find((c) => c.slug === g.country)?.purposes.includes(g.purpose))
+    .map((g) => ({
+      params: { country: g.country, purpose: g.purpose },
+      props: {
+        guide: g,
+        country: countries.find((c) => c.slug === g.country)!,
+        city: g.main_city ? cities.find((c) => c.slug === g.main_city) : undefined,
+        docs,
+      },
+    }));
+}
+
+const { guide, country, city, docs } = Astro.props;
+const path = `/visa/${country.slug}/${guide.purpose}/`;
+const purpose = PURPOSE_LABEL[guide.purpose].en;
+const feePKR = toPKR(guide.fee.value, fx);
+const feeDisplay = guide.fee.value.amount === 0 ? 'No visa fee' : `${formatPKR(feePKR)} (${guide.fee.value.currency} ${guide.fee.value.amount})`;
+const pd = guide.processing_days.value;
+const processingDisplay = pd.min === pd.max ? `${pd.max} days` : `${pd.min}–${pd.max} days`;
+const verified = oldestDate([guide.fee.checked_on, guide.processing_days.checked_on, guide.apply_where.checked_on]);
+const docInfo = (id: string) => docs.find((d) => d.id === id)!;
+---
+<Base title={`${country.name_en} ${purpose.toLowerCase()} from Pakistan: documents, fee and cost`} description={guide.summary_en} path={path}>
+  <GuideHero>
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Countries', path: '/visa/' }, { name: country.name_en, path: `/visa/${country.slug}/` }, { name: purpose, path }]} />
+    <h1>{country.name_en} {purpose.toLowerCase()} for Pakistanis</h1>
+    <p class="lead" id="summary">{guide.summary_en}</p>
+    <LastVerified date={verified} />
+  </GuideHero>
+
+  <div class="wrap layout">
+    <article class="read">
+      <dl class="facts">
+        <Fact name="fee" label="Visa fee" fact={guide.fee} display={feeDisplay} />
+        <Fact name="processing" label="Processing time" fact={guide.processing_days} display={processingDisplay} />
+        <Fact name="apply" label="Where to apply" fact={guide.apply_where} display={guide.apply_where.value} />
+      </dl>
+      <p><a class="apply" data-apply href={guide.apply_url} rel="noopener" target="_blank">Open the official application page</a></p>
+
+      {guide.purpose === 'work' && <Warning kind="work" />}
+      {guide.warnings_en.length > 0 && <ul class="warnings">{guide.warnings_en.map((w) => <li>{w}</li>)}</ul>}
+
+      <section id="documents">
+        <h2>Documents</h2>
+        <ul class="docs">
+          {guide.documents.map((d) => {
+            const info = docInfo(d.id);
+            const cond = whenText(d.when);
+            return (
+              <li>
+                <strong>{info.title_en}</strong>{cond && <span class="cond">{cond}</span>}
+                <p>{d.note_en ?? info.how_en}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <AdSlot kind="in-article" />
+
+      <section id="kharcha">
+        <h2>Cost in rupees</h2>
+        {city
+          ? <div id="kharcha-planner" data-city={city.slug}><p>Total trip cost for {city.name_en} appears here.</p></div>
+          : <p>The visa fee is {feeDisplay}. Other costs depend on your course or job offer.</p>}
+      </section>
+
+      <section id="timeline">
+        <h2>Steps and timeline</h2>
+        <ol class="steps">{guide.steps_en.map((s) => <li>{s}</li>)}</ol>
+      </section>
+
+      {guide.refusal_tips_en.length > 0 && (
+        <section id="refusal">
+          <h2>Avoid a refusal</h2>
+          <ul>{guide.refusal_tips_en.map((t) => <li>{t}</li>)}</ul>
+        </section>
+      )}
+
+      <AdSlot kind="in-article" />
+
+      <section id="official">
+        <h2>Official links</h2>
+        <ul>{guide.official_links.map((l) => <li><a href={l.url} rel="noopener" target="_blank">{l.label_en}</a></li>)}</ul>
+      </section>
+
+      {guide.faq.length > 0 && (
+        <section id="faq">
+          <h2>Questions</h2>
+          {guide.faq.map((f) => <details><summary>{f.q_en}</summary><p>{f.a_en}</p></details>)}
+        </section>
+      )}
+    </article>
+  </div>
+</Base>
+<style>
+  .layout { padding-top: 1.5rem; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; margin: 0 0 1rem; }
+  .apply { display: inline-block; background: var(--jade); color: var(--ink); font-weight: 600; text-decoration: none; padding: .7rem 1.2rem; border-radius: 999px; }
+  .apply:hover { background: #2fc283; color: var(--ink); }
+  .docs { list-style: none; padding: 0; display: grid; gap: .6rem; }
+  .docs li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: .75rem 1rem; }
+  .docs p { margin: .25rem 0 0; color: var(--muted); font-size: var(--step--1); }
+  .cond { margin-left: .5rem; font-size: .75rem; padding: .05rem .5rem; border-radius: 999px; background: #E3F4EC; color: var(--jade-deep); }
+  .steps li { margin-bottom: .4rem; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: .6rem 1rem; margin-bottom: .5rem; }
+  summary { cursor: pointer; font-weight: 600; }
+  .warnings { background: var(--warn-bg); border-radius: var(--radius-sm); padding: .8rem 1rem .8rem 2rem; }
+</style>

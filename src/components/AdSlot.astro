@@ -1,0 +1,12 @@
+---
+interface Props { kind: 'result' | 'in-article'; minHeight?: number }
+const { kind, minHeight = kind === 'result' ? 280 : 250 } = Astro.props;
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT as string | undefined;
+---
+<aside class="ad-slot" data-ad-slot={kind} hidden={!client} style={client ? `min-height:${minHeight}px` : undefined} aria-label="Advertisement">
+  {client && <ins class="adsbygoogle" style="display:block" data-ad-client={client} data-ad-format="auto" data-full-width-responsive="true"></ins>}
+</aside>
+<style>
+  .ad-slot { margin: 2rem 0; display: block; }
+  .ad-slot[hidden] { display: none; }
+</style>

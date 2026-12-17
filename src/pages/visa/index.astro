@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GuideHero from '../../components/GuideHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { PURPOSE_LABEL } from '../../lib/labels';
+
+const countries = (await getCollection('countries')).map((c) => c.data).sort((a, b) => a.name_en.localeCompare(b.name_en));
+const guides = (await getCollection('guides')).map((g) => g.data);
+---
+<Base title="Visa guides for Pakistani passport holders" description="Country-by-country visa guides for Pakistanis: visit, study and work routes, documents, fees in rupees and official links, each fact with its source and date." path="/visa/">
+  <GuideHero>
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Countries', path: '/visa/' }]} />
+    <h1>Choose a country</h1>
+    <p class="lead">Every guide is written for a Pakistani passport and links each fee and rule to the official page it came from.</p>
+  </GuideHero>
+  <div class="wrap grid">
+    {countries.map((c) => {
+      const offered = c.purposes.filter((p) => guides.some((g) => g.country === c.slug && g.purpose === p));
+      return (
+        <article class="card">
+          <h2><a href={`/visa/${c.slug}/`}>{c.name_en}</a></h2>
+          <p class="ur" lang="ur">{c.name_ur}</p>
+          <ul>{offered.map((p) => <li><a href={`/visa/${c.slug}/${p}/`}>{PURPOSE_LABEL[p].en}</a></li>)}</ul>
+        </article>
+      );
+    })}
+  </div>
+</Base>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+  .card h2 { font-size: var(--step-1); margin: 0; }
+  .card h2 a { color: var(--ink); text-decoration: none; }
+  .ur { margin: 0; color: var(--muted); }
+  ul { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  li a { display: inline-block; padding: .25rem .7rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: var(--step--1); }
+</style>

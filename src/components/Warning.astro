@@ -1,0 +1,13 @@
+---
+interface Props { kind: 'work' }
+const { kind } = Astro.props;
+---
+<div class="warning" data-warning={kind} role="note">
+  <strong>Stay legal.</strong>
+  Working on a visit, Umrah or any other non-work visa is a punishable offence under Pakistani law, according to the
+  <a href="https://beoe.gov.pk/" rel="noopener" target="_blank">Bureau of Emigration &amp; Overseas Employment</a>.
+  Go abroad for work only on a work visa, and use only a licensed Overseas Employment Promoter. No one can guarantee you a visa or a job.
+</div>
+<style>
+  .warning { background: var(--warn-bg); border: 1px solid var(--warn-line); border-left-width: 5px; border-radius: var(--radius-sm); padding: 1rem 1.1rem; margin: 1.5rem 0; }
+</style>

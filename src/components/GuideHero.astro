@@ -1,0 +1,19 @@
+---
+interface Props { eyebrow?: string }
+---
+<section class="hero">
+  <svg class="guilloche" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    {Array.from({ length: 14 }, (_, i) => (
+      <path d={`M-20 ${40 + i * 18} C 120 ${10 + i * 18}, 220 ${80 + i * 18}, 340 ${40 + i * 18} S 560 ${10 + i * 18}, 640 ${50 + i * 18}`} fill="none" stroke="#3DDC97" stroke-opacity="0.09" stroke-width="1" />
+    ))}
+  </svg>
+  <div class="wrap inner"><slot /></div>
+</section>
+<style>
+  .hero { position: relative; background: var(--ink); color: #E8F5F0; overflow: hidden; padding: 1.5rem 0 2.5rem; }
+  .guilloche { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .inner { position: relative; }
+  .hero :global(h1) { color: #fff; font-size: clamp(1.7rem, 5vw, var(--step-4)); max-width: 22ch; }
+  .hero :global(.lead) { color: #CFE7DF; max-width: 40rem; font-size: var(--step-1); line-height: 1.5; }
+  .hero :global(.verified) { color: #9CC3B7; }
+</style>

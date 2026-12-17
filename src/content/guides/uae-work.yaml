@@ -1,0 +1,32 @@
+country: uae
+purpose: work
+visa_name: Employment visa
+summary_en: Placeholder summary until Task 14 researches official sources.
+fee:
+  value: { amount: 0, currency: AED }
+  source: https://u.ae/
+  checked_on: "2026-12-18"
+  estimate: true
+processing_days:
+  value: { min: 5, max: 30 }
+  source: https://u.ae/
+  checked_on: "2026-12-18"
+  estimate: true
+apply_where:
+  value: Employer applies
+  source: https://u.ae/
+  checked_on: "2026-12-18"
+  estimate: true
+apply_url: https://u.ae/
+documents:
+  - id: passport
+  - id: job-offer
+  - id: protector-stamp
+steps_en: [Placeholder step.]
+refusal_tips_en: [Placeholder tip.]
+warnings_en: []
+insurance_required: false
+faq: []
+official_links:
+  - label_en: UAE government portal
+    url: https://u.ae/

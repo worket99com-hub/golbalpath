@@ -1,0 +1,12 @@
+slug: uae
+name_en: United Arab Emirates
+name_ur: متحدہ عرب امارات
+iso2: AE
+currency: AED
+region: Gulf
+schengen: false
+purposes: [visit, work]
+summary_en: Placeholder until Task 14 researches official sources.
+official_links:
+  - label_en: UAE government portal
+    url: https://u.ae/

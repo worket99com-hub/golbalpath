@@ -1,0 +1,24 @@
+---
+interface Props { items: { name: string; path: string }[] }
+const { items } = Astro.props;
+const site = Astro.site!;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: new URL(it.path, site).toString() })),
+};
+---
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    {items.map((it, i) => (
+      <li>{i < items.length - 1 ? <a href={it.path}>{it.name}</a> : <span aria-current="page">{it.name}</span>}</li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+<style>
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: 0 0 1rem; font-size: var(--step--1); }
+  .crumbs li + li::before { content: '/'; margin-right: .35rem; color: #7FA39A; }
+  .crumbs a { color: #BFE6D6; }
+  .crumbs span { color: #E8F5F0; }
+</style>
