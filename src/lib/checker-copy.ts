@@ -15,7 +15,11 @@ export type CheckerCopy = {
   gaps: Record<GapId, { what: string; fix: string }>;
   notes: Record<NoteId, string>;
   bands: Record<Band, string>;
+  points: Record<PointKey, string>;
 };
+type PointKey =
+  | 'x1_5' | 'x1' | 'x0_6' | 'below' | 'job_3plus' | 'job_1to3' | 'job_lt1' | 'ties_any' | 'ties_none' | 'exp_none'
+  | 'col_factor' | 'col_answer' | 'col_points' | 'basis_title' | 'basis_text' | 'ties_each' | 'scaled';
 
 const en: CheckerCopy = {
   ui: {
@@ -26,7 +30,7 @@ const en: CheckerCopy = {
     refusal_context: 'In {year}, {rate}% of Pakistani applicants for this visa were refused.',
     why_points: 'How the points work', lang_en: 'English', lang_ru: 'Roman Urdu', your_file: 'Your file',
     fixes: 'Fix these first', choose_country: 'Choose a country', savings_placeholder: 'e.g. 8,00,000',
-    factors: 'Point by point', docs: 'Documents that help', read_guide: 'See the document list in the guide',
+    factors: 'Point by point', docs: 'Documents that help', read_guide: 'see them in the guide',
     no_gaps: 'No big gaps. Keep every document neat, recent and true.', pts: '{p} of {m}',
     checklist: 'Make my document checklist', practice: 'Practise the interview', more: 'Next steps',
     skip_none: 'Neither of these',
@@ -126,6 +130,16 @@ const en: CheckerCopy = {
     no_fixed_amount: 'We have no fixed amount for this visa, so money is not scored. Show enough for your whole stay.',
   },
   bands: { weak: 'Weak', fair: 'Fair', strong: 'Strong' },
+  points: {
+    x1_5: '1.5 times the money needed, or more', x1: 'At least the money needed', x0_6: 'At least 60% of it', below: 'Less than that',
+    job_3plus: 'Job or business, more than 3 years', job_1to3: 'Job or business, 1 to 3 years', job_lt1: 'Job or business, under 1 year',
+    ties_any: 'Family or property in Pakistan', ties_none: 'Neither', exp_none: 'No job or business now',
+    col_factor: 'What counts', col_answer: 'Your answer', col_points: 'Points',
+    basis_title: 'What this is based on',
+    basis_text: 'Embassies refuse visit and study visas mostly for the same reasons: not enough money, doubts that you will go home, and an unclear purpose. The points follow those rules. Out of 100: Strong is 70 or more, Fair is 45 to 69, Weak is under 45.',
+    ties_each: 'Family and property count 5 points each.',
+    scaled: 'If we have no money figure for a visa, money is left out and the other points are scaled to 100.',
+  },
 };
 
 const ru: CheckerCopy = {
@@ -137,7 +151,7 @@ const ru: CheckerCopy = {
     refusal_context: '{year} mein is visa ke {rate}% Pakistani applicants refuse hue.',
     why_points: 'Points kaise diye gaye', lang_en: 'English', lang_ru: 'Roman Urdu', your_file: 'Aap ki file',
     fixes: 'Pehle yeh theek karein', choose_country: 'Mulk chunein', savings_placeholder: 'maslan 8,00,000',
-    factors: 'Har cheez ke points', docs: 'Madadgar documents', read_guide: 'Guide mein documents ki list dekhein',
+    factors: 'Har cheez ke points', docs: 'Madadgar documents', read_guide: 'guide mein dekhein',
     no_gaps: 'Koi bari kami nahi. Har document saaf, taaza aur sach ho.', pts: '{m} mein se {p}',
     checklist: 'Meri documents checklist banayein', practice: 'Interview ki tayyari karein', more: 'Agla qadam',
     skip_none: 'In mein se koi nahi',
@@ -237,6 +251,16 @@ const ru: CheckerCopy = {
     no_fixed_amount: 'Hamare paas is visa ki koi fixed raqam nahi, is liye raqam ke points nahi lagaye. Poore qiyam ka kharcha dikhayein.',
   },
   bands: { weak: 'Kamzor', fair: 'Theek', strong: 'Mazboot' },
+  points: {
+    x1_5: 'Zaroorat se dairh guna ya zyada', x1: 'Kam az kam zaroorat jitni', x0_6: 'Zaroorat ka kam az kam 60%', below: 'Is se kam',
+    job_3plus: 'Naukri ya karobar, 3 saal se zyada', job_1to3: 'Naukri ya karobar, 1 se 3 saal', job_lt1: 'Naukri ya karobar, 1 saal se kam',
+    ties_any: 'Pakistan mein ghar wale ya jaidad', ties_none: 'Dono nahi', exp_none: 'Abhi koi naukri ya karobar nahi',
+    col_factor: 'Kya dekha jata hai', col_answer: 'Aap ka jawab', col_points: 'Points',
+    basis_title: 'Yeh kis buniyad par hai',
+    basis_text: 'Embassies visit aur study visa zyada tar inhi wajahon se refuse karti hain: raqam kam ho, wapsi par shak ho, ya safar ka maqsad saaf na ho. Points inhi qawaid ke mutabiq hain. 100 mein se: 70 ya zyada Mazboot, 45 se 69 Theek, 45 se kam Kamzor.',
+    ties_each: 'Ghar wale aur jaidad, dono ke 5, 5 points.',
+    scaled: 'Agar kisi visa ki raqam hamare paas nahi, to raqam ke points chhor kar baqi points ko 100 mein badal diya jata hai.',
+  },
 };
 
 export const COPY: Record<Lang, CheckerCopy> = { en, ru };

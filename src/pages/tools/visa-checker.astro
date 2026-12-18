@@ -1,0 +1,189 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GuideHero from '../../components/GuideHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { POINTS, type FactorId, type Purpose } from '../../lib/checker';
+import { COPY, type CheckerCopy, type Lang } from '../../lib/checker-copy';
+
+const countries = (await getCollection('countries')).map((c) => c.data).sort((a, b) => a.name_en.localeCompare(b.name_en));
+const guides = (await getCollection('guides')).map((g) => g.data);
+const allCities = (await getCollection('cities')).map((c) => c.data);
+const docs = (await getCollection('documents')).map((d) => d.data);
+const used = new Set(guides.map((g) => g.main_city).filter(Boolean));
+const data = {
+  countries: countries.filter((c) => guides.some((g) => g.country === c.slug)).map((c) => ({ slug: c.slug, name_en: c.name_en, insurance_per_day: c.insurance_per_day })),
+  guides: guides.map((g) => ({ country: g.country, purpose: g.purpose, fee: g.fee, funds_rule: g.funds_rule, refusal_rate: g.refusal_rate, main_city: g.main_city, insurance_required: g.insurance_required })),
+  cities: allCities.filter((c) => used.has(c.slug)),
+  docs: Object.fromEntries(docs.map((d) => [d.id, d.title_en])),
+};
+
+const PURPOSES: Purpose[] = ['visit', 'study', 'work'];
+const JOB: Record<string, 'job_3plus' | 'job_1to3' | 'job_lt1'> = { '3plus': 'job_3plus', '1to3': 'job_1to3', lt1: 'job_lt1' };
+function optionLabel(c: CheckerCopy, f: FactorId, key: string): string {
+  const q = c.questions;
+  switch (f) {
+    case 'funds': return c.points[key as 'x1'];
+    case 'seasoned': return q.seasoned.options![key];
+    case 'work': return JOB[key] ? c.points[JOB[key]] : q.employment.options![key];
+    case 'experience': return JOB[key] ? c.points[JOB[key]] : c.points.exp_none;
+    case 'income': return q.income.options![key];
+    case 'travel': return q.travelled.options![key];
+    case 'refusals': return q.refusals.options![key];
+    case 'ties': return key === 'any' ? c.points.ties_any : key === 'none' ? c.points.ties_none : q.ties.options![key];
+    case 'admission': return q.admission.options![key];
+    case 'english': return q.english.options![key];
+    case 'job_offer': return q.jobOffer.options![key];
+  }
+}
+const tables = (lang: Lang) => PURPOSES.map((p) => ({
+  purpose: p,
+  title: COPY[lang].questions.purpose.options![p],
+  rows: (Object.entries(POINTS[p]) as [FactorId, { max: number; values: Record<string, number> }][]).map(([f, row]) => ({
+    factor: COPY[lang].factors[f], max: row.max, values: Object.entries(row.values).map(([k, v]) => ({ label: optionLabel(COPY[lang], f, k), points: v })),
+  })),
+}));
+const SOURCES = [
+  { href: 'https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-v-visitor', text: 'UK Immigration Rules, Appendix V: Visitor (V 4.2, genuine visitor and funds)' },
+  { href: 'https://eur-lex.europa.eu/eli/reg/2009/810/oj', text: 'EU Visa Code, Article 32: grounds for refusing a Schengen visa' },
+  { href: 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-denials.html', text: 'US State Department: visa denials and INA 214(b)' },
+];
+---
+<Base title="Visa chance checker: how strong is your visa file?" description="Answer about 12 quick questions to see how strong your visa file looks, what is weak and which document fixes it. In English and Roman Urdu." path="/tools/visa-checker/">
+  <GuideHero>
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Visa chance checker', path: '/tools/visa-checker/' }]} />
+    <h1>Visa chance checker</h1>
+    <p class="lead">About 12 quick questions. See how strong your visa file looks, what is weak, and which document fixes it.</p>
+    <p class="lead-ru" lang="ur-Latn">Taqreeban 12 aasaan sawal. Dekhein aap ki visa file kitni mazboot hai, kahan kami hai, aur kaunsa document us kami ko door karega.</p>
+  </GuideHero>
+
+  <div class="wrap checker" data-checker-root data-checker={JSON.stringify(data)}>
+    <div class="lang" data-lang role="group" aria-label="Language / Zaban">
+      <button type="button" value="en" aria-pressed="true">English</button>
+      <button type="button" value="ru" aria-pressed="false" lang="ur-Latn">Roman Urdu</button>
+    </div>
+    <div class="panel">
+      <div class="progress" data-progress aria-hidden="true"><span></span></div>
+      <div class="stage" data-stage>
+        <noscript><p>This checker needs JavaScript. The points table below shows exactly how a file is scored.</p></noscript>
+      </div>
+      <div class="nav" data-nav hidden>
+        <button type="button" class="ghost" data-back>Back</button>
+        <button type="button" class="primary" data-next>Next</button>
+        <button type="button" class="primary" data-restart hidden>Start again</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap points-wrap" id="points">
+    {(['en', 'ru'] as Lang[]).map((lang) => (
+      <div data-lang-block={lang} hidden={lang === 'ru'} lang={lang === 'ru' ? 'ur-Latn' : undefined}>
+        <h2>{COPY[lang].ui.why_points}</h2>
+        <p class="basis">{COPY[lang].points.basis_text}</p>
+        <div class="tables">
+          {tables(lang).map((t) => (
+            <div class="scroll">
+              <table class="points">
+                <caption>{t.title}</caption>
+                <thead><tr><th scope="col">{COPY[lang].points.col_factor}</th><th scope="col">{COPY[lang].points.col_answer}</th><th scope="col">{COPY[lang].points.col_points}</th></tr></thead>
+                <tbody>
+                  {t.rows.map((r) => r.values.map((v, i) => (
+                    <tr class={i === 0 ? 'first' : undefined}>
+                      {i === 0 && <th scope="row" rowspan={r.values.length}>{r.factor} <small>/ {r.max}</small></th>}
+                      <td>{v.label}</td>
+                      <td class="num">{v.points}</td>
+                    </tr>
+                  )))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+        </div>
+        <p class="small">{COPY[lang].points.ties_each} {COPY[lang].points.scaled}</p>
+        <h3>{COPY[lang].points.basis_title}</h3>
+        <ul class="sources">{SOURCES.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.text}</a></li>)}</ul>
+        <p class="disc">{COPY[lang].ui.disclaimer}</p>
+      </div>
+    ))}
+  </section>
+</Base>
+<script>
+  import { initChecker } from '../../components/tools/checker.client';
+  document.querySelectorAll<HTMLElement>('[data-checker-root]').forEach(initChecker);
+</script>
+<style>
+  .lead-ru { color: var(--muted); max-width: 38rem; }
+  .checker { margin-top: 1.5rem; }
+  .lang { display: inline-flex; gap: .25rem; padding: .25rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); margin-bottom: 1rem; }
+  .lang button { min-height: 40px; padding: .35rem 1rem; border-radius: 999px; border: 0; background: transparent; color: var(--muted); font-weight: 600; cursor: pointer; }
+  .lang button[aria-pressed='true'] { background: var(--jade); color: var(--ink); }
+  .panel { max-width: 44rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; overflow: hidden; }
+  .progress { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .08); overflow: hidden; margin-bottom: 1.25rem; }
+  .progress span { display: block; height: 100%; width: var(--p, 0%); background: linear-gradient(90deg, var(--jade), var(--saffron)); transition: width .4s ease; }
+  .stage { perspective: 1200px; min-height: 16rem; }
+  .stage :global(.card) { transform-origin: 50% 50%; scroll-margin-top: 140px; }
+  .stage :global(.in-fwd) { animation: in-fwd .45s cubic-bezier(.2, .8, .2, 1); }
+  .stage :global(.in-back) { animation: in-back .45s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes in-fwd { from { opacity: 0; transform: translateX(32px) rotateY(-16deg); } }
+  @keyframes in-back { from { opacity: 0; transform: translateX(-32px) rotateY(16deg); } }
+  .stage :global(.count) { color: var(--saffron); font-weight: 600; font-size: var(--step--1); margin: 0 0 .4rem; }
+  .stage :global(h2) { font-size: var(--step-2); margin: 0 0 .5rem; line-height: 1.2; }
+  .stage :global(h2:focus) { outline: none; }
+  .stage :global(.hint) { color: var(--muted); font-size: var(--step--1); margin: 0 0 .8rem; }
+  .stage :global(.opts) { display: grid; gap: .5rem; margin-top: 1rem; }
+  .stage :global(.opts.grid) { grid-template-columns: repeat(auto-fill, minmax(8.25rem, 1fr)); }
+  .stage :global(.opt) { display: flex; gap: .7rem; align-items: center; min-height: 48px; padding: .6rem .9rem; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .02); cursor: pointer; transition: border-color .2s, background .2s; }
+  .stage :global(.opt:hover) { border-color: rgba(110, 231, 183, .5); }
+  .stage :global(.opt:has(input:checked)) { border-color: var(--jade); background: rgba(61, 220, 151, .12); }
+  .stage :global(.opt input) { accent-color: var(--jade); width: 1.1rem; height: 1.1rem; flex: none; }
+  .stage :global(.money) { width: 100%; min-height: 52px; font-size: var(--step-1); padding: .6rem .9rem; border-radius: 12px; border: 1px solid var(--line); background: var(--input); color: var(--text); margin-top: 1rem; }
+  .stage :global(.echo) { color: var(--muted); margin: .4rem 0 0; min-height: 1.5em; }
+  .nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+  .nav button { min-height: 48px; padding: .5rem 1.3rem; border-radius: 999px; font-weight: 700; cursor: pointer; border: 1px solid var(--line); }
+  .nav .ghost { background: transparent; color: var(--text); }
+  .nav .primary { background: var(--jade); color: var(--ink); border-color: var(--jade); margin-inline-start: auto; }
+  .nav button:disabled { opacity: .45; cursor: not-allowed; }
+  .nav [hidden] { display: none; }
+  /* result */
+  .stage :global(.result h2) { font-size: var(--step-3); }
+  .stage :global(.kicker) { color: var(--muted); margin: 0; }
+  .stage :global(.band-weak) { color: #F4C36A; }
+  .stage :global(.band-fair) { color: #FFE29A; }
+  .stage :global(.band-strong) { color: #6EE7B7; }
+  .stage :global(.meter) { position: relative; height: 16px; border-radius: 999px; background: linear-gradient(90deg, rgba(244, 195, 106, .18) 0 45%, rgba(255, 226, 154, .16) 45% 70%, rgba(110, 231, 183, .18) 70%); margin: .6rem 0 .3rem; overflow: hidden; }
+  .stage :global(.meter .fill) { position: absolute; inset: 0 auto 0 0; width: var(--s); border-radius: 999px; background: linear-gradient(90deg, #F4C36A, #FFE29A 55%, #3DDC97); transform-origin: left; animation: grow 1.1s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes grow { from { transform: scaleX(0); } }
+  .stage :global(.scale) { display: flex; justify-content: space-between; font-size: var(--step--1); color: var(--muted); }
+  .stage :global(.disc) { font-weight: 600; color: var(--text); border-left: 3px solid var(--saffron); padding-left: .7rem; margin: 1rem 0; }
+  .stage :global(.money-line) { margin: .2rem 0; }
+  .stage :global(.result h3) { font-size: var(--step-1); margin: 1.4rem 0 .6rem; }
+  .stage :global(.gaps) { padding-inline-start: 1.2rem; display: grid; gap: .8rem; }
+  .stage :global(.gaps li) { background: var(--card-solid); border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1rem; }
+  .stage :global(.gaps p) { margin: .3rem 0 0; }
+  .stage :global(.gaps .docs) { color: var(--muted); font-size: var(--step--1); }
+  .stage :global(.notes) { padding-inline-start: 1.2rem; color: var(--muted); }
+  .stage :global(.factors) { list-style: none; padding: 0; display: grid; gap: .35rem; }
+  .stage :global(.factors li) { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem .2rem; border-bottom: 1px solid var(--line); }
+  .stage :global(.factors .mark) { font-weight: 700; margin-inline-end: .4rem; }
+  .stage :global(.factors .ok .mark) { color: #6EE7B7; }
+  .stage :global(.factors .low .mark) { color: #F4C36A; }
+  .stage :global(.next-links) { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; }
+  .points-wrap { margin: 3rem auto 4rem; }
+  .tables { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); align-items: start; }
+  .scroll { overflow-x: auto; }
+  table.points { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+  table.points caption { text-align: start; font-family: var(--font-display); color: var(--heading); font-size: var(--step-1); padding-bottom: .5rem; }
+  table.points th, table.points td { text-align: start; padding: .4rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.points thead th { color: var(--muted); font-weight: 600; }
+  table.points tbody th { color: var(--heading); font-weight: 600; }
+  table.points tr.first > * { border-top: 1px solid rgba(61, 220, 151, .3); }
+  table.points small { color: var(--muted); font-weight: 400; }
+  table.points .num { text-align: end; font-variant-numeric: tabular-nums; }
+  .basis, .small { color: var(--muted); max-width: var(--readw); }
+  .sources { padding-inline-start: 1.2rem; }
+  .points-wrap .disc { font-weight: 600; border-left: 3px solid var(--saffron); padding-left: .7rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .stage :global(.in-fwd), .stage :global(.in-back), .stage :global(.meter .fill) { animation: none; }
+    .progress span { transition: none; }
+  }
+</style>
