@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GuideHero from '../../components/GuideHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import fx from '../../data/fx.json';
+import { compareRows, parseCompareQuery, type CompareData } from '../../lib/compare';
+import { rateNote } from '../../lib/live-fx';
+import type { FX } from '../../lib/money';
+import { PURPOSE_LABEL } from '../../lib/labels';
+import { PURPOSES } from '../../lib/constants';
+
+const countries = (await getCollection('countries')).map((c) => c.data).filter((c) => c.slug !== 'schengen').sort((a, b) => a.name_en.localeCompare(b.name_en));
+const guides = (await getCollection('guides')).map((g) => g.data).filter((g) => countries.some((c) => c.slug === g.country && c.purposes.includes(g.purpose)));
+const cities = (await getCollection('cities')).map((c) => c.data);
+const slim: CompareData = {
+  countries: countries.map((c) => ({ slug: c.slug, name_en: c.name_en, insurance_per_day: c.insurance_per_day })) as CompareData['countries'],
+  guides: guides.map((g) => ({ country: g.country, purpose: g.purpose, fee: g.fee, processing_days: g.processing_days, apply_where: g.apply_where, apply_url: g.apply_url, refusal_rate: g.refusal_rate, funds_rule: g.funds_rule, main_city: g.main_city, insurance_required: g.insurance_required })) as CompareData['guides'],
+  cities,
+};
+const state = parseCompareQuery('', countries.map((c) => c.slug));
+const rows = compareRows(state.slugs, state.purpose, slim, fx as FX, new Date().getMonth() + 1);
+const nameOf = (s: string) => countries.find((c) => c.slug === s)?.name_en ?? s;
+---
+<Base title="Compare visas side by side: fees, cost and refusal rates" description="Compare two or three countries for Pakistanis: visa fee in rupees, processing time, refusal rate, money to show and a 7-day trip cost." path="/tools/compare/">
+  <GuideHero>
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Compare countries', path: '/tools/compare/' }]} />
+    <h1>Compare countries side by side</h1>
+    <p class="lead">Pick two or three countries and a purpose. Every amount is in rupees and links to the full guide.</p>
+  </GuideHero>
+  <div class="wrap compare" data-compare-root data-compare={JSON.stringify(slim)}>
+    <form class="pick" onsubmit="return false">
+      {[0, 1, 2].map((i) => (
+        <label>Country {i + 1}
+          <select data-pick id={`cmp-${i}`}>
+            {i === 2 && <option value="">None</option>}
+            {countries.map((c) => <option value={c.slug} selected={state.slugs[i] === c.slug}>{c.name_en}</option>)}
+          </select>
+        </label>
+      ))}
+      <fieldset class="purposes">
+        <legend>Purpose</legend>
+        {PURPOSES.map((p) => <label class="chip"><input type="radio" name="cmp-purpose" value={p} checked={p === state.purpose} /><span>{PURPOSE_LABEL[p].en}</span></label>)}
+      </fieldset>
+    </form>
+    <p class="rate-note" data-rate-note>{rateNote(fx as FX, false)}</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Comparison table">
+      <table class="cmp">
+        <thead><tr data-head><th></th>{state.slugs.map((s) => <th scope="col">{nameOf(s)}</th>)}</tr></thead>
+        <tbody data-body>
+          {rows.map((r) => (
+            <tr data-row={r.key}>
+              <th scope="row">{r.label}</th>
+              {r.cells.map((c) => <td>{c.href ? <a href={c.href} target={/^https?:/.test(c.href) ? '_blank' : undefined} rel={/^https?:/.test(c.href) ? 'noopener' : undefined}>{c.text}</a> : c.text}{c.sub && <small>{c.sub}</small>}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Amounts are estimates from official fees and average costs; open each guide for sources and dates.</p>
+  </div>
+</Base>
+<script>
+  import { initCompare } from '../../components/tools/compare.client';
+  document.querySelectorAll<HTMLElement>('[data-compare-root]').forEach(initCompare);
+</script>
+<style>
+  .compare { margin-top: 2rem; }
+  .pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .9rem; align-items: end; }
+  .pick label { display: grid; gap: .3rem; font-size: var(--step--1); font-weight: 600; color: var(--muted); min-width: 0; }
+  .pick select { min-height: 44px; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--input); color: var(--text); width: 100%; }
+  .purposes { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; grid-column: 1 / -1; }
+  .purposes legend { font-size: var(--step--1); font-weight: 600; color: var(--muted); margin-bottom: .3rem; }
+  .chip input { position: absolute; opacity: 0; }
+  .chip span { display: inline-block; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; color: var(--text); }
+  .chip input:checked + span { background: var(--jade); color: var(--ink); border-color: var(--jade); }
+  .chip input:focus-visible + span { outline: 3px solid var(--saffron); outline-offset: 2px; }
+  .rate-note, .hint { color: var(--muted); font-size: var(--step--1); }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+  .cmp { margin: 0; min-width: 34rem; }
+  .cmp th, .cmp td { padding: .8rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .cmp thead th { font-family: var(--font-display); color: var(--heading); font-size: var(--step-0); }
+  .cmp tbody th { color: var(--muted); font-weight: 600; font-size: var(--step--1); position: sticky; inset-inline-start: 0; background: var(--card-solid); }
+  .cmp td { color: var(--heading); font-weight: 600; }
+  .cmp :global(small) { display: block; color: var(--muted); font-weight: 400; font-size: .8rem; }
+</style>

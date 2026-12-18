@@ -14,6 +14,7 @@ export async function ogPages(): Promise<OgPage[]> {
     { path: '/visa/', title: 'Choose a country', kicker: 'Visa guides' },
     { path: '/tools/kharcha-planner/', title: 'How much will the trip cost?', kicker: 'Kharcha Planner' },
     { path: '/tools/checklist/', title: 'Your document checklist', kicker: 'Checklist' },
+    { path: '/tools/compare/', title: 'Compare countries side by side', kicker: 'Compare' },
     { path: '/pakistan/', title: 'Paperwork in Pakistan', kicker: 'Before you travel' },
     { path: '/updates/', title: 'Visa updates', kicker: 'News that affects Pakistani applicants' },
     { path: '/about/', title: 'About GlobalPath', kicker: 'GlobalPath' },
