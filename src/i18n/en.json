@@ -24,5 +24,9 @@
   "app.ios_title": "Add GlobalPath to your Home Screen",
   "app.ios_step1": "Tap the Share button at the bottom of Safari.",
   "app.ios_step2": "Choose “Add to Home Screen”, then tap Add.",
-  "app.close": "Close"
+  "app.close": "Close",
+  "tool.compare.title": "Compare countries",
+  "tool.compare.text": "Fees, processing times, refusal rates and funds for up to three countries, side by side.",
+  "tool.interview.title": "Interview practice",
+  "tool.interview.text": "Common visa interview questions, what the officer checks and how to answer truthfully."
 }

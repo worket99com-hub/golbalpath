@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import GuideHero from '../components/GuideHero.astro';
+---
+<Base title="Search GlobalPath" description="Search every GlobalPath visa guide, Pakistan document guide, update and tool for your country, visa type or document." path="/search/" unsearchable>
+  <GuideHero>
+    <h1>Search</h1>
+    <p class="lead">Countries, visa types, documents, fees. Try “Germany student” or “police certificate”.</p>
+  </GuideHero>
+  <div class="wrap">
+    <div id="search" class="search-box" data-search></div>
+    <p class="unavailable" data-search-off hidden role="status">Search is not available right now. Check your connection and try again, or browse <a href="/visa/">all countries</a>.</p>
+  </div>
+</Base>
+<script is:inline>
+  (function () {
+    var box = document.querySelector('[data-search]');
+    var off = document.querySelector('[data-search-off]');
+    function fail() { off.hidden = false; box.hidden = true; }
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/pagefind/pagefind-ui.css';
+    document.head.appendChild(css);
+    var s = document.createElement('script');
+    s.src = '/pagefind/pagefind-ui.js';
+    s.onerror = fail;
+    s.onload = function () {
+      try {
+        var ui = new window.PagefindUI({ element: '#search', showSubResults: true, showImages: false, resetStyles: false,
+          translations: { placeholder: 'Search countries, visas, documents' } });
+        var q = new URLSearchParams(location.search).get('q');
+        if (q) ui.triggerSearch(q);
+        var input = box.querySelector('input');
+        if (input) input.addEventListener('input', function () {
+          var u = new URL(location.href);
+          if (input.value) u.searchParams.set('q', input.value); else u.searchParams.delete('q');
+          history.replaceState(history.state, '', u);
+        });
+      } catch (e) { fail(); }
+    };
+    document.head.appendChild(s);
+    window.addEventListener('unhandledrejection', function (e) {
+      if (String(e.reason && (e.reason.stack || e.reason)).indexOf('/pagefind/') > -1) { e.preventDefault(); fail(); }
+    });
+  })();
+</script>
+<style>
+  .search-box {
+    --pagefind-ui-scale: 1;
+    --pagefind-ui-primary: #6EE7B7;
+    --pagefind-ui-text: #E3F1EC;
+    --pagefind-ui-background: #0B2328;
+    --pagefind-ui-border: rgba(61, 220, 151, .35);
+    --pagefind-ui-tag: #0B252A;
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 14px;
+    --pagefind-ui-font: var(--font-body);
+    margin: 2rem 0 3rem;
+    max-width: var(--readw);
+  }
+  .search-box :global(.pagefind-ui__result-link) { color: var(--link); }
+  .search-box :global(.pagefind-ui__result-excerpt),
+  .search-box :global(.pagefind-ui__message) { color: var(--muted); }
+  .search-box :global(mark) { background: rgba(244, 195, 106, .25); color: #fff; padding: 0 .1em; border-radius: 3px; }
+  .search-box :global(.pagefind-ui__search-clear) { color: var(--muted); background: transparent; border: 0; box-shadow: none; font-size: var(--step--1); }
+  .search-box :global(.pagefind-ui__button) { color: var(--ink); background: var(--jade); border-color: var(--jade); }
+  .unavailable { margin: 2rem 0 3rem; padding: 1rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); max-width: var(--readw); }
+</style>

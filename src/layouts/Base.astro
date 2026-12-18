@@ -18,9 +18,11 @@ interface Props {
   path: string;
   altPath?: string;
   noindex?: boolean;
+  /** Leave the page out of site search (Pagefind). */
+  unsearchable?: boolean;
   ogImage?: string;
 }
-const { title, description, lang = 'en', path, altPath, noindex = false, ogImage } = Astro.props;
+const { title, description, lang = 'en', path, altPath, noindex = false, unsearchable = false, ogImage } = Astro.props;
 const site = Astro.site!;
 const meta = buildMeta({ title, description, path, lang, altPath }, site);
 const fullTitle = meta.title;
@@ -71,7 +73,7 @@ const scripts = thirdPartyScripts(import.meta.env);
   <body>
     <a class="skip" href="#main">{lang === 'ur' ? 'مواد پر جائیں' : 'Skip to content'}</a>
     <Header lang={lang} altPath={altPath} />
-    <main id="main">
+    <main id="main" data-pagefind-body={noindex || unsearchable ? undefined : ''}>
       <slot />
     </main>
     <Footer lang={lang} />
