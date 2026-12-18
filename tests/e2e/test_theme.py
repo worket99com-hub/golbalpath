@@ -43,3 +43,19 @@ def test_print_is_light(page, base):
     assert page.evaluate("getComputedStyle(document.body).backgroundColor") in ("rgb(255, 255, 255)", "rgba(0, 0, 0, 0)")
     color = page.evaluate("getComputedStyle(document.querySelector('main p')).color")
     assert sum(int(x) for x in color[color.index("(") + 1:color.index(")")].split(",")[:3]) < 200
+
+
+def test_type_scale(browser, server):
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800})
+    pg = ctx.new_page()
+    try:
+        pg.goto(server + "/visa/uk/visit/")
+        m = pg.evaluate("""() => { const px = (el, p) => parseFloat(getComputedStyle(el)[p]);
+          const h1 = document.querySelector('h1'), read = document.querySelector('.read'), body = document.body, h2 = document.querySelector('.read h2');
+          return { h1: px(h1, 'fontSize'), read: px(read, 'maxWidth'), lh: px(body, 'lineHeight') / px(body, 'fontSize'), h2top: px(h2, 'marginTop') }; }""")
+        assert m["h1"] >= 52, m
+        assert m["read"] <= 640, m
+        assert m["lh"] >= 1.65, m
+        assert m["h2top"] >= 48, m
+    finally:
+        ctx.close()
