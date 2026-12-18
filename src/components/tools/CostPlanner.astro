@@ -2,6 +2,7 @@
 import AdSlot from '../AdSlot.astro';
 import fx from '../../data/fx.json';
 import { computeTripCost } from '../../lib/cost';
+import { rateNote } from '../../lib/live-fx';
 import { formatPKR } from '../../lib/money';
 import { ORIGINS, STYLES } from '../../lib/schemas';
 import { lineViews, barSegments, BAR_COLORS, ORIGIN_LABEL, STYLE_LABEL, MONTHS } from '../../lib/planner-view';
@@ -71,6 +72,7 @@ const countryName = (slug: string) => data.countries.find((c) => c.slug === slug
         {segs.map((x) => <span data-seg data-key={x.key} style={`flex-grow:${x.pct};--c:${BAR_COLORS[x.key]}`}></span>)}
       </div>
     </div>
+    <p class="rate-note" data-rate-note>{rateNote(fx, false)}</p>
     <p class="funds" data-funds hidden={cost.fundsPKR === null}>{cost.fundsPKR !== null && `Bank statement should show at least ${formatPKR(cost.fundsPKR)}.`}</p>
     <div class="share" data-share></div>
     <nav class="next" aria-label="Next steps" data-next>
@@ -89,6 +91,7 @@ const countryName = (slug: string) => data.countries.find((c) => c.slug === slug
 </script>
 
 <style>
+  .rate-note { color: var(--muted); font-size: var(--step--1); margin: -.4rem 0 .6rem; }
   .bar-wrap { perspective: 640px; margin: .25rem 0 1.4rem; }
   .bar3d { display: flex; gap: 2px; height: 26px; transform: rotateX(34deg); transform-origin: center bottom; }
   .bar3d :global([data-seg]) { flex: 0 1 0; min-width: 3px; background: var(--c); border-radius: 4px; box-shadow: 0 9px 0 color-mix(in srgb, var(--c) 58%, #05161A), 0 16px 18px -10px rgba(5,22,26,.45); transition: flex-grow .45s cubic-bezier(.3,.8,.3,1); }

@@ -13,7 +13,8 @@ import { loadPlannerData } from '../../../lib/planner-data';
 import Checklist from '../../../components/tools/Checklist.astro';
 import { loadChecklistData } from '../../../lib/checklist-data';
 import fx from '../../../data/fx.json';
-import { toPKR, formatPKR } from '../../../lib/money';
+import { toPKR, formatPKR, type FX } from '../../../lib/money';
+import { rateNote } from '../../../lib/live-fx';
 import { PURPOSE_LABEL, whenText, oldestDate } from '../../../lib/labels';
 
 export async function getStaticPaths() {
@@ -62,12 +63,13 @@ const checklistData = await loadChecklistData();
   <div class="wrap layout">
     <article class="read">
       <dl class="facts">
-        <Fact name="fee" label="Visa fee" fact={guide.fee} display={feeDisplay} countPKR={guide.fee.value.amount === 0 ? undefined : feePKR} i={0} />
+        <Fact name="fee" label="Visa fee" fact={guide.fee} display={feeDisplay} countPKR={guide.fee.value.amount === 0 ? undefined : feePKR} money={guide.fee.value} i={0} />
         <Fact name="processing" label="Processing time" fact={guide.processing_days} display={processingDisplay} i={1} />
         <Fact name="apply" label="Where to apply" fact={guide.apply_where} display={guide.apply_where.value} i={2} />
-        {funds && <Fact name="funds" label="Money to show" fact={funds} display={fundsDisplay} countPKR={toPKR(funds.value.amount, fx)} i={3} />}
+        {funds && <Fact name="funds" label="Money to show" fact={funds} display={fundsDisplay} countPKR={toPKR(funds.value.amount, fx)} money={funds.value.amount} i={3} />}
         {refusal && <Fact name="refusal" label="Pakistani applicants refused" fact={refusal} display={refusalDisplay} i={4} />}
       </dl>
+      <p class="rate-note" data-rate-note>{rateNote(fx as FX, false)}</p>
       <p><a class="apply" data-apply href={guide.apply_url} rel="noopener" target="_blank">Open the official application page</a></p>
 
       {guide.purpose === 'work' && <Warning kind="work" />}
@@ -130,7 +132,23 @@ const checklistData = await loadChecklistData();
     </article>
   </div>
 </Base>
+<script>
+  import { liveFX } from '../../../components/live-fx.client';
+  import { formatPKR, toPKR } from '../../../lib/money';
+  import { rateNote } from '../../../lib/live-fx';
+  void liveFX().then(({ fx, live }) => {
+    for (const el of document.querySelectorAll<HTMLElement>('[data-money-amount]')) {
+      const pkr = toPKR({ amount: Number(el.dataset.moneyAmount), currency: el.dataset.moneyCur! }, fx);
+      el.dataset.count = String(pkr);
+      el.dataset.final = formatPKR(pkr);
+      el.textContent = formatPKR(pkr);
+    }
+    const note = document.querySelector<HTMLElement>('main > * [data-rate-note], .read > [data-rate-note]');
+    if (note) note.textContent = rateNote(fx, live);
+  });
+</script>
 <style>
+  .rate-note { color: var(--muted); font-size: var(--step--1); }
   .layout { padding-top: 1.5rem; }
   .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; margin: 0 0 1rem; }
   .apply { display: inline-block; background: var(--jade); color: var(--ink); font-weight: 600; text-decoration: none; padding: .7rem 1.2rem; border-radius: 999px; }

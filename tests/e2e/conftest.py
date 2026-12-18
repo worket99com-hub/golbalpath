@@ -48,6 +48,8 @@ def browser():
 @pytest.fixture
 def page(browser, server):
     ctx = browser.new_context(viewport={"width": 390, "height": 844})
+    # Keep tests off the live exchange-rate service; tests that need it route their own fixture.
+    ctx.route("https://open.er-api.com/**", lambda route: route.abort())
     pg = ctx.new_page()
     pg.set_default_timeout(5000)
     errors = []

@@ -1,4 +1,10 @@
-import fx from '../../data/fx.json';
+import buildFx from '../../data/fx.json';
+import { liveFX } from '../live-fx.client';
+import { rateNote } from '../../lib/live-fx';
+import type { FX } from '../../lib/money';
+
+let fx: FX = buildFx as FX;
+let fxLive = false;
 import { computeTripCost, type TripInput, type TripCost } from '../../lib/cost';
 import { decodeState, encodeState } from '../../lib/urlstate';
 import { lineViews, barSegments, BAR_COLORS, ORIGIN_LABEL } from '../../lib/planner-view';
@@ -52,6 +58,8 @@ function init(root: HTMLElement): void {
     const guide = data.guides.find((g) => g.country === city.country)!;
     const country = data.countries.find((c) => c.slug === city.country)!;
     const cost = computeTripCost(s, city, guide, country, fx);
+    const note = root.querySelector<HTMLElement>('[data-rate-note]');
+    if (note) note.textContent = rateNote(fx, fxLive);
     const lines = lineViews(cost, { estimateCity: !!city.estimate, estimateFee: !!guide.fee.estimate, originName: ORIGIN_LABEL[s.origin] });
     const segs = barSegments(cost);
     const priced = new Set(segs.map((x) => x.key));
@@ -120,4 +128,9 @@ function init(root: HTMLElement): void {
   form.addEventListener('change', onChange);
   writeForm(state);
   render(state);
+  void liveFX().then((r) => {
+    fx = r.fx;
+    fxLive = r.live;
+    render(state);
+  });
 }
