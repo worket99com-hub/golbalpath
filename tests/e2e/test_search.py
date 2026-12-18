@@ -25,3 +25,11 @@ def test_home_lists_new_tools(page, base):
     tools = page.locator("a.tool")
     assert tools.filter(has=page.locator('xpath=self::a[@href="/tools/compare/"]')).count() == 1
     assert page.locator('a.tool[href="/tools/interview-practice/"]').count() == 1
+
+
+def test_checker_is_linked_from_home_and_header(page, base):
+    page.goto(base + "/")
+    assert page.locator('a.tool[href="/tools/visa-checker/"]').count() == 1
+    assert page.locator('header nav a[href="/tools/visa-checker/"]').count() == 1
+    page.goto(base + "/ur/")
+    assert page.locator('a.tool[href="/tools/visa-checker/"]').count() == 1
