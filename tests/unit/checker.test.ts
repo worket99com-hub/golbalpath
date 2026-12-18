@@ -125,6 +125,11 @@ describe('questionsFor', () => {
     const q = questionsFor({ purpose: 'study', employment: 'student' });
     expect(q).toEqual(expect.arrayContaining(['admission', 'english']));
     expect(q).not.toContain('days');
+    expect(q).not.toContain('employment');
+    expect(q).not.toContain('income');
+  });
+  test('work does not ask income, which it does not score', () => {
+    expect(questionsFor({ purpose: 'work', employment: 'employed' })).not.toContain('income');
   });
   test('employed person is asked years; work asks job offer', () => {
     const q = questionsFor({ purpose: 'work', employment: 'employed' });

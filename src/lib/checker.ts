@@ -100,9 +100,13 @@ const hasJob = (e: Employment) => e === 'employed' || e === 'business';
 
 /** The questions that apply to the answers so far, in order. */
 export function questionsFor(a: Partial<Answers>): string[] {
-  const q = ['country', 'purpose', 'employment'];
-  if (a.employment && hasJob(a.employment)) q.push('years');
-  q.push('income', 'savings', 'seasoned');
+  const q = ['country', 'purpose'];
+  if (a.purpose !== 'study') {
+    q.push('employment');
+    if (a.employment && hasJob(a.employment)) q.push('years');
+  }
+  if (a.purpose !== 'study' && a.purpose !== 'work') q.push('income');
+  q.push('savings', 'seasoned');
   if (a.purpose === 'visit') q.push('days');
   q.push('travelled', 'refusals', 'ties', 'payer');
   if (a.purpose === 'study') q.push('admission', 'english');
