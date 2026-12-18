@@ -3,7 +3,8 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { findStale, formatReport } from '../../scripts/check-stale.mjs';
-import { scriptBudget } from '../../scripts/js-budget.mjs';
+import { scriptBudget, globeBudget, GLOBE_LIMIT } from '../../scripts/js-budget.mjs';
+import { gzipSync } from 'node:zlib';
 
 function fixture() {
   const root = mkdtempSync(join(tmpdir(), 'gp-'));
@@ -44,5 +45,22 @@ describe('js-budget', () => {
     expect(r[0].files.sort()).toEqual(['_astro/a.js', '_astro/b.js']);
     expect(r[0].gzipBytes).toBeGreaterThan(0);
     expect(r[0].gzipBytes).toBeLessThan(500);
+  });
+});
+
+describe('globe budget', () => {
+  test('sums gzip of globe chunks and their static imports, once each', () => {
+    const root = mkdtempSync(join(tmpdir(), 'gpg-'));
+    mkdirSync(join(root, '_astro'), { recursive: true });
+    const scene = 'import { a } from "./globe-three.js"; import "./shared.js"; a();';
+    const three = 'import "./shared.js"; export const a = () => 1;';
+    const shared = 'export const s = 1;';
+    writeFileSync(join(root, '_astro/globe-scene.js'), scene);
+    writeFileSync(join(root, '_astro/globe-three.js'), three);
+    writeFileSync(join(root, '_astro/shared.js'), shared);
+    writeFileSync(join(root, '_astro/other.js'), 'x'.repeat(5000));
+    const want = [scene, three, shared].reduce((n, c) => n + gzipSync(c).length, 0);
+    expect(globeBudget(root)).toBe(want);
+    expect(GLOBE_LIMIT).toBe(200 * 1024);
   });
 });

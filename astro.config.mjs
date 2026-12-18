@@ -25,5 +25,15 @@ export default defineConfig({
     defaultLocale: 'en',
     routing: { prefixDefaultLocale: false },
   },
+  vite: {
+    build: {
+      rollupOptions: {
+        output: {
+          // three.js goes into a chunk named globe-three so the page budget skips it and the globe budget counts it.
+          manualChunks: (id) => (id.includes('node_modules/three/') ? 'globe-three' : undefined),
+        },
+      },
+    },
+  },
   integrations: [sitemap({ filter: (page) => !page.includes('/offline/') }), serviceWorker],
 });
