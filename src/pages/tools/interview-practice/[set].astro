@@ -1,4 +1,5 @@
 ---
+import AdSlot from '../../../components/AdSlot.astro';
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import GuideHero from '../../../components/GuideHero.astro';
@@ -52,6 +53,7 @@ const description = `${set.questions.length} common questions for the ${short.re
         </li>
       ))}
     </ol>
+    <AdSlot kind="in-article" />
     <p class="next"><a href={set.visa_link}>Read the full visa guide</a> · <a href="/tools/interview-practice/">Other interview sets</a></p>
   </div>
 </Base>

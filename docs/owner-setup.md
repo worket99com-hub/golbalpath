@@ -11,6 +11,9 @@ Ye kaam sirf owner kar sakta hai, kyun ke in mein payment, OTP ya zaati maloomat
 7. **Google Analytics 4:** property banayein; Measurement ID (G-...) Cloudflare Pages ke environment variable `PUBLIC_GA4_ID` mein daalein.
 8. **Cloudflare Web Analytics (ikhtiyari):** token `PUBLIC_CF_BEACON` mein.
 9. **AdSense:** taqreeban 40 mukammal pages live hone ke baad apply karein. Approval ke baad `PUBLIC_ADSENSE_CLIENT` (ca-pub-...), `PUBLIC_ADSENSE_SLOT_RESULT` aur `PUBLIC_ADSENSE_SLOT_INARTICLE` daalein, aur `public/ads.txt` mein apni line. AdSense → Privacy & messaging mein Europe/UK ke liye consent message on karein.
+   - Ads ki jagahen pehle se bani hain: home, har mulk ka page, har visa guide (2), Pakistan guides, updates, Kharcha Planner, Compare, Interview practice aur Visa checker. Search, offline, privacy, contact aur checklist par ads nahi.
+   - Sirf `PUBLIC_ADSENSE_CLIENT` daalne se AdSense dashboard mein **Auto ads** on kiye ja sakte hain; upar wali jagahon par ads ke liye dono slot IDs bhi daalein.
+   - `PUBLIC_ADS_PREVIEW=1` sirf dikhane ke liye hai (har jagah "Ad space" ka dabba); asli site par ise na lagayein.
 
 Har hafte: `npm run check:stale` purane facts dikhata hai; unhein edit panel se dobara check karein.
 

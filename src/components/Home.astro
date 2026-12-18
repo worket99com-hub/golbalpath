@@ -1,4 +1,5 @@
 ---
+import AdSlot from './AdSlot.astro';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Picker from './Picker.astro';
@@ -44,6 +45,7 @@ const altPath = lang === 'ur' ? '/' : '/ur/';
       <a class="tool" data-tilt data-reveal style="--i:4" href="/tools/interview-practice/"><strong>{t('tool.interview.title', lang)}</strong><span>{t('tool.interview.text', lang)}</span></a>
       <a class="tool" data-tilt data-reveal style="--i:5" href="/pakistan/"><strong>{t('home.pakistan', lang)}</strong><span>{t('home.pakistan_text', lang)}</span></a>
     </div>
+    <AdSlot kind="in-article" />
     <h2>{t('home.countries', lang)}</h2>
     <ul class="countries">
       {countries.map((c) => <li><a href={`/visa/${c.slug}/`}>{c.name}</a></li>)}
