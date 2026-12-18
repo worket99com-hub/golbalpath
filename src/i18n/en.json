@@ -19,5 +19,10 @@
   "home.pakistan": "Paperwork in Pakistan",
   "home.pakistan_text": "Passport, police certificate, Protector and attestation, step by step.",
   "home.trust": "Every fee and rule links to the official page it came from, with the date we checked it.",
-  "home.lang_note": "Guides are in English for now. Urdu versions are on the way."
+  "home.lang_note": "Guides are in English for now. Urdu versions are on the way.",
+  "app.install": "Install app",
+  "app.ios_title": "Add GlobalPath to your Home Screen",
+  "app.ios_step1": "Tap the Share button at the bottom of Safari.",
+  "app.ios_step2": "Choose “Add to Home Screen”, then tap Add.",
+  "app.close": "Close"
 }

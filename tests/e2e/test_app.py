@@ -67,3 +67,51 @@ def test_unvisited_page_shows_offline_page(page, base):
 def test_offline_not_in_sitemap(base):
     with urllib.request.urlopen(base + "/sitemap-0.xml") as r:
         assert "/offline/" not in r.read().decode()
+
+
+IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+
+
+def test_install_hidden_by_default(page, base):
+    page.goto(base + "/")
+    assert page.locator("[data-install]").is_hidden()
+
+
+def test_install_shows_after_beforeinstallprompt(page, base):
+    page.goto(base + "/")
+    page.evaluate("""() => { const e = new Event('beforeinstallprompt', { cancelable: true });
+      e.prompt = () => { window.__prompted = true; return Promise.resolve(); };
+      e.userChoice = Promise.resolve({ outcome: 'accepted' }); window.dispatchEvent(e); }""")
+    btn = page.locator("[data-install]")
+    assert btn.is_visible()
+    btn.click()
+    assert page.evaluate("window.__prompted === true")
+
+
+def _iphone(browser, server, standalone=False):
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, user_agent=IPHONE_UA)
+    if standalone:
+        ctx.add_init_script("Object.defineProperty(navigator, 'standalone', { get: () => true })")
+    pg = ctx.new_page()
+    pg.set_default_timeout(5000)
+    pg.goto(server + "/")
+    return ctx, pg
+
+
+def test_iphone_gets_add_to_home_sheet(browser, server):
+    ctx, pg = _iphone(browser, server)
+    try:
+        btn = pg.locator("[data-install]")
+        assert btn.is_visible()
+        btn.click()
+        assert "Add to Home Screen" in pg.locator("dialog[open]").inner_text()
+    finally:
+        ctx.close()
+
+
+def test_install_hidden_when_standalone(browser, server):
+    ctx, pg = _iphone(browser, server, standalone=True)
+    try:
+        assert pg.locator("[data-install]").is_hidden()
+    finally:
+        ctx.close()

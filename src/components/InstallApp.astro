@@ -1,0 +1,53 @@
+---
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<button type="button" class="install" data-install hidden>{t('app.install', lang)}</button>
+<dialog class="sheet" data-install-sheet>
+  <h2>{t('app.ios_title', lang)}</h2>
+  <ol>
+    <li>{t('app.ios_step1', lang)}</li>
+    <li>{t('app.ios_step2', lang)}</li>
+  </ol>
+  <form method="dialog"><button class="close">{t('app.close', lang)}</button></form>
+</dialog>
+<script>
+  type InstallPrompt = Event & { prompt: () => Promise<void> };
+  const btn = document.querySelector<HTMLButtonElement>('[data-install]');
+  const sheet = document.querySelector<HTMLDialogElement>('[data-install-sheet]');
+  if (btn && sheet) {
+    const nav = navigator as Navigator & { standalone?: boolean };
+    const standalone = matchMedia('(display-mode: standalone)').matches || nav.standalone === true;
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    let deferred: InstallPrompt | null = null;
+    if (!standalone) {
+      if (ios) btn.hidden = false;
+      addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferred = e as InstallPrompt;
+        btn.hidden = false;
+      });
+      addEventListener('appinstalled', () => { deferred = null; btn.hidden = true; });
+    }
+    btn.addEventListener('click', async () => {
+      if (deferred) {
+        const d = deferred;
+        deferred = null;
+        await d.prompt();
+        btn.hidden = true;
+      } else if (ios) {
+        sheet.showModal();
+      }
+    });
+  }
+</script>
+<style>
+  .install { font: inherit; font-size: var(--step--1); font-weight: 600; color: var(--ink); background: var(--jade); border: 0; border-radius: 999px; padding: .4rem .9rem; min-height: 36px; cursor: pointer; white-space: nowrap; }
+  .install:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
+  .sheet { border: 0; border-radius: var(--radius); padding: 1.25rem 1.25rem 1rem; max-width: min(26rem, calc(100vw - 2rem)); color: var(--text); }
+  .sheet::backdrop { background: rgba(5, 22, 26, .6); }
+  .sheet h2 { font-size: var(--step-1); margin-top: 0; }
+  .sheet ol { padding-inline-start: 1.2rem; line-height: 1.6; }
+  .close { font: inherit; background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: .5rem 1.1rem; min-height: 44px; }
+</style>
