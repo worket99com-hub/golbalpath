@@ -17,6 +17,7 @@ export async function ogPages(): Promise<OgPage[]> {
     { path: '/tools/checklist/', title: 'Your document checklist', kicker: 'Checklist' },
     { path: '/tools/compare/', title: 'Compare countries side by side', kicker: 'Compare' },
     { path: '/search/', title: 'Search GlobalPath', kicker: 'Search' },
+    { path: '/tools/visa-checker/', title: 'How strong is your visa file?', kicker: 'Visa chance checker' },
     { path: '/tools/interview-practice/', title: 'Visa interview practice', kicker: 'Interview practice' },
     ...interview.map((s) => ({ path: `/tools/interview-practice/${s.id}/`, title: s.title_en, kicker: 'Interview practice' })),
     { path: '/pakistan/', title: 'Paperwork in Pakistan', kicker: 'Before you travel' },
