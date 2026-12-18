@@ -20,6 +20,7 @@ export async function ogPages(): Promise<OgPage[]> {
     { path: '/contact/', title: 'Contact', kicker: 'GlobalPath' },
     { path: '/privacy/', title: 'Privacy policy', kicker: 'GlobalPath' },
     { path: '/disclaimer/', title: 'Disclaimer', kicker: 'GlobalPath' },
+    { path: '/offline/', title: 'You are offline', kicker: 'GlobalPath app' },
     ...countries.map((c) => ({ path: `/visa/${c.slug}/`, title: `${c.name_en} visa for Pakistanis`, kicker: 'Visa guide' })),
     ...guides.map((g) => ({
       path: `/visa/${g.country}/${g.purpose}/`,
