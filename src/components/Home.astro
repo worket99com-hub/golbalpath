@@ -37,9 +37,9 @@ const altPath = lang === 'ur' ? '/' : '/ur/';
   <section class="wrap">
     <h2>{t('home.tools', lang)}</h2>
     <div class="tools">
-      <a class="tool" href="/tools/kharcha-planner/"><strong>{t('tool.planner.title', lang)}</strong><span>{t('tool.planner.text', lang)}</span></a>
-      <a class="tool" href="/tools/checklist/"><strong>{t('tool.checklist.title', lang)}</strong><span>{t('tool.checklist.text', lang)}</span></a>
-      <a class="tool" href="/pakistan/"><strong>{t('home.pakistan', lang)}</strong><span>{t('home.pakistan_text', lang)}</span></a>
+      <a class="tool" data-tilt href="/tools/kharcha-planner/"><strong>{t('tool.planner.title', lang)}</strong><span>{t('tool.planner.text', lang)}</span></a>
+      <a class="tool" data-tilt href="/tools/checklist/"><strong>{t('tool.checklist.title', lang)}</strong><span>{t('tool.checklist.text', lang)}</span></a>
+      <a class="tool" data-tilt href="/pakistan/"><strong>{t('home.pakistan', lang)}</strong><span>{t('home.pakistan_text', lang)}</span></a>
     </div>
     <h2>{t('home.countries', lang)}</h2>
     <ul class="countries">
@@ -54,7 +54,7 @@ const altPath = lang === 'ur' ? '/' : '/ur/';
   .copy { grid-area: copy; }
   .globe-cell { grid-area: globe; width: min(100%, 290px); justify-self: center; }
   .picker-cell { grid-area: picker; }
-  h1 { color: #fff; font-size: clamp(2.1rem, 7vw, 3.6rem); max-width: 14ch; margin-bottom: .4em; }
+  h1 { view-transition-name: page-title; color: #fff; font-size: clamp(2.1rem, 7vw, 3.6rem); max-width: 14ch; margin-bottom: .4em; }
   .lead { font-size: var(--step-1); line-height: 1.5; color: #CFE7DF; max-width: 36rem; }
   .trust { color: #9CC3B7; font-size: var(--step--1); max-width: 34rem; border-left: 3px solid var(--saffron); padding-left: .75rem; }
   :global([dir='rtl']) .trust { border-left: 0; border-right: 3px solid var(--saffron); padding-left: 0; padding-right: .75rem; }

@@ -28,3 +28,18 @@ button, input, select { font: inherit; }
 main table { border-collapse: collapse; width: 100%; margin: 1rem 0 1.5rem; font-variant-numeric: tabular-nums; }
 main th, main td { text-align: start; padding: .55rem .75rem .55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 main th { font-size: var(--step--1); color: var(--muted); font-weight: 600; }
+
+/* App-like page changes: browsers that support cross-document view transitions glide; others navigate normally. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+::view-transition-group(page-title) { animation-duration: .38s; }
+
+/* Depth on cards: pointer tilt on desktop (tilt.client.ts), a pressed-in feel on touch. */
+[data-tilt] { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .2s ease-out, box-shadow .2s ease-out; will-change: transform; }
+[data-tilt]:hover { box-shadow: 0 22px 34px -24px rgba(5, 22, 26, .55); }
+@media (hover: none) { [data-tilt]:active { transform: perspective(700px) translateZ(-16px); transition-duration: .08s; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  [data-tilt], [data-tilt]:active { transform: none; transition: none; }
+}

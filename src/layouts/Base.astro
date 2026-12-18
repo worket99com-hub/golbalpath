@@ -74,5 +74,9 @@ const scripts = thirdPartyScripts(import.meta.env);
       <slot />
     </main>
     <Footer lang={lang} />
+  <script>
+      import { initTilt } from '../components/tilt.client';
+      initTilt();
+    </script>
   </body>
 </html>

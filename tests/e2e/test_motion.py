@@ -34,3 +34,35 @@ def test_total_settles_after_change(page, base):
     page.fill("#p-days", "9")
     page.wait_for_timeout(1000)
     assert page.locator("[data-total]").inner_text() == expected
+
+
+def test_header_has_transition_name(page, base):
+    page.goto(base + "/visa/")
+    assert page.locator("header.site-header").evaluate("e => getComputedStyle(e).viewTransitionName") == "site-header"
+
+
+def test_tilt_on_desktop(browser, server):
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800})
+    pg = ctx.new_page()
+    try:
+        pg.goto(server + "/visa/")
+        card = pg.locator("[data-tilt]").first
+        box = card.bounding_box()
+        pg.mouse.move(box["x"] + 5, box["y"] + 5)
+        pg.mouse.move(box["x"] + box["width"] * 0.8, box["y"] + box["height"] * 0.3, steps=4)
+        ry = card.evaluate("e => e.style.getPropertyValue('--ry')")
+        assert ry not in ("", "0deg", "0")
+    finally:
+        ctx.close()
+
+
+def test_no_tilt_on_touch(browser, server):
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+    pg = ctx.new_page()
+    try:
+        pg.goto(server + "/visa/")
+        card = pg.locator("[data-tilt]").first
+        card.tap()
+        assert card.evaluate("e => e.style.getPropertyValue('--ry')") == ""
+    finally:
+        ctx.close()

@@ -24,7 +24,7 @@ const switchHref = altPath ?? (lang === 'en' ? '/ur/' : '/');
   </div>
 </header>
 <style>
-  .site-header { background: var(--ink); color: #E8F5F0; position: sticky; top: 0; z-index: 5; }
+  .site-header { background: var(--ink); color: #E8F5F0; position: sticky; top: 0; z-index: 5; view-transition-name: site-header; }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; }
   .brand { display: inline-flex; align-items: center; gap: .55rem; color: #fff; text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
   nav { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; }
