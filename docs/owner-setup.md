@@ -13,3 +13,16 @@ Ye kaam sirf owner kar sakta hai, kyun ke in mein payment, OTP ya zaati maloomat
 9. **AdSense:** taqreeban 40 mukammal pages live hone ke baad apply karein. Approval ke baad `PUBLIC_ADSENSE_CLIENT` (ca-pub-...), `PUBLIC_ADSENSE_SLOT_RESULT` aur `PUBLIC_ADSENSE_SLOT_INARTICLE` daalein, aur `public/ads.txt` mein apni line. AdSense → Privacy & messaging mein Europe/UK ke liye consent message on karein.
 
 Har hafte: `npm run check:stale` purane facts dikhata hai; unhein edit panel se dobara check karein.
+
+## App (abhi se mojood)
+
+Website khud app hai. Android par Chrome mein site kholne par header mein "Install app" ka button aata hai; iPhone par Safari mein wahi button "Share → Add to Home Screen" ka tareeqa dikhata hai. Jo guides ek dafa khul jayen woh internet ke baghair bhi khulti hain. Is ke liye koi alag kaam nahi karna.
+
+## App Play Store par (baad mein)
+
+Ye tab hoga jab website apne domain par live ho chuki ho.
+
+1. **Play developer account:** play.google.com/console par $25 ek dafa de kar account banayein. Personal account par har nayi app ke liye 12 testers ko 14 din lagatar test karna hota hai; company account ke liye D-U-N-S number chahiye.
+2. **12 testers:** dost ya rishtedar jin ke paas Android phone ho; un ki Gmail ID list bana lein.
+3. **Builder ka kaam:** isi app ka Android package (Trusted Web Activity) banana, `/.well-known/assetlinks.json` lagana, store listing ka text aur screenshots tayyar karna.
+4. **Ads:** Play app ke andar ads ka tareeqa (AdSense ka manzoor shuda raasta ya AdMob) us waqt Google ki policy dekh kar tay hoga.
