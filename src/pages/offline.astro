@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import GuideHero from '../components/GuideHero.astro';
+import { PURPOSE_LABEL } from '../lib/labels';
+
+const countries = (await getCollection('countries')).map((c) => c.data);
+const names: Record<string, string> = {};
+for (const g of (await getCollection('guides')).map((g) => g.data)) {
+  const c = countries.find((x) => x.slug === g.country);
+  names[`/visa/${g.country}/${g.purpose}/`] = `${c?.name_en ?? g.country}: ${PURPOSE_LABEL[g.purpose].en}`;
+}
+---
+<Base title="You are offline" description="You are offline. Guides you opened earlier on this phone are still available, along with the trip cost planner and checklist." path="/offline/" noindex>
+  <GuideHero>
+    <h1>You are offline</h1>
+    <p class="lead">This page needs the internet. Guides you opened before are saved on this phone and still work.</p>
+  </GuideHero>
+  <div class="wrap">
+    <h2>Guides saved on this phone</h2>
+    <ul class="saved" data-saved data-names={JSON.stringify(names)}></ul>
+    <p class="empty" data-empty hidden>No guides saved yet. Open a guide while you are online and it will be saved here.</p>
+    <h2>Tools that work offline</h2>
+    <ul class="saved">
+      <li><a href="/tools/kharcha-planner/">Kharcha planner</a></li>
+      <li><a href="/tools/checklist/">Document checklist</a></li>
+    </ul>
+  </div>
+</Base>
+<script>
+  const list = document.querySelector<HTMLUListElement>('[data-saved]')!;
+  const names = JSON.parse(list.dataset.names!) as Record<string, string>;
+  const show = (paths: string[]) => {
+    for (const p of paths) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = p;
+      a.textContent = names[p];
+      li.append(a);
+      list.append(li);
+    }
+    document.querySelector<HTMLElement>('[data-empty]')!.hidden = paths.length > 0;
+  };
+  (async () => {
+    const found = new Set<string>();
+    try {
+      for (const name of await caches.keys()) {
+        if (!name.startsWith('gp-pages-')) continue;
+        for (const req of await (await caches.open(name)).keys()) {
+          const path = new URL(req.url).pathname;
+          if (names[path]) found.add(path);
+        }
+      }
+    } catch { /* caches unavailable */ }
+    show([...found].sort((a, b) => names[a].localeCompare(names[b])));
+  })();
+</script>
+<style>
+  .saved { list-style: none; padding: 0; display: grid; gap: .5rem; }
+  .saved a { display: block; padding: .8rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); font-weight: 600; }
+  .empty { color: var(--muted); }
+</style>

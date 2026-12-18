@@ -32,3 +32,38 @@ def test_icons_are_pngs_of_declared_size(base):
         assert status == 200 and png[:8] == b"\x89PNG\r\n\x1a\n", icon["src"]
         w, h = struct.unpack(">II", png[16:24])
         assert f"{w}x{h}" == icon["sizes"], icon["src"]
+
+
+def _controlled(page, base, path):
+    page.goto(base + path)
+    page.evaluate("navigator.serviceWorker.ready")
+    if not page.evaluate("!!navigator.serviceWorker.controller"):
+        page.reload()
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+
+
+def test_service_worker_controls_page(page, base):
+    _controlled(page, base, "/")
+    assert page.evaluate("navigator.serviceWorker.controller.scriptURL").endswith("/sw.js")
+
+
+def test_visited_guide_opens_offline(page, base):
+    _controlled(page, base, "/visa/uk/visit/")
+    page.goto(base + "/visa/uk/visit/")
+    page.context.set_offline(True)
+    page.reload()
+    assert "United Kingdom" in page.locator("h1").inner_text()
+
+
+def test_unvisited_page_shows_offline_page(page, base):
+    _controlled(page, base, "/visa/uk/visit/")
+    page.goto(base + "/visa/uk/visit/")
+    page.context.set_offline(True)
+    page.goto(base + "/visa/italy/study/")
+    assert "saved on this phone" in page.locator("main").inner_text()
+    page.wait_for_selector('[data-saved] a[href="/visa/uk/visit/"]')
+
+
+def test_offline_not_in_sitemap(base):
+    with urllib.request.urlopen(base + "/sitemap-0.xml") as r:
+        assert "/offline/" not in r.read().decode()
