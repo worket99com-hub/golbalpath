@@ -1,17 +1,21 @@
 ---
 import { isStale } from '../lib/freshness';
+import { formatPKR } from '../lib/money';
 import type { Fact } from '../lib/schemas';
 
-interface Props { label: string; fact: Fact<unknown>; display: string; lang?: 'en' | 'ur'; name?: string }
-const { label, fact, display, lang = 'en', name } = Astro.props;
+interface Props { label: string; fact: Fact<unknown>; display: string; lang?: 'en' | 'ur'; name?: string; countPKR?: number; i?: number }
+const { label, fact, display, lang = 'en', name, countPKR, i = 0 } = Astro.props;
+// With countPKR, the leading rupee amount of display counts up when the fact scrolls into view.
+const lead = countPKR !== undefined ? formatPKR(countPKR) : '';
+const rest = countPKR !== undefined && display.startsWith(lead) ? display.slice(lead.length) : display;
 const stale = isStale(fact.checked_on, new Date());
 let host = '';
 try { host = new URL(fact.source).hostname.replace(/^www\./, ''); } catch { host = 'source'; }
 ---
-<div class="fact" data-fact={name} data-stale={stale ? 'true' : undefined}>
+<div class="fact" data-fact={name} data-stale={stale ? 'true' : undefined} data-reveal style={`--i:${i}`}>
   <dt>{label}</dt>
   <dd>
-    <span class="value">{display}</span>
+    <span class="value">{lead && rest !== display ? <><span data-count={countPKR} data-final={lead}>{lead}</span>{rest}</> : display}</span>
     {fact.estimate && <span class="est">{lang === 'ur' ? 'اندازہ' : 'estimate'}</span>}
     <a class="src" href={fact.source} rel="nofollow noopener" target="_blank">{host}</a>
     {stale && <span class="stale" role="note">{lang === 'ur' ? 'یہ معلومات ۹۰ دن سے پرانی ہے، سرکاری صفحہ دیکھیں' : 'Checked more than 90 days ago; confirm on the official page'}</span>}

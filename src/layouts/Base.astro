@@ -77,9 +77,12 @@ const scripts = thirdPartyScripts(import.meta.env);
     <Footer lang={lang} />
   <script>
       import { initTilt } from '../components/tilt.client';
-      import { initParallax } from '../components/motion.client';
+      import { initParallax, initReveal } from '../components/motion.client';
+      import { formatPKR } from '../lib/money';
+      import { animateNumber } from '../lib/countup';
       initTilt();
       initParallax();
+      initReveal(formatPKR, animateNumber);
     </script>
   </body>
 </html>

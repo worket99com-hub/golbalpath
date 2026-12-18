@@ -62,18 +62,18 @@ const checklistData = await loadChecklistData();
   <div class="wrap layout">
     <article class="read">
       <dl class="facts">
-        <Fact name="fee" label="Visa fee" fact={guide.fee} display={feeDisplay} />
-        <Fact name="processing" label="Processing time" fact={guide.processing_days} display={processingDisplay} />
-        <Fact name="apply" label="Where to apply" fact={guide.apply_where} display={guide.apply_where.value} />
-        {funds && <Fact name="funds" label="Money to show" fact={funds} display={fundsDisplay} />}
-        {refusal && <Fact name="refusal" label="Pakistani applicants refused" fact={refusal} display={refusalDisplay} />}
+        <Fact name="fee" label="Visa fee" fact={guide.fee} display={feeDisplay} countPKR={guide.fee.value.amount === 0 ? undefined : feePKR} i={0} />
+        <Fact name="processing" label="Processing time" fact={guide.processing_days} display={processingDisplay} i={1} />
+        <Fact name="apply" label="Where to apply" fact={guide.apply_where} display={guide.apply_where.value} i={2} />
+        {funds && <Fact name="funds" label="Money to show" fact={funds} display={fundsDisplay} countPKR={toPKR(funds.value.amount, fx)} i={3} />}
+        {refusal && <Fact name="refusal" label="Pakistani applicants refused" fact={refusal} display={refusalDisplay} i={4} />}
       </dl>
       <p><a class="apply" data-apply href={guide.apply_url} rel="noopener" target="_blank">Open the official application page</a></p>
 
       {guide.purpose === 'work' && <Warning kind="work" />}
       {guide.warnings_en.length > 0 && <ul class="warnings">{guide.warnings_en.map((w) => <li>{w}</li>)}</ul>}
 
-      <section id="documents">
+      <section id="documents" data-reveal>
         <h2>Documents</h2>
         <p>Answer four questions and the list below shows only what your case needs. What each document means:</p>
         <Checklist data={checklistData} fixedGuide={`${country.slug}-${guide.purpose}`} />
@@ -95,20 +95,20 @@ const checklistData = await loadChecklistData();
 
       <AdSlot kind="in-article" />
 
-      <section id="kharcha">
+      <section id="kharcha" data-reveal>
         <h2>Cost in rupees</h2>
         {city
           ? <div id="kharcha-planner" data-city={city.slug}><CostPlanner data={plannerData!} initialCity={city.slug} /></div>
           : <p>The visa fee is {feeDisplay}. {guide.purpose === 'visit' ? 'A trip cost estimate for this country is coming soon.' : 'Other costs depend on your course or job offer.'}</p>}
       </section>
 
-      <section id="timeline">
+      <section id="timeline" data-reveal>
         <h2>Steps and timeline</h2>
         <ol class="steps">{guide.steps_en.map((s) => <li>{s}</li>)}</ol>
       </section>
 
       {guide.refusal_tips_en.length > 0 && (
-        <section id="refusal">
+        <section id="refusal" data-reveal>
           <h2>Avoid a refusal</h2>
           <ul>{guide.refusal_tips_en.map((t) => <li>{t}</li>)}</ul>
         </section>
@@ -116,13 +116,13 @@ const checklistData = await loadChecklistData();
 
       <AdSlot kind="in-article" />
 
-      <section id="official">
+      <section id="official" data-reveal>
         <h2>Official links</h2>
         <ul>{guide.official_links.map((l) => <li><a href={l.url} rel="noopener" target="_blank">{l.label_en}</a></li>)}</ul>
       </section>
 
       {guide.faq.length > 0 && (
-        <section id="faq">
+        <section id="faq" data-reveal>
           <h2>Questions</h2>
           {guide.faq.map((f) => <details><summary>{f.q_en}</summary><p>{f.a_en}</p></details>)}
         </section>

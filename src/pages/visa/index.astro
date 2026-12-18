@@ -15,10 +15,10 @@ const guides = (await getCollection('guides')).map((g) => g.data);
     <p class="lead">Every guide is written for a Pakistani passport and links each fee and rule to the official page it came from.</p>
   </GuideHero>
   <div class="wrap grid">
-    {countries.map((c) => {
+    {countries.map((c, i) => {
       const offered = c.purposes.filter((p) => guides.some((g) => g.country === c.slug && g.purpose === p));
       return (
-        <article class="card" data-tilt>
+        <article class="card" data-tilt data-reveal style={`--i:${i % 8}`}>
           <h2><a href={`/visa/${c.slug}/`}>{c.name_en}</a></h2>
           <p class="ur" lang="ur">{c.name_ur}</p>
           <ul>{offered.map((p) => <li><a href={`/visa/${c.slug}/${p}/`}>{PURPOSE_LABEL[p].en}</a></li>)}</ul>

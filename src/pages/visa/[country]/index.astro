@@ -25,8 +25,8 @@ const path = `/visa/${country.slug}/`;
   <div class="wrap">
     <h2>Choose your purpose</h2>
     <div class="purposes">
-      {guides.map((g) => (
-        <a class="purpose" href={`/visa/${country.slug}/${g.purpose}/`}>
+      {guides.map((g, i) => (
+        <a class="purpose" data-reveal style={`--i:${i}`} href={`/visa/${country.slug}/${g.purpose}/`}>
           <strong>{PURPOSE_LABEL[g.purpose].en}</strong>
           <span>{g.visa_name}</span>
         </a>

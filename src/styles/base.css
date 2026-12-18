@@ -46,3 +46,7 @@ main th { font-size: var(--step--1); color: var(--muted); font-weight: 600; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   [data-tilt], [data-tilt]:active { transform: none; transition: none; }
 }
+
+/* Scroll reveal: only hidden while the motion script runs (html.motion-on); no-JS and reduced motion see everything. */
+[data-reveal] { transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 60ms); }
+.motion-on [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(18px); }

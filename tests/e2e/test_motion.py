@@ -105,3 +105,62 @@ def test_scene_static_reduced_motion(browser, server):
         assert layer.evaluate("e => getComputedStyle(e).transform") == before
     finally:
         ctx.close()
+
+
+def test_sections_reveal(page, base):
+    page.goto(base + "/visa/uk/visit/")
+    page.wait_for_timeout(300)
+    section = page.locator("section#official")
+    assert "is-in" not in (section.get_attribute("class") or "")
+    section.scroll_into_view_if_needed()
+    page.wait_for_timeout(1000)
+    assert "is-in" in section.get_attribute("class")
+    assert section.evaluate("e => getComputedStyle(e).opacity") == "1"
+
+
+def test_nothing_hidden_reduced_motion(browser, server):
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+    pg = ctx.new_page()
+    try:
+        pg.goto(server + "/visa/uk/visit/")
+        pg.wait_for_timeout(300)
+        assert pg.locator("[data-reveal]").count() > 3
+        assert pg.evaluate("[...document.querySelectorAll('[data-reveal]')].every(e => getComputedStyle(e).opacity === '1')")
+    finally:
+        ctx.close()
+
+
+def test_content_visible_without_javascript(browser, server):
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
+    pg = ctx.new_page()
+    try:
+        pg.goto(server + "/visa/uk/visit/")
+        assert pg.locator("[data-reveal]").count() > 3
+        opacities = [pg.locator("[data-reveal]").nth(i).evaluate("e => getComputedStyle(e).opacity") for i in range(pg.locator("[data-reveal]").count())]
+        assert set(opacities) == {"1"}
+    finally:
+        ctx.close()
+
+
+def test_fee_counts_up_to_value(page, base):
+    page.goto(base + "/visa/uk/visit/")
+    fee = page.locator('[data-fact="fee"] [data-count]')
+    final = fee.get_attribute("data-final")
+    fee.scroll_into_view_if_needed()
+    page.wait_for_timeout(1200)
+    assert fee.inner_text() == final
+
+
+def test_fact_on_screen_not_reset(browser, server):
+    ctx = browser.new_context(viewport={"width": 1280, "height": 1000})
+    pg = ctx.new_page()
+    try:
+        pg.goto(server + "/visa/uk/visit/")
+        fee = pg.locator('[data-fact="fee"] [data-count]')
+        seen = set()
+        for _ in range(8):
+            seen.add(fee.inner_text())
+            pg.wait_for_timeout(100)
+        assert seen == {fee.get_attribute("data-final")}
+    finally:
+        ctx.close()

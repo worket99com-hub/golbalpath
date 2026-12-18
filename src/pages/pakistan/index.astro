@@ -12,8 +12,8 @@ const guides = (await getCollection('pakistan')).sort((a, b) => a.data.order - b
     <p class="lead">What to get done here before any embassy will look at your file, in the right order.</p>
   </GuideHero>
   <div class="wrap list">
-    {guides.map((g) => (
-      <a class="item" href={`/pakistan/${g.id}/`}><strong>{g.data.title_en}</strong><span>{g.data.summary_en}</span></a>
+    {guides.map((g, i) => (
+      <a class="item" data-reveal style={`--i:${i % 8}`} href={`/pakistan/${g.id}/`}><strong>{g.data.title_en}</strong><span>{g.data.summary_en}</span></a>
     ))}
   </div>
 </Base>
