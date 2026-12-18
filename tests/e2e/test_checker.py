@@ -90,3 +90,8 @@ def test_no_overflow_and_points_table(page, base):
     assert page.locator("table.points").count() >= 3
     walk(page)
     assert page.evaluate("document.documentElement.scrollWidth") <= 390
+
+
+def test_privacy_page_explains_the_checker(page, base):
+    page.goto(base + "/privacy/")
+    assert "visa chance checker" in page.locator("main").inner_text().lower()
