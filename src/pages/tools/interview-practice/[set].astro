@@ -60,7 +60,7 @@ const description = `${set.questions.length} common questions for the ${short.re
   document.querySelectorAll<HTMLElement>('[data-flashcards]').forEach(initFlashcards);
 </script>
 <style>
-  .practice { margin: 2rem 0 1rem; }
+  .practice { margin: 2rem 0 1rem; max-width: 46rem; }
   .deck { perspective: 1400px; }
   .card { position: relative; min-height: 19rem; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, .8, .3, 1); }
   .card:global(.flipped) { transform: rotateY(180deg); }
