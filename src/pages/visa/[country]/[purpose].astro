@@ -51,7 +51,7 @@ const plannerData = city ? await loadPlannerData() : undefined;
 const checklistData = await loadChecklistData();
 ---
 <Base title={`${country.name_en} ${purpose.toLowerCase()} from Pakistan: documents, fee and cost`} description={guide.summary_en} path={path}>
-  <GuideHero>
+  <GuideHero scene={country.slug}>
     <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Countries', path: '/visa/' }, { name: country.name_en, path: `/visa/${country.slug}/` }, { name: purpose, path }]} />
     <h1>{country.name_en} {purpose.toLowerCase()} for Pakistanis</h1>
     <p class="lead" id="summary">{guide.summary_en}</p>

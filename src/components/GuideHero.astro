@@ -1,7 +1,10 @@
 ---
-interface Props { eyebrow?: string }
+import CountryScene from './CountryScene.astro';
+interface Props { eyebrow?: string; scene?: string }
+const { scene } = Astro.props;
 ---
-<section class="hero">
+<section class:list={["hero", { "has-scene": !!scene }]}>
+  {scene && <CountryScene slug={scene} />}
   <svg class="guilloche" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     {Array.from({ length: 14 }, (_, i) => (
       <path d={`M-20 ${40 + i * 18} C 120 ${10 + i * 18}, 220 ${80 + i * 18}, 340 ${40 + i * 18} S 560 ${10 + i * 18}, 640 ${50 + i * 18}`} fill="none" stroke="#3DDC97" stroke-opacity="0.09" stroke-width="1" />
@@ -14,6 +17,7 @@ interface Props { eyebrow?: string }
 </section>
 <style>
   .hero { position: relative; background: var(--ink); color: #E8F5F0; overflow: hidden; padding: 1.5rem 0 2.5rem; }
+  .has-scene { padding-bottom: clamp(140px, 24vw, 300px); }
   .guilloche { position: absolute; inset: 0; width: 100%; height: 100%; }
   .inner { position: relative; display: grid; gap: .5rem; }
   @media (min-width: 900px) { .inner { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 3rem; } }

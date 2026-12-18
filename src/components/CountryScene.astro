@@ -1,0 +1,39 @@
+---
+import { SCENES } from '../lib/scenes';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const scene = SCENES[slug];
+const id = `sky-${slug}`;
+---
+{scene && (
+  <div class="scene" data-scene={slug} aria-hidden="true">
+    <svg class="sky" viewBox="0 0 1200 360" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color={scene.sky[1]} stop-opacity="0" />
+          <stop offset=".4" stop-color={scene.sky[1]} stop-opacity=".75" />
+          <stop offset="1" stop-color={scene.sky[1]} />
+        </linearGradient>
+        <radialGradient id={`${id}-h`} cx=".55" cy="1" r=".75">
+          <stop offset="0" stop-color={scene.accent} stop-opacity=".30" />
+          <stop offset="1" stop-color={scene.accent} stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="1200" height="360" fill={`url(#${id})`} />
+      <rect width="1200" height="360" fill={`url(#${id}-h)`} />
+    </svg>
+    <svg data-layer="far" style="--d:8" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" set:html={scene.far}></svg>
+    <svg data-layer="landmark" style="--d:18" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" set:html={scene.landmark}></svg>
+    <svg data-layer="near" style="--d:34" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" set:html={scene.near}></svg>
+    <div class="fade"></div>
+  </div>
+)}
+<style>
+  .scene { position: absolute; inset: auto 0 0 0; height: clamp(150px, 26vw, 330px); pointer-events: none; overflow: hidden; }
+  .sky, [data-layer] { position: absolute; bottom: 0; height: 100%; }
+  .sky { inset-inline: 0; width: 100%; }
+  [data-layer] { left: -40px; width: calc(100% + 80px); max-width: none; will-change: transform;
+    transform: translate3d(calc(var(--px, 0) * var(--d) * -1px), calc(var(--sy, 0) * var(--d) * 1.4px), 0); transition: transform .25s ease-out; }
+  .fade { position: absolute; inset: 0; background: linear-gradient(to bottom, var(--ink) 0%, rgba(5, 22, 26, 0) 22%); }
+  @media (prefers-reduced-motion: reduce) { [data-layer] { transform: none; transition: none; } }
+</style>

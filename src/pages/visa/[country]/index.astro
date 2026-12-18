@@ -17,7 +17,7 @@ const { country, guides } = Astro.props;
 const path = `/visa/${country.slug}/`;
 ---
 <Base title={`${country.name_en} visa for Pakistanis`} description={`${country.name_en} visa routes for Pakistani passport holders: ${guides.map((g) => PURPOSE_LABEL[g.purpose].en.toLowerCase()).join(', ')}, with documents, fees in rupees and official links.`} path={path}>
-  <GuideHero>
+  <GuideHero scene={country.slug}>
     <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Countries', path: '/visa/' }, { name: country.name_en, path }]} />
     <h1>{country.name_en} visa for Pakistanis</h1>
     <p class="lead">{country.summary_en}</p>

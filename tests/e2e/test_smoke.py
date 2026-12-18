@@ -21,3 +21,12 @@ def test_no_horizontal_overflow_on_mobile(page, base, path):
     page.goto(base + path)
     widths = page.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
     assert widths[0] <= widths[1], f"{path} scrolls sideways: {widths}"
+
+
+@pytest.mark.parametrize("path", ["/visa/uk/", "/visa/australia/visit/"])
+def test_no_horizontal_overflow_with_scene(page, base, path):
+    page.goto(base + path)
+    page.mouse.wheel(0, 300)
+    page.wait_for_timeout(300)
+    widths = page.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
+    assert widths[0] <= widths[1], f"{path} scrolls sideways: {widths}"

@@ -66,3 +66,42 @@ def test_no_tilt_on_touch(browser, server):
         assert card.evaluate("e => e.style.getPropertyValue('--ry')") == ""
     finally:
         ctx.close()
+
+
+def test_scene_on_hub_and_guide(page, base):
+    for path in ("/visa/uk/", "/visa/uk/visit/"):
+        page.goto(base + path)
+        scene = page.locator('[data-scene="uk"]')
+        assert scene.count() == 1, path
+        assert scene.locator("[data-layer]").count() == 3, path
+
+
+def test_scene_parallax_moves(browser, server):
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800})
+    pg = ctx.new_page()
+    try:
+        pg.goto(server + "/visa/uk/visit/")
+        layer = pg.locator('[data-scene] [data-layer="landmark"]')
+        before = layer.evaluate("e => getComputedStyle(e).transform")
+        pg.mouse.move(100, 200)
+        pg.mouse.move(1100, 300, steps=5)
+        pg.mouse.wheel(0, 200)
+        pg.wait_for_timeout(400)
+        assert layer.evaluate("e => getComputedStyle(e).transform") != before
+    finally:
+        ctx.close()
+
+
+def test_scene_static_reduced_motion(browser, server):
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, reduced_motion="reduce")
+    pg = ctx.new_page()
+    try:
+        pg.goto(server + "/visa/uk/visit/")
+        layer = pg.locator('[data-scene] [data-layer="landmark"]')
+        before = layer.evaluate("e => getComputedStyle(e).transform")
+        pg.mouse.move(1100, 300, steps=5)
+        pg.mouse.wheel(0, 200)
+        pg.wait_for_timeout(400)
+        assert layer.evaluate("e => getComputedStyle(e).transform") == before
+    finally:
+        ctx.close()
