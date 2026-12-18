@@ -95,6 +95,15 @@ export const citySchema = z.object({
 });
 
 export type Money = z.infer<typeof moneySchema>;
+export const interviewSetSchema = z.object({
+  id: z.string().regex(/^[a-z-]+$/),
+  title_en: z.string().min(10),
+  intro_en: z.string().min(50),
+  visa_link: z.string().regex(/^\/visa\/[a-z-]+\/(visit|study|work)\/$/),
+  questions: z.array(z.object({ q_en: z.string().min(5), checks_en: z.string().min(10), how_en: z.string().min(10), avoid_en: z.string().min(5) })).min(8).max(10),
+});
+export type InterviewSet = z.infer<typeof interviewSetSchema>;
+
 export type Country = z.infer<typeof countrySchema>;
 export type Guide = z.infer<typeof guideSchema>;
 export type City = z.infer<typeof citySchema>;

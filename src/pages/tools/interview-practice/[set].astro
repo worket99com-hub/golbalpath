@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import GuideHero from '../../../components/GuideHero.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import type { InterviewSet } from '../../../lib/schemas';
+
+export async function getStaticPaths() {
+  return (await getCollection('interview')).map((s) => ({ params: { set: s.data.id }, props: { set: s.data } }));
+}
+const { set } = Astro.props as { set: InterviewSet };
+const path = `/tools/interview-practice/${set.id}/`;
+const short = set.title_en.replace(' questions', '');
+const description = `${set.questions.length} common questions for the ${short.replace(' interview', '')}, what each one checks and how Pakistani applicants can answer truthfully.`.slice(0, 160);
+---
+<Base title={`${set.title_en} for Pakistanis`} description={description} path={path}>
+  <GuideHero>
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Interview practice', path: '/tools/interview-practice/' }, { name: short, path }]} />
+    <h1>{set.title_en}</h1>
+    <p class="lead">{set.intro_en}</p>
+  </GuideHero>
+  <div class="wrap">
+    <section class="practice" data-flashcards hidden aria-label="Practice cards">
+      <div class="deck">
+        <div class="card" data-card>
+          <div class="face front"><span class="n" data-counter>1 / {set.questions.length}</span><p class="q" data-card-q>{set.questions[0].q_en}</p><span class="tap">Think of your answer, then show the guidance.</span></div>
+          <div class="face back" data-card-back>
+            <h3>What they check</h3><p data-card-checks></p>
+            <h3>How to answer</h3><p data-card-how></p>
+            <h3>Avoid</h3><p data-card-avoid></p>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <button type="button" data-prev>Previous</button>
+        <button type="button" class="primary" data-flip>Show guidance</button>
+        <button type="button" data-next>Next</button>
+      </div>
+      <script type="application/json" data-questions set:html={JSON.stringify(set.questions).replace(/</g, '\\u003c')}></script>
+    </section>
+
+    <h2>All {set.questions.length} questions</h2>
+    <ol class="qa" data-qa>
+      {set.questions.map((q, i) => (
+        <li data-reveal style={`--i:${i % 6}`}>
+          <h3>{q.q_en}</h3>
+          <dl>
+            <dt>What they check</dt><dd>{q.checks_en}</dd>
+            <dt>How to answer</dt><dd>{q.how_en}</dd>
+            <dt>Avoid</dt><dd>{q.avoid_en}</dd>
+          </dl>
+        </li>
+      ))}
+    </ol>
+    <p class="next"><a href={set.visa_link}>Read the full visa guide</a> · <a href="/tools/interview-practice/">Other interview sets</a></p>
+  </div>
+</Base>
+<script>
+  import { initFlashcards } from '../../../components/tools/flashcards.client';
+  document.querySelectorAll<HTMLElement>('[data-flashcards]').forEach(initFlashcards);
+</script>
+<style>
+  .practice { margin: 2rem 0 1rem; }
+  .deck { perspective: 1400px; }
+  .card { position: relative; min-height: 19rem; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, .8, .3, 1); }
+  .card:global(.flipped) { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--radius); border: 1px solid var(--line); padding: 1.5rem; overflow: auto; }
+  .front { display: grid; align-content: center; gap: 1rem; background: linear-gradient(140deg, #0E3A3A, #071F23); }
+  .back { transform: rotateY(180deg); background: var(--card-solid); }
+  .n { color: var(--saffron); font-weight: 600; font-size: var(--step--1); }
+  .q { font-family: var(--font-display); color: var(--heading); font-size: var(--step-2); line-height: 1.25; margin: 0; }
+  .tap { color: var(--muted); font-size: var(--step--1); }
+  .back h3 { font-size: var(--step--1); color: var(--jade); margin: .6rem 0 .2rem; font-family: var(--font-body); font-weight: 700; }
+  .back h3:first-child { margin-top: 0; }
+  .back p { margin: 0; }
+  .controls { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  .controls button { min-height: 44px; padding: .5rem 1.1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-weight: 600; cursor: pointer; }
+  .controls .primary { background: var(--jade); color: var(--ink); border-color: var(--jade); }
+  .qa { padding-inline-start: 1.2rem; display: grid; gap: 1rem; max-width: var(--readw); }
+  .qa li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; }
+  .qa h3 { margin: 0 0 .5rem; font-size: var(--step-1); }
+  .qa dt { color: var(--jade); font-weight: 700; font-size: var(--step--1); margin-top: .5rem; }
+  .qa dd { margin: 0; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>

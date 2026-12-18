@@ -1,0 +1,273 @@
+- id: uk-visit
+  title_en: UK visit visa interview questions
+  intro_en: Most UK visit applications are decided on paper, but some applicants get short questions at the visa centre or a phone call from the Home Office. These are the questions officers use to judge whether your trip is genuine and whether you will return.
+  visa_link: /visa/uk/visit/
+  questions:
+    - q_en: Why do you want to visit the UK?
+      checks_en: That the trip has a clear, ordinary purpose that matches your itinerary and bookings.
+      how_en: Name the purpose in one sentence (tourism, family visit, an event) and mention the places or people involved, exactly as in your application.
+      avoid_en: Vague answers like "just to see", or a purpose that differs from the form.
+    - q_en: How long will you stay, and where?
+      checks_en: That the dates fit your leave from work and your funds, and that accommodation is real.
+      how_en: Give the exact dates and the hotel or host address. Keep your booking or invitation letter at hand.
+      avoid_en: Changing the length of stay, or not knowing your host's address.
+    - q_en: What do you do for a living in Pakistan?
+      checks_en: Your ties to Pakistan and whether your income supports the trip.
+      how_en: State your job title, employer, how long you have worked there and your monthly salary. Match it to your salary slips and NOC.
+      avoid_en: Exaggerating your position or income; officers compare it with your bank statement.
+    - q_en: Who is paying for this trip?
+      checks_en: That the money is genuinely available and its source is clear.
+      how_en: Say whether you pay yourself or who sponsors you, and why. If someone else pays, explain your relationship and their income.
+      avoid_en: Large deposits you cannot explain, or a sponsor you barely know.
+    - q_en: Have you travelled abroad before?
+      checks_en: Your record of returning on time from earlier trips.
+      how_en: List your recent trips with countries and years; bring old passports if you have them.
+      avoid_en: Hiding earlier refusals or overstays; they are on record.
+    - q_en: Do you have family in the UK?
+      checks_en: Whether family abroad might be a reason to stay.
+      how_en: Answer truthfully with names and their status in the UK, and explain why you will still come back.
+      avoid_en: Denying relatives who appear in other records.
+    - q_en: What will you do after the trip?
+      checks_en: "Your reasons to return: job, studies, business, family, property."
+      how_en: "Describe what is waiting for you on your return date: your job, exams, business commitments or family duties."
+      avoid_en: Saying you might look for work or study while there.
+    - q_en: Have you ever been refused a visa?
+      checks_en: Honesty. The form and your answers are checked against immigration databases.
+      how_en: Say yes or no truthfully. If yes, explain the reason and what has changed since.
+      avoid_en: Denying a refusal. Lying can lead to a ban of up to 10 years.
+
+- id: us-visit
+  title_en: US B1/B2 visit visa interview questions
+  intro_en: Every US visitor visa applicant in Pakistan has an in-person interview, usually only two or three minutes long. The officer decides mostly on your answers and your DS-160, so short, clear, truthful answers matter.
+  visa_link: /visa/usa/visit/
+  questions:
+    - q_en: What is the purpose of your trip?
+      checks_en: That your plans fit a visitor visa and match your DS-160.
+      how_en: One clear sentence, such as "Tourism in New York and Washington for two weeks" or "To attend my sister's wedding in Houston".
+      avoid_en: Long stories, or a purpose that sounds like work.
+    - q_en: How long will you stay?
+      checks_en: That the stay is short and reasonable for your purpose and leave.
+      how_en: Give the exact length and dates you planned.
+      avoid_en: Open-ended answers like "a few months, maybe more".
+    - q_en: What do you do in Pakistan?
+      checks_en: "Strong ties: steady work or business you must return to."
+      how_en: State your job or business, how long, and your income. Be ready to show proof if asked.
+      avoid_en: Saying you are between jobs without explaining your other ties.
+    - q_en: Who is paying for your trip?
+      checks_en: That you can afford the trip without working in the US.
+      how_en: Say who pays and roughly how much the trip will cost.
+      avoid_en: Not knowing the cost of your own trip.
+    - q_en: Do you have relatives in the United States?
+      checks_en: Whether relatives in the US could be a reason to stay.
+      how_en: Answer truthfully, with their relationship and status (citizen, green card, student).
+      avoid_en: Hiding relatives; this is a common reason for refusal later.
+    - q_en: Have you travelled to other countries?
+      checks_en: A history of visiting and returning on time.
+      how_en: Mention your trips, especially to the UK, Schengen, Canada or the Gulf, and that you returned on time.
+      avoid_en: Exaggerating trips you cannot prove.
+    - q_en: Are you married? Do you have children?
+      checks_en: Family ties that bring you back to Pakistan.
+      how_en: Answer simply; if your family stays in Pakistan, say so.
+      avoid_en: Answers that differ from your DS-160.
+    - q_en: Why should you get this visa?
+      checks_en: Whether you can sum up your plans and ties.
+      how_en: Calmly summarise your purpose, your return date and what you return to.
+      avoid_en: Pleading or arguing. A refusal under 214(b) is about ties, not your character.
+    - q_en: Where will you stay in the US?
+      checks_en: That your plans are concrete.
+      how_en: Give the city and hotel or the host's address.
+      avoid_en: "I have not decided yet."
+
+- id: schengen-visit
+  title_en: Schengen visit visa interview questions
+  intro_en: Schengen consulates and visa centres sometimes ask questions when you submit your file, and some call applicants for an interview. The questions check that your trip, money and return add up.
+  visa_link: /visa/schengen/visit/
+  questions:
+    - q_en: Which countries will you visit, and in what order?
+      checks_en: That you applied to the right country, the one where you spend the most nights.
+      how_en: Walk through your itinerary day by day as booked.
+      avoid_en: Applying to one country while spending most nights in another.
+    - q_en: Why this trip, and why now?
+      checks_en: A clear, ordinary purpose and timing.
+      how_en: Give the purpose and why the dates suit you (holiday leave, an event, a family occasion).
+      avoid_en: A purpose that does not match your bookings.
+    - q_en: How will you pay for the trip?
+      checks_en: Enough money for the whole stay, from a source you can explain.
+      how_en: Mention your savings and income and roughly what the trip will cost.
+      avoid_en: A sudden large deposit just before applying.
+    - q_en: Do you have travel insurance?
+      checks_en: Cover of at least EUR 30,000 for the whole stay in all Schengen countries.
+      how_en: Show the policy and say what it covers.
+      avoid_en: A policy that ends before your return date.
+    - q_en: What is your job, and has your employer given you leave?
+      checks_en: Ties to Pakistan and a return date your job requires.
+      how_en: State your role and give the NOC or leave letter with the dates.
+      avoid_en: Leave dates that do not match your flights.
+    - q_en: Have you been to Europe before?
+      checks_en: Earlier visas used correctly.
+      how_en: Mention earlier Schengen or UK visas and that you returned on time.
+      avoid_en: Hiding an earlier refusal; it is in the Schengen database.
+    - q_en: Do you know anyone in Europe?
+      checks_en: Whether you might stay with family or friends instead of the hotel.
+      how_en: Answer truthfully; if you will meet someone, say who and where.
+      avoid_en: Denying a host who appears in your documents.
+    - q_en: When will you come back, and what are you returning to?
+      checks_en: Your ties to Pakistan.
+      how_en: Give your return date and describe your job, business, studies or family duties.
+      avoid_en: An open return or a one-way ticket.
+
+- id: us-student
+  title_en: US F-1 student visa interview questions
+  intro_en: F-1 applicants in Pakistan interview at the US Embassy Islamabad or the Consulate General in Karachi. The officer checks that you are a genuine student, can pay, and plan to return.
+  visa_link: /visa/usa/study/
+  questions:
+    - q_en: Why did you choose this university?
+      checks_en: That you chose it for real academic reasons.
+      how_en: "Mention specific things: the program, faculty, research, courses or facilities, and how they fit your plans."
+      avoid_en: 'Saying "it was the only admission I got" with nothing else.'
+    - q_en: Why study in the US and not in Pakistan?
+      checks_en: That the US program offers something you cannot get at home.
+      how_en: "Compare honestly: specialisation, research, equipment or industry links that you need."
+      avoid_en: Criticising Pakistan instead of explaining the program.
+    - q_en: What will you study?
+      checks_en: That you understand your own program.
+      how_en: Name the degree, the main subjects and how long it takes.
+      avoid_en: Not knowing your major or the program length.
+    - q_en: Who is sponsoring your studies?
+      checks_en: That funds for at least the first year are real and explainable.
+      how_en: Say who pays, their occupation and income, and how the money was saved; match your I-20 amount.
+      avoid_en: Funds that appeared suddenly or sponsors you cannot describe.
+    - q_en: What are your test scores and grades?
+      checks_en: That you are academically ready.
+      how_en: Give your scores (IELTS/TOEFL, GRE/SAT if any) and your last degree result.
+      avoid_en: Guessing or inflating scores.
+    - q_en: What will you do after graduating?
+      checks_en: Your plans to return to Pakistan.
+      how_en: Describe a realistic career in Pakistan that the degree supports, with examples of employers or sectors.
+      avoid_en: Saying you plan to settle or find any job in the US.
+    - q_en: How many universities did you apply to?
+      checks_en: That your choice was considered.
+      how_en: Answer honestly with the number and why you picked this one.
+      avoid_en: Claiming admissions you did not get.
+    - q_en: Do you have relatives in the US?
+      checks_en: Possible reasons to stay.
+      how_en: Answer truthfully with their relationship and status.
+      avoid_en: Hiding relatives.
+    - q_en: Why is there a gap in your studies?
+      checks_en: What you did during the gap.
+      how_en: "Explain with proof: work, preparation for tests, family reasons."
+      avoid_en: An unexplained gap.
+
+- id: uk-student
+  title_en: UK student visa credibility interview questions
+  intro_en: Many UK universities run a credibility interview before issuing a CAS, and the Home Office can interview applicants too. They check that you are a genuine student who understands your course and can pay for it.
+  visa_link: /visa/uk/study/
+  questions:
+    - q_en: Why this course?
+      checks_en: That the course follows from your earlier study or work.
+      how_en: Link the course to your degree or job and the skills you need next.
+      avoid_en: Choosing a course with no link to your background and no explanation.
+    - q_en: Why this university?
+      checks_en: That you researched it.
+      how_en: Mention its modules, teaching, location or rankings that matter for your goals.
+      avoid_en: Answers that could fit any university.
+    - q_en: Why the UK?
+      checks_en: Real academic reasons for studying in the UK.
+      how_en: Talk about course length, quality, recognition in your field.
+      avoid_en: Saying you want the UK for work rights.
+    - q_en: How will you pay your fees and living costs?
+      checks_en: That the funds required (including living costs) are genuinely available.
+      how_en: Say who pays, how much is held, for how long, and where it came from.
+      avoid_en: Borrowed money that is withdrawn after the statement.
+    - q_en: Where will you live, and what will it cost?
+      checks_en: That you understand the cost of living.
+      how_en: Give a realistic monthly budget and your accommodation plan.
+      avoid_en: Saying you will cover costs by working full time.
+    - q_en: What are the main modules of your course?
+      checks_en: Knowledge of what you will study.
+      how_en: Name a few modules and what interests you in them.
+      avoid_en: Not knowing a single module.
+    - q_en: What are your plans after the course?
+      checks_en: A clear career plan.
+      how_en: Describe the job or path you aim for and how the course helps.
+      avoid_en: No plan at all.
+    - q_en: Why is there a gap since your last qualification?
+      checks_en: That the gap is explained.
+      how_en: Explain what you did and show proof (job letters, certificates).
+      avoid_en: Leaving the gap unexplained.
+
+- id: canada-student
+  title_en: Canada study permit questions
+  intro_en: Most Canadian study permit decisions are made on paper, and some applicants are interviewed. In both cases your study plan (letter of explanation) must answer these questions clearly.
+  visa_link: /visa/canada/study/
+  questions:
+    - q_en: Why this program and this school?
+      checks_en: That the program fits your background and goals.
+      how_en: Connect your past study or work to the program and say what you will gain.
+      avoid_en: A program that looks like a step backwards without a reason.
+    - q_en: Why study in Canada?
+      checks_en: Real academic reasons.
+      how_en: Explain what Canada's program offers that you need.
+      avoid_en: Only mentioning immigration or work.
+    - q_en: How will you pay for tuition and living costs?
+      checks_en: Proof of funds for tuition plus the required living costs.
+      how_en: Explain the amount, where it is held and its source.
+      avoid_en: Sudden deposits without history.
+    - q_en: What ties do you have to Pakistan?
+      checks_en: Reasons you will return after your studies.
+      how_en: Describe family, property, job offers or career plans in Pakistan.
+      avoid_en: Saying you have nothing to return to.
+    - q_en: What will you do after graduating?
+      checks_en: That the study plan leads somewhere.
+      how_en: Describe realistic career steps and how the program supports them.
+      avoid_en: No plan.
+    - q_en: Have you been refused a visa before?
+      checks_en: Honesty and whether earlier concerns are fixed.
+      how_en: Answer truthfully and explain what has changed in this application.
+      avoid_en: Hiding a refusal.
+    - q_en: Why is there a gap in your education?
+      checks_en: What you did during the gap.
+      how_en: Explain with evidence such as job letters.
+      avoid_en: An unexplained gap.
+    - q_en: Who will support you if costs rise?
+      checks_en: That you have a backup.
+      how_en: Name a sponsor or savings and show proof.
+      avoid_en: Relying only on part-time work.
+
+- id: australia-student
+  title_en: Australia student visa Genuine Student questions
+  intro_en: Australia asks every student applicant Genuine Student questions in the application, and some are interviewed. Answer from your own situation; officers compare your answers with your documents.
+  visa_link: /visa/australia/study/
+  questions:
+    - q_en: Tell us about your current circumstances.
+      checks_en: Your family, work, finances and ties to Pakistan.
+      how_en: Describe them honestly, with documents to back each point.
+      avoid_en: Answers copied from an agent's template.
+    - q_en: Why this course and this provider in Australia?
+      checks_en: That you researched the choice.
+      how_en: Explain how the course fits your study and career, and why this provider.
+      avoid_en: Generic answers that fit any course.
+    - q_en: How will the course benefit you?
+      checks_en: That the course leads to clear benefits.
+      how_en: Name the job or salary outcome you expect and the employers or sectors in Pakistan.
+      avoid_en: No link between the course and your future.
+    - q_en: Why not study this in Pakistan?
+      checks_en: Reasons for studying abroad.
+      how_en: Compare honestly what Australia offers for your goals.
+      avoid_en: Running down Pakistani institutions without facts.
+    - q_en: How will you pay for your studies?
+      checks_en: Funds of at least AUD 29,710 a year for living costs plus tuition and travel.
+      how_en: Explain who pays, the amounts and where the money came from.
+      avoid_en: Funds borrowed just for the statement.
+    - q_en: What have you studied or worked on so far?
+      checks_en: That your history makes sense.
+      how_en: Summarise your education and work with dates.
+      avoid_en: Gaps with no explanation.
+    - q_en: Do you have family in Australia?
+      checks_en: Reasons you might stay.
+      how_en: Answer truthfully with their relationship and status.
+      avoid_en: Hiding relatives.
+    - q_en: Have you had any visa refusals?
+      checks_en: Honesty and what has changed.
+      how_en: Answer truthfully and explain what is different now.
+      avoid_en: Denying a refusal; Australia shares records with other countries.

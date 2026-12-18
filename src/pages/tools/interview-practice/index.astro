@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import GuideHero from '../../../components/GuideHero.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+const sets = (await getCollection('interview')).map((s) => s.data);
+---
+<Base title="Visa interview practice for Pakistanis" description="Practise the questions UK, US, Schengen, Canada and Australia visa officers ask, with what they check and how to answer truthfully." path="/tools/interview-practice/">
+  <GuideHero>
+    <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Interview practice', path: '/tools/interview-practice/' }]} />
+    <h1>Visa interview practice</h1>
+    <p class="lead">Common questions, what the officer is really checking, and how to answer with your own true facts. No scripts to memorise.</p>
+  </GuideHero>
+  <div class="wrap sets">
+    {sets.map((s, i) => (
+      <a class="set" href={`/tools/interview-practice/${s.id}/`} data-tilt data-reveal style={`--i:${i}`}>
+        <strong>{s.title_en.replace(' interview questions', '').replace(' questions', '')}</strong>
+        <span>{s.questions.length} questions</span>
+      </a>
+    ))}
+  </div>
+</Base>
+<style>
+  .sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .set { display: grid; gap: .4rem; padding: 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; }
+  .set strong { font-family: var(--font-display); color: var(--heading); font-size: var(--step-1); line-height: 1.2; }
+  .set span { color: var(--muted); }
+</style>

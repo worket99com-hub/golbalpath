@@ -8,6 +8,7 @@ export async function ogPages(): Promise<OgPage[]> {
   const guides = (await getCollection('guides')).map((g) => g.data).filter((g) => countries.find((c) => c.slug === g.country)?.purposes.includes(g.purpose));
   const pk = await getCollection('pakistan');
   const updates = await getCollection('updates');
+  const interview = (await getCollection('interview')).map((s) => s.data);
   return [
     { path: '/', title: 'Where do you want to go?', kicker: 'Visa guides and tools for Pakistanis' },
     { path: '/ur/', title: 'Visa guides and tools, in Urdu', kicker: 'For Pakistani passport holders' },
@@ -15,6 +16,8 @@ export async function ogPages(): Promise<OgPage[]> {
     { path: '/tools/kharcha-planner/', title: 'How much will the trip cost?', kicker: 'Kharcha Planner' },
     { path: '/tools/checklist/', title: 'Your document checklist', kicker: 'Checklist' },
     { path: '/tools/compare/', title: 'Compare countries side by side', kicker: 'Compare' },
+    { path: '/tools/interview-practice/', title: 'Visa interview practice', kicker: 'Interview practice' },
+    ...interview.map((s) => ({ path: `/tools/interview-practice/${s.id}/`, title: s.title_en, kicker: 'Interview practice' })),
     { path: '/pakistan/', title: 'Paperwork in Pakistan', kicker: 'Before you travel' },
     { path: '/updates/', title: 'Visa updates', kicker: 'News that affects Pakistani applicants' },
     { path: '/about/', title: 'About GlobalPath', kicker: 'GlobalPath' },
