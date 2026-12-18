@@ -53,7 +53,8 @@ const scripts = thirdPartyScripts(import.meta.env);
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="GlobalPath" />
     <slot name="head" />
-    <script is:inline>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));</script>
+    <script is:inline>for (const t of ['pageswap', 'pagereveal']) addEventListener(t, (e) => { const v = e.viewTransition; if (v) for (const k of ['ready', 'finished', 'updateCallbackDone']) v[k]?.catch?.(() => {}); });</script>
+    <script is:inline>if ('serviceWorker' in navigator) addEventListener('load', () => setTimeout(() => navigator.serviceWorker.register('/sw.js').catch(() => {}), 2500));</script>
     {scripts.map((sc) =>
       sc.kind === 'ga4' ? (
         <>

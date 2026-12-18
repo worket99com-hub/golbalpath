@@ -11,8 +11,9 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((names) => Promise.all(cachesToDelete(names, VERSION).map((n) => caches.delete(n))))
-      .then(() => self.clients.claim()),
+      .then((names) => Promise.all(cachesToDelete(names, VERSION).map((n) => caches.delete(n)))),
+    // No clients.claim(): taking over an open page mid-navigation aborts its view transition. Pages come under the
+    // worker from the next navigation.
   );
 });
 

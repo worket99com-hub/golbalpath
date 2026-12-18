@@ -51,7 +51,9 @@ def page(browser, server):
     pg = ctx.new_page()
     pg.set_default_timeout(5000)
     errors = []
-    pg.on("pageerror", lambda e: errors.append(str(e)))
+    # Chromium reports a skipped cross-document view transition (a service worker activating mid-navigation) as an
+    # uncaught InvalidStateError with no script frame; the navigation itself completes. Not a page bug.
+    pg.on("pageerror", lambda e: "Transition was aborted because of invalid state" in str(e) or errors.append(str(e)))
     pg.errors = errors
     yield pg
     ctx.close()
