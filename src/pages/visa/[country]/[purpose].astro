@@ -7,6 +7,7 @@ import Fact from '../../../components/Fact.astro';
 import LastVerified from '../../../components/LastVerified.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import Warning from '../../../components/Warning.astro';
+import Passport3D from '../../../components/Passport3D.astro';
 import CostPlanner from '../../../components/tools/CostPlanner.astro';
 import { loadPlannerData } from '../../../lib/planner-data';
 import Checklist from '../../../components/tools/Checklist.astro';
@@ -55,6 +56,7 @@ const checklistData = await loadChecklistData();
     <h1>{country.name_en} {purpose.toLowerCase()} for Pakistanis</h1>
     <p class="lead" id="summary">{guide.summary_en}</p>
     <LastVerified date={verified} />
+    <Passport3D slot="aside" country={country.name_en} purpose={PURPOSE_LABEL[guide.purpose].en} checked={verified} />
   </GuideHero>
 
   <div class="wrap layout">

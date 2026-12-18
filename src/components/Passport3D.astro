@@ -1,0 +1,48 @@
+---
+interface Props { country: string; purpose: string; checked: string }
+const { country, purpose, checked } = Astro.props;
+const checkedText = new Date(`${checked}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<div class="passport" data-passport aria-hidden="true">
+  <div class="book">
+    <div class="page">
+      <span class="page-head">Visas</span>
+      <div class="stamp" data-stamp>
+        <span class="st-country">{country}</span>
+        <span class="st-purpose">{purpose}</span>
+        <span class="st-date">Checked {checkedText}</span>
+      </div>
+      <span class="lines"></span>
+    </div>
+    <div class="cover" data-passport-cover>
+      <div class="face front">
+        <svg viewBox="0 0 64 64" width="44" height="44"><circle cx="32" cy="32" r="18" fill="none" stroke="#E9C46A" stroke-width="3"/><path d="M14 32h36M32 14c-7 6-7 30 0 36M32 14c7 6 7 30 0 36" fill="none" stroke="#E9C46A" stroke-width="2.4"/></svg>
+        <span class="brand">GlobalPath</span>
+        <span class="sub">Travel file</span>
+      </div>
+      <div class="face back"></div>
+    </div>
+  </div>
+</div>
+<style>
+  .passport { --w: 112px; width: calc(var(--w) * 2); margin: 1.25rem auto 0; perspective: 1100px; }
+  .book { position: relative; width: var(--w); aspect-ratio: 0.7; margin-inline-start: var(--w); transform-style: preserve-3d; }
+  .page, .face { position: absolute; inset: 0; border-radius: 4px 10px 10px 4px; }
+  .page { background: linear-gradient(135deg, #F7F3E6, #E9E3CF); box-shadow: 0 18px 30px -18px rgba(0,0,0,.6); padding: 10% 9%; display: grid; align-content: start; gap: 8%; overflow: hidden; color: #33403C; }
+  .page-head { font-size: .55rem; letter-spacing: .02em; color: #7C8A84; }
+  .lines { height: 40%; background: repeating-linear-gradient(#0000 0 9px, rgba(61,90,80,.18) 9px 10px); }
+  .stamp { justify-self: center; display: grid; gap: 2px; text-align: center; padding: 6px 8px; border: 2px solid #B5473A; border-radius: 6px; color: #B5473A; transform: rotate(-8deg); animation: stamp .45s cubic-bezier(.3,1.6,.5,1) 1.55s both; }
+  .st-country { font-family: var(--font-display); font-size: .62rem; line-height: 1.15; }
+  .st-purpose { font-size: .58rem; font-weight: 600; }
+  .st-date { font-size: .48rem; opacity: .85; }
+  .cover { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d; transform: rotateY(-162deg); animation: open 1.3s cubic-bezier(.25,.8,.25,1) .35s both; }
+  .face { backface-visibility: hidden; }
+  .front { background: radial-gradient(120% 90% at 30% 20%, #157A4F, #0B4A33 70%); display: grid; place-content: center; justify-items: center; gap: 6px; box-shadow: inset 0 0 0 2px rgba(233,196,106,.25), 0 14px 26px -14px rgba(0,0,0,.7); }
+  .brand { font-family: var(--font-display); color: #E9C46A; font-size: .7rem; }
+  .sub { color: rgba(233,196,106,.8); font-size: .5rem; }
+  .back { transform: rotateY(180deg); background: repeating-radial-gradient(circle at 50% 50%, #EFE9D6 0 3px, #E3DCC4 3px 4px); border-radius: 10px 4px 4px 10px; }
+  @keyframes open { from { transform: rotateY(0deg); } to { transform: rotateY(-162deg); } }
+  @keyframes stamp { from { opacity: 0; transform: scale(1.7) rotate(-16deg); } to { opacity: 1; transform: rotate(-8deg); } }
+  @media (min-width: 900px) { .passport { --w: 150px; margin-top: 0; } .page-head { font-size: .62rem; } .st-country { font-size: .78rem; } .st-purpose { font-size: .68rem; } .st-date { font-size: .55rem; } .brand { font-size: .85rem; } }
+  @media (prefers-reduced-motion: reduce) { .cover, .stamp { animation: none; } }
+</style>
