@@ -31,7 +31,7 @@ const guides = (await getCollection('guides')).map((g) => g.data);
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; margin-top: 2rem; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
   .card h2 { font-size: var(--step-1); margin: 0; }
-  .card h2 a { color: var(--ink); text-decoration: none; }
+  .card h2 a { color: var(--heading); text-decoration: none; }
   .ur { margin: 0; color: var(--muted); }
   ul { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
   li a { display: inline-block; padding: .25rem .7rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: var(--step--1); }

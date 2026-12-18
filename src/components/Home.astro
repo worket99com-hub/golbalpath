@@ -60,11 +60,11 @@ const altPath = lang === 'ur' ? '/' : '/ur/';
   :global([dir='rtl']) .trust { border-left: 0; border-right: 3px solid var(--saffron); padding-left: 0; padding-right: .75rem; }
   .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
   .tool { display: grid; gap: .35rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem; text-decoration: none; color: var(--text); }
-  .tool strong { font-family: var(--font-display); color: var(--ink); font-size: var(--step-1); }
+  .tool strong { font-family: var(--font-display); color: var(--heading); font-size: var(--step-1); }
   :global([lang='ur']) .tool strong { font-family: var(--font-urdu); }
   .tool:hover { border-color: var(--jade-deep); }
   .countries { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .countries a { display: inline-block; padding: .5rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); }
+  .countries a { display: inline-block; padding: .5rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--heading); }
   @media (min-width: 900px) {
     .hero-grid { grid-template-columns: 1fr 1fr; grid-template-areas: 'copy globe' 'picker globe'; column-gap: 3rem; }
     .globe-cell { width: 100%; }

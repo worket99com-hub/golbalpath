@@ -55,7 +55,7 @@ const items = buildChecklist(profile, guide.documents, data.lib);
   .c-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1rem; }
   .c-form label { display: grid; gap: .3rem; font-size: var(--step--1); font-weight: 600; color: var(--muted); }
   .c-form .wide { grid-column: 1 / -1; }
-  .c-form select { padding: .6rem .7rem; border: 1px solid var(--line); border-radius: var(--radius-sm); min-height: 44px; background: #fff; }
+  .c-form select { padding: .6rem .7rem; border: 1px solid var(--line); border-radius: var(--radius-sm); min-height: 44px; background: var(--input); color: var(--text); }
   .c-form .tick { display: flex; align-items: center; gap: .5rem; color: var(--text); font-weight: 500; }
   .tick input, .items :global(input) { width: 1.2rem; height: 1.2rem; accent-color: var(--jade-deep); }
   .progress { font-weight: 600; margin: 1rem 0 .25rem; }
@@ -65,6 +65,6 @@ const items = buildChecklist(profile, guide.documents, data.lib);
   .items :global(li:has(input:checked) .title) { text-decoration: line-through; color: var(--muted); }
   .c-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
   .btn { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border-radius: 999px; border: 0; background: var(--jade); color: var(--ink); font-weight: 600; text-decoration: none; cursor: pointer; }
-  .wa { background: #1FAF5A; color: #fff; }
+  .wa { background: #117A43; color: #fff; }
   @media (max-width: 600px) { .c-form { grid-template-columns: 1fr; } }
 </style>

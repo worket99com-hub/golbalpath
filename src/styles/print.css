@@ -1,6 +1,7 @@
 @media print {
-  .site-header, .site-footer, .ad-slot, .skip, .c-form, .c-actions, .crumbs, .share, .next, .guilloche { display: none !important; }
-  body { background: #fff; color: #000; }
+  :root { --paper: #fff; --card: #fff; --card-solid: #fff; --input: #fff; --text: #000; --muted: #333; --heading: #000; --link: #000; --line: #ccc; --warn-bg: #fff; --jade-deep: #000; }
+  .site-header, .site-footer, .ad-slot, .skip, .c-form, .c-actions, .crumbs, .share, .next, .guilloche, [data-scene], [data-passport], .bar-wrap { display: none !important; }
+  body { background: #fff !important; color: #000; color-scheme: light; }
   .hero { background: #fff !important; color: #000 !important; padding: 0 !important; }
   .hero h1, .hero .lead { color: #000 !important; }
   .checklist { border: 0; padding: 0; }

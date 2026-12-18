@@ -20,6 +20,6 @@ const guides = (await getCollection('pakistan')).sort((a, b) => a.data.order - b
 <style>
   .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; margin-top: 2rem; }
   .item { display: grid; gap: .35rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; text-decoration: none; color: var(--text); }
-  .item strong { font-family: var(--font-display); color: var(--ink); }
+  .item strong { font-family: var(--font-display); color: var(--heading); }
   .item span { color: var(--muted); font-size: var(--step--1); }
 </style>
