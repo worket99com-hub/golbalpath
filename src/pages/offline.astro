@@ -45,7 +45,7 @@ for (const g of (await getCollection('guides')).map((g) => g.data)) {
     const found = new Set<string>();
     try {
       for (const name of await caches.keys()) {
-        if (!name.startsWith('gp-pages-')) continue;
+        if (name !== 'gp-pages') continue;
         for (const req of await (await caches.open(name)).keys()) {
           const path = new URL(req.url).pathname;
           if (names[path]) found.add(path);

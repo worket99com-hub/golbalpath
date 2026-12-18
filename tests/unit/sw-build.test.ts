@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { precacheList, routeFor, cachesToDelete, renderSW } from '../../scripts/sw-build.mjs';
+import { precacheList, routeFor, cachesToDelete, renderSW, networkFirst } from '../../scripts/sw-build.mjs';
 
 describe('precacheList', () => {
   const files = [
@@ -53,5 +53,38 @@ describe('renderSW', () => {
     expect(out).toContain('function routeFor');
     expect(out).toContain('function cachesToDelete');
     expect(out).not.toContain('/*INJECT*/');
+  });
+});
+
+describe('cachesToDelete keeps saved guides across deploys', () => {
+  test('the pages cache is never deleted, old static caches are', () => {
+    expect(cachesToDelete(['gp-pages', 'gp-static-v1', 'gp-static-v2'], 'v2')).toEqual(['gp-static-v1']);
+  });
+});
+
+describe('networkFirst', () => {
+  const later = <T,>(ms: number, v: T) => new Promise<T>((r) => setTimeout(() => r(v), ms));
+  const res = (body: string) => ({ ok: true, body, clone() { return this; } });
+  const deps = (over: Record<string, unknown>) => ({
+    fetch: () => later(5, res('net')), match: async () => undefined, put: async () => {}, offline: async () => 'offline', timeoutMs: 20, ...over,
+  });
+
+  test('a slow network with nothing saved waits for the network instead of showing the offline page', async () => {
+    const out = await networkFirst('/visa/uk/visit/', deps({ fetch: () => later(60, res('net')) }));
+    expect(out.body).toBe('net');
+  });
+  test('a slow network with a saved copy shows the saved copy', async () => {
+    const out = await networkFirst('/visa/uk/visit/', deps({ fetch: () => later(60, res('net')), match: async () => 'saved' }));
+    expect(out).toBe('saved');
+  });
+  test('no network and nothing saved shows the offline page', async () => {
+    const out = await networkFirst('/x/', deps({ fetch: () => Promise.reject(new Error('offline')) }));
+    expect(out).toBe('offline');
+  });
+  test('a fast network answer is saved and returned', async () => {
+    const saved: unknown[] = [];
+    const out = await networkFirst('/x/', deps({ put: async (_r: unknown, v: unknown) => { saved.push(v); } }));
+    expect(out.body).toBe('net');
+    expect(saved).toHaveLength(1);
   });
 });

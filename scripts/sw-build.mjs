@@ -27,9 +27,31 @@ export function routeFor(url, origin, mode) {
   return 'skip';
 }
 
-/** Cache names left over from other builds. */
+/** Cache names left over from other builds. Saved guides (gp-pages) survive deploys so they keep working offline. */
 export function cachesToDelete(names, version) {
-  return names.filter((n) => !n.endsWith(`-${version}`));
+  return names.filter((n) => n !== 'gp-pages' && !n.endsWith(`-${version}`));
+}
+
+/**
+ * Page strategy: the network answers if it can. After timeoutMs a saved copy is shown if there is one; with no saved
+ * copy the visitor keeps waiting for the network (slow mobile data is not "offline"). Only a failed request with
+ * nothing saved shows the offline page.
+ */
+export async function networkFirst(request, deps) {
+  const network = deps.fetch(request).then(async (res) => {
+    if (res.ok) await deps.put(request, res.clone());
+    return res;
+  });
+  network.catch(() => {});
+  const timer = new Promise((resolve) => setTimeout(() => resolve('timeout'), deps.timeoutMs));
+  try {
+    const first = await Promise.race([network, timer]);
+    if (first !== 'timeout') return first;
+    const saved = await deps.match(request);
+    return saved || (await network);
+  } catch {
+    return (await deps.match(request)) || (await deps.offline());
+  }
 }
 
 export function renderSW(template, list, version) {
@@ -38,6 +60,7 @@ export function renderSW(template, list, version) {
     `const PRECACHE = ${JSON.stringify(list)};`,
     routeFor.toString(),
     cachesToDelete.toString(),
+    networkFirst.toString(),
   ].join('\n');
   return template.replace('/*INJECT*/', head);
 }
