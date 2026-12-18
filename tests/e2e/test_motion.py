@@ -14,3 +14,23 @@ def test_passport_static_when_reduced_motion(browser, server):
         assert cover.evaluate("e => getComputedStyle(e).transform") != "none"
     finally:
         ctx.close()
+
+
+def test_bar_matches_lines(page, base):
+    page.goto(base + "/tools/kharcha-planner/")
+    priced = page.locator('[data-lines] li:not(:has(small:text("Not included")))').count()
+    priced = page.evaluate("""() => [...document.querySelectorAll('[data-lines] li')]
+        .filter(li => { const v = li.querySelector('strong').textContent; return v !== '—' && v !== 'Rs 0'; }).length""")
+    segs = page.locator("[data-bar] [data-seg]")
+    assert segs.count() == priced
+    total = page.evaluate("[...document.querySelectorAll('[data-bar] [data-seg]')].reduce((n, s) => n + parseFloat(s.style.flexGrow), 0)")
+    assert abs(total - 100) < 0.5
+
+
+def test_total_settles_after_change(page, base):
+    page.goto(base + "/tools/kharcha-planner/?d=9")
+    expected = page.locator("[data-total]").inner_text()
+    page.goto(base + "/tools/kharcha-planner/")
+    page.fill("#p-days", "9")
+    page.wait_for_timeout(1000)
+    assert page.locator("[data-total]").inner_text() == expected

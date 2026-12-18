@@ -33,3 +33,16 @@ export function lineViews(cost: TripCost, opts: { estimateCity: boolean; estimat
       return { key: l.key, label: LINE_LABEL[l.key], value: formatPKR(l.pkr), note, estimate };
     });
 }
+
+/** Share of the trip total for each priced line, for the 3D cost bar. Missing and zero lines are left out. */
+export function barSegments(cost: TripCost): { key: CostKey; pct: number }[] {
+  const priced = cost.lines.filter((l) => l.pkr > 0 && !l.missing);
+  const sum = priced.reduce((n, l) => n + l.pkr, 0);
+  return sum === 0 ? [] : priced.map((l) => ({ key: l.key, pct: (l.pkr / sum) * 100 }));
+}
+
+/** Colours for the cost bar and the matching swatches in the line list. */
+export const BAR_COLORS: Record<CostKey, string> = {
+  flights: '#F4B740', hotel: '#3DDC97', food: '#1E9E73', transport: '#8FD9F0',
+  attractions: '#E8875B', visa: '#C9A2F2', insurance: '#F2D7A0', buffer: '#6E8E86',
+};

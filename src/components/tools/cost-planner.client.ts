@@ -1,7 +1,8 @@
 import fx from '../../data/fx.json';
 import { computeTripCost, type TripInput, type TripCost } from '../../lib/cost';
 import { decodeState, encodeState } from '../../lib/urlstate';
-import { lineViews, ORIGIN_LABEL } from '../../lib/planner-view';
+import { lineViews, barSegments, BAR_COLORS, ORIGIN_LABEL } from '../../lib/planner-view';
+import { animateNumber } from '../../lib/countup';
 import { formatPKR } from '../../lib/money';
 import type { PlannerData } from '../../lib/planner-data';
 import { downloadCard, shareText, type ShareCardData } from './sharecard';
@@ -25,6 +26,7 @@ function init(root: HTMLElement): void {
   const form = root.querySelector<HTMLFormElement>('[data-planner-form]')!;
   const cityIds = data.cities.map((c) => c.slug);
   const month = new Date().getMonth() + 1;
+  let shownTotal = Number(root.querySelector<HTMLElement>('[data-total]')!.textContent!.replace(/[^0-9]/g, '')) || 0;
   let state = decodeState(location.search, cityIds, month, root.dataset.initialCity);
 
   const writeForm = (s: TripInput) => {
@@ -45,24 +47,42 @@ function init(root: HTMLElement): void {
     return decodeState('?' + q.toString(), cityIds, month, root.dataset.initialCity);
   };
 
-  const render = (s: TripInput) => {
+  const render = (s: TripInput, animate = false) => {
     const city = data.cities.find((c) => c.slug === s.city)!;
     const guide = data.guides.find((g) => g.country === city.country)!;
     const country = data.countries.find((c) => c.slug === city.country)!;
     const cost = computeTripCost(s, city, guide, country, fx);
     const lines = lineViews(cost, { estimateCity: !!city.estimate, estimateFee: !!guide.fee.estimate, originName: ORIGIN_LABEL[s.origin] });
+    const segs = barSegments(cost);
+    const priced = new Set(segs.map((x) => x.key));
     const list = root.querySelector('[data-lines]')!;
     list.replaceChildren(
       ...lines.map((l) => {
         const li = el('li', { 'data-line': l.key });
         const label = el('span', { class: 'label' }, l.label);
+        if (priced.has(l.key)) {
+          const sw = el('i', { class: 'sw' });
+          sw.style.setProperty('--c', BAR_COLORS[l.key]);
+          label.prepend(sw);
+        }
         if (l.estimate) label.append(el('span', { class: 'est' }, 'estimate'));
         li.append(label, el('strong', {}, l.value));
         if (l.note) li.append(el('small', {}, l.note));
         return li;
       }),
     );
-    root.querySelector('[data-total]')!.textContent = formatPKR(cost.totalPKR);
+    const totalEl = root.querySelector<HTMLElement>('[data-total]')!;
+    if (animate) animateNumber(totalEl, shownTotal, cost.totalPKR, formatPKR);
+    else totalEl.textContent = formatPKR(cost.totalPKR);
+    shownTotal = cost.totalPKR;
+    const bar = root.querySelector<HTMLElement>('[data-bar]')!;
+    const existing = new Map([...bar.querySelectorAll<HTMLElement>('[data-seg]')].map((x) => [x.dataset.key!, x]));
+    bar.replaceChildren(...segs.map((x) => {
+      const seg = existing.get(x.key) ?? el('span', { 'data-seg': '', 'data-key': x.key });
+      seg.style.setProperty('--c', BAR_COLORS[x.key]);
+      seg.style.flexGrow = String(x.pct);
+      return seg;
+    }));
     root.querySelector('[data-per-person]')!.textContent = `${formatPKR(cost.perPersonPKR)} per person`;
     const funds = root.querySelector<HTMLElement>('[data-funds]')!;
     funds.hidden = cost.fundsPKR === null;
@@ -84,7 +104,7 @@ function init(root: HTMLElement): void {
 
   const onChange = () => {
     state = readForm();
-    render(state);
+    render(state, true);
     history.replaceState(null, '', `${location.pathname}?${encodeState(state)}${location.hash}`);
   };
 

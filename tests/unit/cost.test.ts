@@ -108,3 +108,18 @@ describe('required insurance with no known price', () => {
     expect(v.note).toBe('Required for this visa; buy from an approved insurer. Not included in the total');
   });
 });
+
+describe('barSegments', () => {
+  test('one segment per priced line, summing to 100%', async () => {
+    const { barSegments } = await import('../../src/lib/planner-view');
+    const r = computeTripCost(base, city, guide, country, fx);
+    const segs = barSegments(r);
+    expect(segs.map((s) => s.key)).toEqual(r.lines.filter((l) => l.pkr > 0 && !l.missing).map((l) => l.key));
+    expect(Math.abs(segs.reduce((n, s) => n + s.pct, 0) - 100)).toBeLessThan(0.5);
+  });
+  test('leaves out required insurance with no price', async () => {
+    const { barSegments } = await import('../../src/lib/planner-view');
+    const r = computeTripCost(base, city, guide, { slug: 'testland' } as Country, fx);
+    expect(barSegments(r).some((s) => s.key === 'insurance')).toBe(false);
+  });
+});
