@@ -13,7 +13,7 @@ export function precacheList(files) {
     if (SHELL_PAGES.includes(p)) out.push('/' + p.replace(/index\.html$/, ''));
     else if (/^_astro\/[^/]+\.css$/.test(p)) out.push('/' + p);
     else if (/^_astro\/[^/]+-latin-\d+-normal\.[^/]+\.woff2$/.test(p)) out.push('/' + p);
-    else if (p === 'favicon.svg' || p === 'icons/icon-192.png') out.push('/' + p);
+    else if (p === 'favicon.svg' || p === 'icons/icon-192.png' || p === 'brand/earth-64.webp') out.push('/' + p);
   }
   return out;
 }
@@ -23,7 +23,7 @@ export function routeFor(url, origin, mode) {
   const u = new URL(url);
   if (u.origin !== origin) return 'skip';
   if (mode === 'navigate') return 'page';
-  if (u.pathname.startsWith('/_astro/') || u.pathname.startsWith('/icons/')) return 'asset';
+  if (u.pathname.startsWith('/_astro/') || u.pathname.startsWith('/icons/') || u.pathname.startsWith('/brand/')) return 'asset';
   return 'skip';
 }
 

@@ -6,12 +6,12 @@ describe('precacheList', () => {
     'index.html', 'tools/kharcha-planner/index.html', 'tools/checklist/index.html', 'offline/index.html',
     'visa/uk/visit/index.html', '_astro/Base.abc.css', '_astro/unbounded-latin-600-normal.x.woff2',
     '_astro/unbounded-latin-ext-600-normal.x.woff2', '_astro/x-cyrillic-500.woff2', '_astro/unbounded-latin-600-normal.x.woff',
-    '_astro/page.js', 'favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'og/index.png',
+    '_astro/page.js', 'favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'og/index.png', 'brand/earth-64.webp', 'globe/earth-2k.webp',
   ];
 
-  test('keeps the shell pages, css, latin woff2 fonts and small icons only', () => {
+  test('keeps the shell pages, css, latin woff2 fonts, the logo and small icons only', () => {
     expect(precacheList(files).sort()).toEqual([
-      '/', '/_astro/Base.abc.css', '/_astro/unbounded-latin-600-normal.x.woff2', '/favicon.svg', '/icons/icon-192.png',
+      '/', '/_astro/Base.abc.css', '/_astro/unbounded-latin-600-normal.x.woff2', '/brand/earth-64.webp', '/favicon.svg', '/icons/icon-192.png',
       '/offline/', '/tools/checklist/', '/tools/kharcha-planner/',
     ]);
   });
@@ -33,6 +33,7 @@ describe('routeFor', () => {
   test('build assets and icons are assets', () => {
     expect(routeFor('http://a.test/_astro/a.css', 'http://a.test', 'no-cors')).toBe('asset');
     expect(routeFor('http://a.test/icons/icon-192.png', 'http://a.test', 'no-cors')).toBe('asset');
+    expect(routeFor('http://a.test/brand/earth-64.webp', 'http://a.test', 'no-cors')).toBe('asset');
   });
   test('anything else is left to the network', () => {
     expect(routeFor('http://a.test/manifest.webmanifest', 'http://a.test', 'cors')).toBe('skip');
