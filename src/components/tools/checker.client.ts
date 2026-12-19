@@ -5,6 +5,7 @@ import { formatPKR, type FX } from '../../lib/money';
 import { safeStorage } from '../../lib/storage';
 import type { City, Country } from '../../lib/schemas';
 import { liveFX } from '../live-fx.client';
+import { flagNode } from '../../lib/flag-node';
 
 type Data = { countries: Country[]; guides: CheckerGuide[]; cities: City[]; docs: Record<string, string> };
 type Raw = Partial<Record<QuestionId, string>> & { ties?: string[] };
@@ -111,7 +112,8 @@ export function initChecker(root: HTMLElement) {
           if (q === 'country' && raw.purpose && !purposesFor(raw.country).includes(raw.purpose as Purpose)) delete raw.purpose;
           syncButtons();
         });
-        box.append(el('label', { class: 'opt' }, input, el('span', {}, label)));
+        const flag = q === 'country' ? flagNode(value) : null;
+        box.append(el('label', { class: 'opt' }, input, el('span', {}, ...(flag ? [flag] : []), label)));
       }
       card.append(box);
     }

@@ -1,0 +1,6 @@
+---
+import { flagSrc } from '../lib/flags';
+interface Props { slug: string; size?: number }
+const { slug, size = 20 } = Astro.props;
+---
+<img class="flag" src={flagSrc(slug)} width={size} height={Math.round(size * 0.75)} alt="" aria-hidden="true" decoding="async" />

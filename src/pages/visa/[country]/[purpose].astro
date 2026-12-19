@@ -1,4 +1,5 @@
 ---
+import Flag from '../../../components/Flag.astro';
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import GuideHero from '../../../components/GuideHero.astro';
@@ -52,9 +53,9 @@ const plannerData = city ? await loadPlannerData() : undefined;
 const checklistData = await loadChecklistData();
 ---
 <Base title={`${country.name_en} ${purpose.toLowerCase()} from Pakistan: documents, fee and cost`} description={guide.summary_en} path={path}>
-  <GuideHero scene={country.slug}>
+  <GuideHero scene={country.slug} flag={country.slug}>
     <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Countries', path: '/visa/' }, { name: country.name_en, path: `/visa/${country.slug}/` }, { name: purpose, path }]} />
-    <h1>{country.name_en} {purpose.toLowerCase()} for Pakistanis</h1>
+    <h1><Flag slug={country.slug} size={40} />{country.name_en} {purpose.toLowerCase()} for Pakistanis</h1>
     <p class="lead" id="summary">{guide.summary_en}</p>
     <LastVerified date={verified} />
     <Passport3D slot="aside" country={country.name_en} purpose={PURPOSE_LABEL[guide.purpose].en} checked={verified} />

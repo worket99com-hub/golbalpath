@@ -1,4 +1,6 @@
 ---
+import Flag from '../../components/Flag.astro';
+import { mapSrc } from '../../lib/flags';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import GuideHero from '../../components/GuideHero.astro';
@@ -19,7 +21,8 @@ const guides = (await getCollection('guides')).map((g) => g.data);
       const offered = c.purposes.filter((p) => guides.some((g) => g.country === c.slug && g.purpose === p));
       return (
         <article class="card" data-tilt data-reveal style={`--i:${i % 8}`}>
-          <h2><a href={`/visa/${c.slug}/`}>{c.name_en}</a></h2>
+          <img class="card-map" src={mapSrc(c.slug)} width="400" height="300" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          <h2><a href={`/visa/${c.slug}/`}><Flag slug={c.slug} size={26} />{c.name_en}</a></h2>
           <p class="ur" lang="ur">{c.name_ur}</p>
           <ul>{offered.map((p) => <li><a href={`/visa/${c.slug}/${p}/`}>{PURPOSE_LABEL[p].en}</a></li>)}</ul>
         </article>
@@ -29,7 +32,9 @@ const guides = (await getCollection('guides')).map((g) => g.data);
 </Base>
 <style>
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; margin-top: 2rem; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+  .card { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+  .card > :not(.card-map) { position: relative; }
+  .card-map { position: absolute; right: -10px; bottom: -8px; width: 130px; height: auto; opacity: .55; pointer-events: none; }
   .card h2 { font-size: var(--step-1); margin: 0; }
   .card h2 a { color: var(--heading); text-decoration: none; }
   .ur { margin: 0; color: var(--muted); }

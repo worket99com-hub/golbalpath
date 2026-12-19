@@ -1,4 +1,6 @@
 ---
+import Flag from '../../../components/Flag.astro';
+import { mapSrc } from '../../../lib/flags';
 import AdSlot from '../../../components/AdSlot.astro';
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
@@ -18,10 +20,11 @@ const { country, guides } = Astro.props;
 const path = `/visa/${country.slug}/`;
 ---
 <Base title={`${country.name_en} visa for Pakistanis`} description={`${country.name_en} visa routes for Pakistani passport holders: ${guides.map((g) => PURPOSE_LABEL[g.purpose].en.toLowerCase()).join(', ')}, with documents, fees in rupees and official links.`} path={path}>
-  <GuideHero scene={country.slug}>
+  <GuideHero scene={country.slug} flag={country.slug}>
     <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Countries', path: '/visa/' }, { name: country.name_en, path }]} />
-    <h1>{country.name_en} visa for Pakistanis</h1>
+    <h1><Flag slug={country.slug} size={40} />{country.name_en} visa for Pakistanis</h1>
     <p class="lead">{country.summary_en}</p>
+    <img slot="aside" class="hero-map" src={mapSrc(country.slug)} width="400" height="300" alt={`Map of ${country.name_en}`} decoding="async" />
   </GuideHero>
   <div class="wrap">
     <h2>Choose your purpose</h2>

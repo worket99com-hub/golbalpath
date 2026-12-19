@@ -1,3 +1,4 @@
+import { flagNode } from '../../lib/flag-node';
 import buildFx from '../../data/fx.json';
 import { compareRows, parseCompareQuery, type CompareData, type Purpose, type CompareRow } from '../../lib/compare';
 import { liveFX } from '../live-fx.client';
@@ -40,7 +41,12 @@ export function initCompare(root: HTMLElement) {
   const render = () => {
     const rows: CompareRow[] = compareRows(state.slugs, state.purpose, data, fx, new Date().getMonth() + 1);
     const th = (t: string) => { const e = document.createElement('th'); e.scope = 'col'; e.textContent = t; return e; };
-    head.replaceChildren(th(''), ...state.slugs.map((s) => th(data.countries.find((c) => c.slug === s)?.name_en ?? s)));
+    head.replaceChildren(th(''), ...state.slugs.map((s) => {
+      const cell = th(data.countries.find((c) => c.slug === s)?.name_en ?? s);
+      const flag = flagNode(s);
+      if (flag) cell.prepend(flag);
+      return cell;
+    }));
     body.replaceChildren(...rows.map((r) => {
       const tr = document.createElement('tr');
       tr.dataset.row = r.key;

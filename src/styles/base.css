@@ -50,3 +50,7 @@ main th { font-size: var(--step--1); color: var(--muted); font-weight: 600; }
 /* Scroll reveal: only hidden while the motion script runs (html.motion-on); no-JS and reduced motion see everything. */
 [data-reveal] { transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 60ms); }
 .motion-on [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(18px); }
+
+/* Country flags next to names */
+.flag { display: inline-block; vertical-align: -0.12em; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .2); object-fit: cover; margin-inline-end: .45em; }
+h1 .flag { width: .85em; height: auto; vertical-align: 0; }

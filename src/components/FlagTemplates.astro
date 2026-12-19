@@ -1,0 +1,6 @@
+---
+import { FLAG_CODE, flagSrc } from '../lib/flags';
+---
+<template data-flag-templates>
+  {Object.keys(FLAG_CODE).map((s) => <img class="flag" data-flag={s} src={flagSrc(s)} width="20" height="15" alt="" aria-hidden="true" />)}
+</template>
