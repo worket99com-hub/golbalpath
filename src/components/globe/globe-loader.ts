@@ -36,6 +36,8 @@ export function initGlobe(root: HTMLElement) {
       root.append(canvas);
       const globe = scene.mountGlobe(canvas, {
         ...scene.GLOBE_DATA,
+        textureUrl: (matchMedia('(min-width: 700px)').matches ? root.dataset.earthHi : root.dataset.earthLo) ?? undefined,
+        bordersUrl: root.dataset.borders,
         onPick: (slug) => root.dispatchEvent(new CustomEvent('globe:pick', { detail: slug })),
       });
       select?.addEventListener('change', () => select.value && globe.focus(select.value));

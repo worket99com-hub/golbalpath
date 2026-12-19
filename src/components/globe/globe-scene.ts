@@ -1,19 +1,19 @@
 import {
-  AdditiveBlending, BackSide, BufferGeometry, CanvasTexture, Color, Float32BufferAttribute, Group, Line, LineBasicMaterial,
-  Mesh, MeshBasicMaterial, PerspectiveCamera, Points, PointsMaterial, Raycaster, RingGeometry, Scene, ShaderMaterial,
-  SphereGeometry, Vector2, WebGLRenderer, DoubleSide,
+  AdditiveBlending, AmbientLight, BackSide, BufferGeometry, Color, DirectionalLight, Float32BufferAttribute, Group, Line,
+  LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, MeshPhongMaterial, PerspectiveCamera, Raycaster, RingGeometry,
+  Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, TextureLoader, Vector2, WebGLRenderer, DoubleSide,
 } from 'three';
-import dots from '../../data/land-dots.json';
 import geo from '../../data/geo.json';
 import { arcPoints, latLonToVec3, type LatLon } from '../../lib/globe-math';
 
 export const GLOBE_DATA = {
-  dots: dots as LatLon[],
   origins: geo.origins as Record<string, LatLon>,
   destinations: geo.destinations as Record<string, LatLon>,
 };
 
-type Options = typeof GLOBE_DATA & { onPick: (slug: string) => void };
+type Options = typeof GLOBE_DATA & { onPick: (slug: string) => void; textureUrl?: string; bordersUrl?: string };
+type LonLat = [number, number];
+type Borders = { borders: LonLat[][]; covered: Record<string, LonLat[][]> };
 
 const JADE = new Color('#3DDC97');
 const SAFFRON = new Color('#F4B740');
@@ -21,18 +21,22 @@ const RAD = Math.PI / 180;
 const ARC_POINTS = 64;
 const TRAIL = 14;
 
-function dotTexture() {
-  const c = document.createElement('canvas');
-  c.width = c.height = 64;
-  const g = c.getContext('2d')!;
-  g.fillStyle = '#fff';
-  g.beginPath();
-  g.arc(32, 32, 28, 0, Math.PI * 2);
-  g.fill();
-  return new CanvasTexture(c);
-}
-
 const facing = (lat: number, lon: number) => ({ x: lat * RAD, y: -lon * RAD });
+
+/** Border lines ([lon, lat] points) as one set of segments just above the surface. */
+function lines(list: LonLat[][], r: number, mat: LineBasicMaterial) {
+  const pos: number[] = [];
+  for (const line of list) {
+    for (let i = 1; i < line.length; i++) {
+      const [lon0, lat0] = line[i - 1];
+      const [lon1, lat1] = line[i];
+      pos.push(...latLonToVec3(lat0, lon0, r), ...latLonToVec3(lat1, lon1, r));
+    }
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(pos, 3));
+  return new LineSegments(g, mat);
+}
 
 export function mountGlobe(canvas: HTMLCanvasElement, opts: Options) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
@@ -45,13 +49,36 @@ export function mountGlobe(canvas: HTMLCanvasElement, opts: Options) {
   const world = new Group();
   scene.add(world);
 
-  world.add(new Mesh(new SphereGeometry(0.992, 64, 48), new MeshBasicMaterial({ color: '#0A2A2E' })));
+  // The Earth: NASA Blue Marble on a lit sphere. Until (or if never) the picture loads, a plain ocean blue.
+  const earthMat = new MeshPhongMaterial({ color: '#123F66', shininess: 14, specular: new Color('#1d2b3a') });
+  const earth = new Mesh(new SphereGeometry(1, 96, 64), earthMat);
+  earth.rotation.y = -Math.PI / 2; // three's sphere UVs start at -90° longitude relative to latLonToVec3
+  world.add(earth);
+  scene.add(new AmbientLight(0xffffff, 0.75));
+  const sun = new DirectionalLight(0xffffff, 2.4);
+  sun.position.set(-2.2, 1.8, 2.8);
+  scene.add(sun);
+  if (opts.textureUrl) {
+    new TextureLoader().load(opts.textureUrl, (tex) => {
+      tex.colorSpace = SRGBColorSpace;
+      tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+      earthMat.map = tex;
+      earthMat.color.set('#ffffff');
+      earthMat.needsUpdate = true;
+    }, undefined, () => {});
+  }
+  if (opts.bordersUrl) {
+    fetch(opts.bordersUrl).then((r) => (r.ok ? r.json() : Promise.reject())).then((b: Borders) => {
+      world.add(lines(b.borders, 1.0025, new LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.28, depthWrite: false })));
+      world.add(lines(Object.values(b.covered).flat(), 1.004, new LineBasicMaterial({ color: JADE, transparent: true, opacity: 0.95, depthWrite: false })));
+    }).catch(() => {});
+  }
 
   const atmosphere = new Mesh(
     new SphereGeometry(1.16, 64, 48),
     new ShaderMaterial({
       side: BackSide, blending: AdditiveBlending, transparent: true, depthWrite: false,
-      uniforms: { tint: { value: JADE } },
+      uniforms: { tint: { value: new Color('#7DB8FF') } },
       vertexShader: 'varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
       // back faces of a larger sphere: strongest at the globe's rim, fading to nothing at the outer edge
       fragmentShader: 'uniform vec3 tint; varying vec3 vN; void main(){ float i = pow(clamp(-vN.z * 2.1, 0.0, 1.0), 2.2) * 0.85; gl_FragColor = vec4(tint, i); }',
@@ -59,11 +86,6 @@ export function mountGlobe(canvas: HTMLCanvasElement, opts: Options) {
   );
   scene.add(atmosphere);
 
-  const pos: number[] = [];
-  for (const [lat, lon] of opts.dots) pos.push(...latLonToVec3(lat, lon, 1.002));
-  const dotGeo = new BufferGeometry();
-  dotGeo.setAttribute('position', new Float32BufferAttribute(pos, 3));
-  world.add(new Points(dotGeo, new PointsMaterial({ color: JADE, size: 0.052, map: dotTexture(), transparent: true, alphaTest: 0.4, opacity: 0.9 })));
 
   const arcs: { trail: BufferGeometry; offset: number; speed: number }[] = [];
   Object.values(opts.destinations).forEach((d, i) => {

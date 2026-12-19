@@ -7,7 +7,7 @@ const switchHref = altPath ?? (lang === 'en' ? '/ur/' : '/');
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href={lang === 'ur' ? '/ur/' : '/'} aria-label="GlobalPath home">
-      <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><circle cx="32" cy="32" r="18" fill="none" stroke="#3DDC97" stroke-width="4"/><path d="M14 32h36M32 14c-7 6-7 30 0 36M32 14c7 6 7 30 0 36" fill="none" stroke="#3DDC97" stroke-width="3"/><circle cx="46" cy="18" r="5" fill="#F4B740"/></svg>
+      <img class="earth" src="/brand/earth-64.webp" width="30" height="30" alt="" />
       <span>GlobalPath</span>
     </a>
     <nav aria-label="Main">
@@ -36,6 +36,7 @@ const switchHref = altPath ?? (lang === 'en' ? '/ur/' : '/');
   nav a:hover { background: rgba(61,220,151,.14); color: #fff; }
   .lang { color: var(--saffron); text-decoration: none; padding: .35rem .8rem; border: 1px solid rgba(244,183,64,.6); border-radius: 999px; white-space: nowrap; font-size: var(--step--1); }
   nav { flex: 1; justify-content: flex-end; }
+  .earth { border-radius: 50%; box-shadow: 0 0 10px rgba(125, 184, 255, .45); }
   .search { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: #CFE7DF; }
   .search:hover { background: rgba(61,220,151,.14); color: #fff; }
   .actions { display: flex; align-items: center; gap: .5rem; }

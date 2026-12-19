@@ -3,7 +3,6 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'yaml';
 import { latLonToVec3, arcPoints, shouldLoadGlobe } from '../../src/lib/globe-math';
 import geo from '../../src/data/geo.json';
-import dots from '../../src/data/land-dots.json';
 
 const close = (a: number[], b: number[]) => a.every((v, i) => Math.abs(v - b[i]) < 1e-9);
 const len = (v: number[]) => Math.hypot(...v);
@@ -54,12 +53,5 @@ describe('globe data', () => {
     const slugs = readdirSync('src/content/countries').map((f) => parse(readFileSync(`src/content/countries/${f}`, 'utf8')).slug as string);
     for (const s of slugs.filter((s) => s !== 'schengen')) expect(geo.destinations, s).toHaveProperty(s);
     expect(Object.keys(geo.origins).sort()).toEqual(['ISB', 'KHI', 'LHE']);
-  });
-  test('land dots cover land and skip open ocean', () => {
-    const d = dots as [number, number][];
-    expect(d.length).toBeGreaterThanOrEqual(2000);
-    expect(d.length).toBeLessThanOrEqual(9000);
-    expect(d.some((p) => angle(p, [31.5, 74.3]) < (3 * Math.PI) / 180)).toBe(true);
-    expect(d.some((p) => angle(p, [0, -150]) < (3 * Math.PI) / 180)).toBe(false);
   });
 });
